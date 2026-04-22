@@ -1,0 +1,359 @@
+{
+  "entries": [
+    {
+      "timestamp": "2026-04-20T15:47:02.017Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ],
+      "sessionId": "a9f37f00-2fa3-4240-8022-9342aef766ff"
+    },
+    {
+      "timestamp": "2026-04-20T15:41:21.083Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Signage",
+        "Lobby"
+      ],
+      "citationIds": [
+        "hiex-us-brand-3-1-signage-configuration-chunk-1",
+        "hiex-us-brand-3-1-signage-configuration-chunk-2",
+        "hiex-us-brand-2-2-lobby-experience-chunk-1"
+      ],
+      "sessionId": "488d7daa-c1a1-4898-a71c-0426eca85e61"
+    },
+    {
+      "timestamp": "2026-04-20T15:23:52.918Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "what are fire standards",
+      "piiDetected": [],
+      "confidence": "medium",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Safety"
+      ],
+      "citationIds": [
+        "ihg-safety-2-4-fire-door-rating-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:23:33.472Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:20:14.947Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Signage",
+        "Lobby"
+      ],
+      "citationIds": [
+        "hiex-us-brand-3-1-signage-configuration-chunk-1",
+        "hiex-us-brand-3-1-signage-configuration-chunk-2",
+        "hiex-us-brand-2-2-lobby-experience-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:12:33.662Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "how commpliace works inholiday inn",
+      "piiDetected": [],
+      "confidence": "medium",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "General"
+      ],
+      "citationIds": [
+        "hiex-us-brand-2-2-lobby-experience-chunk-1",
+        "hiex-us-brand-3-1-signage-configuration-chunk-1",
+        "hiex-us-brand-2-2-lobby-experience-chunk-2"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:12:14.367Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What fire door rating is required for guest room corridor doors under IHG Brand Safety Standards?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Safety"
+      ],
+      "citationIds": [
+        "ihg-safety-2-4-fire-door-rating-chunk-1",
+        "ihg-safety-2-4-fire-door-rating-chunk-2"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:11:55.252Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "does lobby meets signanture compliance",
+      "piiDetected": [],
+      "confidence": "medium",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Signage",
+        "Lobby"
+      ],
+      "citationIds": [
+        "hiex-us-brand-2-2-lobby-experience-chunk-1",
+        "hiex-us-brand-3-1-signage-configuration-chunk-1",
+        "hiex-us-brand-2-2-lobby-experience-chunk-2"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:11:31.228Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Signage",
+        "Lobby"
+      ],
+      "citationIds": [
+        "hiex-us-brand-3-1-signage-configuration-chunk-1",
+        "hiex-us-brand-3-1-signage-configuration-chunk-2",
+        "hiex-us-brand-2-2-lobby-experience-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:09:16.047Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:07:56.834Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T15:07:32.561Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T14:55:11.947Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What fire door rating is required for guest room corridor doors under IHG Brand Safety Standards?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Safety"
+      ],
+      "citationIds": [
+        "ihg-safety-2-4-fire-door-rating-chunk-1",
+        "ihg-safety-2-4-fire-door-rating-chunk-2"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T14:52:01.623Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "where is the breakfast bar",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T14:51:44.004Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Signage",
+        "Lobby"
+      ],
+      "citationIds": [
+        "hiex-us-brand-3-1-signage-configuration-chunk-1",
+        "hiex-us-brand-3-1-signage-configuration-chunk-2",
+        "hiex-us-brand-2-2-lobby-experience-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T14:51:26.724Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T14:50:02.457Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
+      ]
+    },
+    {
+      "timestamp": "2026-04-20T14:48:40.761Z",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "piiDetected": [],
+      "confidence": "high",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "Breakfast Bar"
+      ],
+      "citationIds": [
+        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+        "hiex-us-brand-4-2-breakfast-bar-chunk-1",
+        "hiex-us-brand-2-2-lobby-experience-chunk-2"
+      ]
+    }
+  ]
+}

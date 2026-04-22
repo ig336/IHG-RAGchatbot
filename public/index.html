@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IHG Policy Compliance Assistant</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-frame">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-kicker">IHG Hotels & Resorts</div>
+          <div class="brand-title">Policy Compliance Assistant</div>
+          <div class="brand-subtitle">Merlin-ready internal copilot</div>
+        </div>
+
+        <button id="newChatButton" class="primary-sidebar-btn">+ New Chat</button>
+
+        <div class="sidebar-section">
+          <div class="sidebar-label">Workspace</div>
+          <button class="nav-btn active" data-tab="chat">Chat</button>
+          <button class="nav-btn" data-tab="governance">Governance Board</button>
+          <button class="nav-btn" data-tab="corpus">Corpus Admin</button>
+        </div>
+
+        <div class="sidebar-section grow">
+          <div class="sidebar-label">Recent Conversations</div>
+          <div id="sessionsList" class="session-list"></div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="footer-chip">Holiday Inn Express</div>
+          <div class="footer-chip muted">US pilot</div>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="workspace-header">
+          <div>
+            <div class="workspace-kicker">Cornell Tech BigCo Studio  |  Team 19  |  March 2026</div>
+            <h1 id="workspaceTitle">New compliance chat</h1>
+          </div>
+          <div class="status-group">
+            <span id="healthChip" class="status-chip">Checking runtime</span>
+            <span class="status-chip subdued">Grounded RAG mode</span>
+            <span class="status-chip subdued">Citations required</span>
+          </div>
+        </header>
+
+        <section class="tab-panel active" data-panel="chat">
+          <div class="chat-layout">
+            <div class="chat-column">
+              <div class="prompt-strip" id="promptStrip">
+                <button class="prompt-card" data-question="What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?">
+                  <span class="prompt-title">Breakfast Bar equipment</span>
+                  <span class="prompt-copy">Check Express Start requirements</span>
+                </button>
+                <button class="prompt-card" data-question="Does our lobby signage configuration meet Holiday Inn Express brand standards?">
+                  <span class="prompt-title">Lobby signage</span>
+                  <span class="prompt-copy">Validate arrival sequence guidance</span>
+                </button>
+                <button class="prompt-card" data-question="What fire door rating is required for guest room corridor doors under IHG Brand Safety Standards?">
+                  <span class="prompt-title">Fire door requirement</span>
+                  <span class="prompt-copy">Review safety-standard language</span>
+                </button>
+              </div>
+
+              <section id="chatStream" class="chat-stream"></section>
+
+              <form id="chatForm" class="composer">
+                <textarea
+                  id="questionInput"
+                  rows="4"
+                  placeholder="Ask a compliance question grounded in Holiday Inn Express US policy documents..."
+                ></textarea>
+                <div class="composer-footer">
+                  <div class="composer-note">Avoid guest personal data. Sensitive strings are redacted before storage.</div>
+                  <button type="submit" id="sendButton">Send</button>
+                </div>
+              </form>
+            </div>
+
+            <aside class="inspector">
+              <div class="inspector-card">
+                <div class="inspector-label">Active Context</div>
+                <div id="contextSummary" class="inspector-copy">Holiday Inn Express  |  US  |  General Manager</div>
+              </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Last Answer Sources</div>
+                <div id="inspectorCitations" class="inspector-stack">
+                  <div class="empty-state">Send a question to inspect the cited policy sections.</div>
+                </div>
+              </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Guardrails</div>
+                <ul class="guardrail-list">
+                  <li>Only answers from retrieved IHG policy content</li>
+                  <li>Escalates PIP, construction, and dispute workflows</li>
+                  <li>Redacts PII before logging</li>
+                  <li>Returns source-cited policy evidence</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="governance">
+          <div class="panel-header">
+            <div>
+              <h2>Governance Board</h2>
+              <p>Operational visibility for confidence, escalations, privacy flags, session activity, and corpus freshness.</p>
+            </div>
+            <button id="resetLogsButton" class="secondary-btn">Reset Demo Logs</button>
+          </div>
+
+          <section id="metricsGrid" class="metrics-grid"></section>
+
+          <section class="board-grid">
+            <article class="board-card">
+              <div class="board-title">Top Query Topics</div>
+              <div id="topicsList" class="topic-list"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Operational Notes</div>
+              <ul class="board-list">
+                <li>Session history is persisted in the local MVP backend.</li>
+                <li>Low-confidence answers escalate instead of guessing.</li>
+                <li>PII flags are logged after redaction, not in raw form.</li>
+                <li>Corpus freshness is tied to source document ingestion.</li>
+              </ul>
+            </article>
+          </section>
+
+          <article class="board-card log-card">
+            <div class="board-title">Recent Query Log</div>
+            <div id="recentLogs" class="log-list"></div>
+          </article>
+        </section>
+
+        <section class="tab-panel" data-panel="corpus">
+          <div class="panel-header">
+            <div>
+              <h2>Corpus Admin</h2>
+              <p>Add source documents, review the active corpus, and keep the retrieval layer current.</p>
+            </div>
+          </div>
+
+          <section class="corpus-grid">
+            <article class="board-card">
+              <div class="board-title">Ingest Source Document</div>
+              <form id="documentForm" class="document-form">
+                <input name="title" placeholder="Document title" value="Holiday Inn Express Brand Standards Manual" />
+                <input name="section" placeholder="Section" />
+                <input name="version" placeholder="Version" value="2026.03" />
+                <input name="docType" placeholder="Document type" value="brand-standard" />
+                <textarea name="content" rows="7" placeholder="Paste a policy section. The ingestion layer will split it into retrievable chunks."></textarea>
+                <button type="submit">Ingest Source Document</button>
+              </form>
+              <div id="documentStatus" class="status-message"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Active Source Documents</div>
+              <div id="documentsList" class="documents-list"></div>
+            </article>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

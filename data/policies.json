@@ -1,0 +1,128 @@
+{
+  "documents": [
+    {
+      "id": "hiex-us-brand-4-2-breakfast-bar",
+      "title": "Holiday Inn Express Brand Standards Manual",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "brand-standard",
+      "section": "Section 4.2 - Express Start Breakfast Bar",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "breakfast",
+        "express start",
+        "equipment",
+        "bar",
+        "bakery",
+        "beverage"
+      ],
+      "content": "Express Start Breakfast Bar locations must maintain branded counter presentation, hot and cold beverage equipment, bakery display fixtures, cereal dispensers, refrigerated dairy storage, and guest-facing signage that is visible from the queue. Operators should verify replacement equipment against the current procurement guide in Merlin before purchase."
+    },
+    {
+      "id": "hiex-us-brand-3-1-signage-configuration",
+      "title": "Holiday Inn Express Brand Standards Manual",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "brand-standard",
+      "section": "Section 3.1 - Lobby Signage Configuration",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "signage",
+        "lobby",
+        "logo",
+        "configuration",
+        "arrival"
+      ],
+      "content": "Lobby signage must follow the approved Holiday Inn Express arrival sequence, with the primary logo lockup, wayfinding hierarchy, and guest information signage placed according to the current prototype package. Properties may not substitute local sign designs or move required signs outside the approved sightline sequence without written approval."
+    },
+    {
+      "id": "ihg-safety-2-4-fire-door-rating",
+      "title": "IHG Brand Safety Standards",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "safety-standard",
+      "section": "Section 2.4 - Guest Room Corridor Doors",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "fire",
+        "door",
+        "rating",
+        "corridor",
+        "safety",
+        "inspection"
+      ],
+      "content": "Guest room corridor doors must meet the current fire-rating requirement defined in the IHG Brand Safety Standards and must be installed, labeled, and maintained in accordance with the approved life-safety specification for the jurisdiction. Any replacement, field modification, or hardware change should be reviewed with the applicable life-safety and construction contacts before work begins."
+    },
+    {
+      "id": "hiex-us-brand-2-2-lobby-experience",
+      "title": "Holiday Inn Express Brand Standards Manual",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "brand-standard",
+      "section": "Section 2.2 - Lobby Experience",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "lobby",
+        "front desk",
+        "arrival",
+        "seating"
+      ],
+      "content": "The Holiday Inn Express lobby must support a clear arrival path, visible front desk, approved seating mix, and brand-consistent lighting and finishes. Properties should use the current prototype package for any layout, finish, or fixture change that affects the guest arrival experience."
+    },
+    {
+      "id": "ihg-governance-1-1-escalation",
+      "title": "IHG Compliance Governance Playbook",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "governance",
+      "section": "Section 1.1 - Escalation Triggers",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "pip",
+        "dispute",
+        "construction",
+        "escalation"
+      ],
+      "content": "Questions involving Property Improvement Plans, construction approvals, disputed interpretations, franchise termination risk, or jurisdiction-specific code decisions must be escalated to IHG field support. These topics require human review even when a related policy section is available."
+    },
+    {
+      "id": "ihg-tech-1-3-merlin-sso",
+      "title": "IHG Merlin Integration Notes",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "integration",
+      "section": "Section 1.3 - Merlin Embedded Access",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "merlin",
+        "sso",
+        "embedded",
+        "login"
+      ],
+      "content": "The assistant should be embedded within Merlin behind existing franchisee authentication so users do not create a second login. User identity, property context, and role should be passed from Merlin into the assistant session to reduce manual entry and improve auditability."
+    },
+    {
+      "id": "ihg-privacy-2-1-chat-logs",
+      "title": "IHG AI Privacy Controls",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "docType": "privacy",
+      "section": "Section 2.1 - Chat Log Data Handling",
+      "version": "2026.03",
+      "lastUpdated": "2026-03-01",
+      "keywords": [
+        "privacy",
+        "pii",
+        "logs",
+        "redaction"
+      ],
+      "content": "Chat logs should avoid storing unnecessary guest or employee personal data. Email addresses, phone numbers, payment card data, and government identifiers should be redacted before storage. Retention windows and access controls must be defined by IHG governance owners."
+    }
+  ]
+}

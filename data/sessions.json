@@ -1,0 +1,123 @@
+{
+  "sessions": [
+    {
+      "id": "a9f37f00-2fa3-4240-8022-9342aef766ff",
+      "title": "What equipment is required for the Express Start...",
+      "createdAt": "2026-04-20T15:47:01.999Z",
+      "updatedAt": "2026-04-20T15:47:02.017Z",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "messages": [
+        {
+          "id": "e2113725-479c-4688-b311-44777ca70e9f",
+          "role": "user",
+          "content": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+          "timestamp": "2026-04-20T15:47:02.017Z"
+        },
+        {
+          "id": "d5140be2-47ab-4514-b5a4-00e7b94ab385",
+          "role": "assistant",
+          "content": "Express Start Breakfast Bar locations must maintain branded counter presentation, hot and cold beverage equipment, bakery display fixtures, cereal dispensers, refrigerated dairy storage, and guest-facing signage that is visible from the queue.\n\nOperators should verify replacement equipment against the current procurement guide in Merlin before purchase.",
+          "timestamp": "2026-04-20T15:47:02.017Z",
+          "citations": [
+            {
+              "id": "hiex-us-brand-4-2-breakfast-bar-chunk-2",
+              "sourceDocumentId": "hiex-us-brand-4-2-breakfast-bar",
+              "title": "Holiday Inn Express Brand Standards Manual",
+              "section": "Section 4.2 - Express Start Breakfast Bar",
+              "version": "2026.03",
+              "excerpt": "Operators should verify replacement equipment against the current procurement guide in Merlin before purchase.",
+              "lastUpdated": "2026-03-01",
+              "score": 0.632
+            },
+            {
+              "id": "hiex-us-brand-4-2-breakfast-bar-chunk-1",
+              "sourceDocumentId": "hiex-us-brand-4-2-breakfast-bar",
+              "title": "Holiday Inn Express Brand Standards Manual",
+              "section": "Section 4.2 - Express Start Breakfast Bar",
+              "version": "2026.03",
+              "excerpt": "Express Start Breakfast Bar locations must maintain branded counter presentation, hot and cold beverage equipment, bakery display fixtures, cereal dispensers, refrigerated dairy storage, and guest-facing signage that is visible from the queue.",
+              "lastUpdated": "2026-03-01",
+              "score": 0.579
+            }
+          ],
+          "escalated": false,
+          "piiDetected": [],
+          "disclaimer": "This guidance is for reference only. For PIPs, construction decisions, or disputes, consult your IHG relationship manager."
+        }
+      ]
+    },
+    {
+      "id": "46373eca-7c5f-475a-b669-657fb0d404d2",
+      "title": "New compliance chat",
+      "createdAt": "2026-04-20T15:46:34.344Z",
+      "updatedAt": "2026-04-20T15:46:34.344Z",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "messages": []
+    },
+    {
+      "id": "488d7daa-c1a1-4898-a71c-0426eca85e61",
+      "title": "Does our lobby signage configuration meet Holida...",
+      "createdAt": "2026-04-20T15:41:21.072Z",
+      "updatedAt": "2026-04-20T15:41:21.083Z",
+      "brand": "Holiday Inn Express",
+      "region": "US",
+      "property": "Holiday Inn Express Columbus North",
+      "role": "General Manager",
+      "messages": [
+        {
+          "id": "f298c709-73db-4d51-9522-6e9e664e3304",
+          "role": "user",
+          "content": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
+          "timestamp": "2026-04-20T15:41:21.083Z"
+        },
+        {
+          "id": "9bcd131c-8d2c-43bd-8a50-7ba7502733b9",
+          "role": "assistant",
+          "content": "Lobby signage must follow the approved Holiday Inn Express arrival sequence, with the primary logo lockup, wayfinding hierarchy, and guest information signage placed according to the current prototype package.\n\nProperties may not substitute local sign designs or move required signs outside the approved sightline sequence without written approval.\n\nThe Holiday Inn Express lobby must support a clear arrival path, visible front desk, approved seating mix, and brand-consistent lighting and finishes.",
+          "timestamp": "2026-04-20T15:41:21.083Z",
+          "citations": [
+            {
+              "id": "hiex-us-brand-3-1-signage-configuration-chunk-1",
+              "sourceDocumentId": "hiex-us-brand-3-1-signage-configuration",
+              "title": "Holiday Inn Express Brand Standards Manual",
+              "section": "Section 3.1 - Lobby Signage Configuration",
+              "version": "2026.03",
+              "excerpt": "Lobby signage must follow the approved Holiday Inn Express arrival sequence, with the primary logo lockup, wayfinding hierarchy, and guest information signage placed according to the current prototype package.",
+              "lastUpdated": "2026-03-01",
+              "score": 0.566
+            },
+            {
+              "id": "hiex-us-brand-3-1-signage-configuration-chunk-2",
+              "sourceDocumentId": "hiex-us-brand-3-1-signage-configuration",
+              "title": "Holiday Inn Express Brand Standards Manual",
+              "section": "Section 3.1 - Lobby Signage Configuration",
+              "version": "2026.03",
+              "excerpt": "Properties may not substitute local sign designs or move required signs outside the approved sightline sequence without written approval.",
+              "lastUpdated": "2026-03-01",
+              "score": 0.456
+            },
+            {
+              "id": "hiex-us-brand-2-2-lobby-experience-chunk-1",
+              "sourceDocumentId": "hiex-us-brand-2-2-lobby-experience",
+              "title": "Holiday Inn Express Brand Standards Manual",
+              "section": "Section 2.2 - Lobby Experience",
+              "version": "2026.03",
+              "excerpt": "The Holiday Inn Express lobby must support a clear arrival path, visible front desk, approved seating mix, and brand-consistent lighting and finishes.",
+              "lastUpdated": "2026-03-01",
+              "score": 0.333
+            }
+          ],
+          "escalated": false,
+          "piiDetected": [],
+          "disclaimer": "This guidance is for reference only. For PIPs, construction decisions, or disputes, consult your IHG relationship manager."
+        }
+      ]
+    }
+  ]
+}
