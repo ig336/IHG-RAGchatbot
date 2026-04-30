@@ -1,121 +1,473 @@
 {
   "sessions": [
     {
-      "id": "a9f37f00-2fa3-4240-8022-9342aef766ff",
-      "title": "What equipment is required for the Express Start...",
-      "createdAt": "2026-04-20T15:47:01.999Z",
-      "updatedAt": "2026-04-20T15:47:02.017Z",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
+      "id": "64c044dc-355d-48a0-9062-05560b8fa703",
+      "title": "What does IHG say about recruitment fees and for...",
+      "createdAt": "2026-04-30T20:51:14.999Z",
+      "updatedAt": "2026-04-30T20:58:26.005Z",
+      "brand": "Hospitality",
+      "region": "Global",
+      "property": "Public source review",
+      "role": "Policy analyst",
       "messages": [
         {
-          "id": "e2113725-479c-4688-b311-44777ca70e9f",
+          "id": "8c66b6d8-c797-4c21-a35f-10eccde4122b",
           "role": "user",
-          "content": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-          "timestamp": "2026-04-20T15:47:02.017Z"
+          "content": "What does IHG say about recruitment fees and forced labour?",
+          "timestamp": "2026-04-30T20:52:56.893Z"
         },
         {
-          "id": "d5140be2-47ab-4514-b5a4-00e7b94ab385",
+          "id": "1fedbf6c-91b2-46a8-9dd4-a71ca231c0e3",
           "role": "assistant",
-          "content": "Express Start Breakfast Bar locations must maintain branded counter presentation, hot and cold beverage equipment, bakery display fixtures, cereal dispensers, refrigerated dairy storage, and guest-facing signage that is visible from the queue.\n\nOperators should verify replacement equipment against the current procurement guide in Merlin before purchase.",
-          "timestamp": "2026-04-20T15:47:02.017Z",
+          "content": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm.\n\nThe public supplier code prohibits forced labour, child labour and recruitment fees, requires respect for freedom of association, and expects compliance with local wage, overtime and non-discrimination requirements.\n\nIHG also says it may conduct unannounced assessments and on-site audits, and material breaches can lead to contract termination.",
+          "timestamp": "2026-04-30T20:52:56.893Z",
           "citations": [
             {
-              "id": "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-              "sourceDocumentId": "hiex-us-brand-4-2-breakfast-bar",
-              "title": "Holiday Inn Express Brand Standards Manual",
-              "section": "Section 4.2 - Express Start Breakfast Bar",
-              "version": "2026.03",
-              "excerpt": "Operators should verify replacement equipment against the current procurement guide in Merlin before purchase.",
-              "lastUpdated": "2026-03-01",
-              "score": 0.632
+              "id": "ihg-supplier-code-2025-chunk-2",
+              "sourceDocumentId": "ihg-supplier-code-2025",
+              "title": "IHG Supplier Code of Conduct",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+              "docType": "supplier-code",
+              "section": "Supplier expectations, labour practices and remediation",
+              "version": "2025",
+              "excerpt": "The public supplier code prohibits forced labour, child labour and recruitment fees, requires respect for freedom of association, and expects compliance with local wage, overtime and non-discrimination requirements.",
+              "lastUpdated": "2025",
+              "score": 0.425,
+              "hybridScore": 0.765
             },
             {
-              "id": "hiex-us-brand-4-2-breakfast-bar-chunk-1",
-              "sourceDocumentId": "hiex-us-brand-4-2-breakfast-bar",
-              "title": "Holiday Inn Express Brand Standards Manual",
-              "section": "Section 4.2 - Express Start Breakfast Bar",
-              "version": "2026.03",
-              "excerpt": "Express Start Breakfast Bar locations must maintain branded counter presentation, hot and cold beverage equipment, bakery display fixtures, cereal dispensers, refrigerated dairy storage, and guest-facing signage that is visible from the queue.",
-              "lastUpdated": "2026-03-01",
-              "score": 0.579
+              "id": "ihg-supplier-code-2025-chunk-3",
+              "sourceDocumentId": "ihg-supplier-code-2025",
+              "title": "IHG Supplier Code of Conduct",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+              "docType": "supplier-code",
+              "section": "Supplier expectations, labour practices and remediation",
+              "version": "2025",
+              "excerpt": "IHG also says it may conduct unannounced assessments and on-site audits, and material breaches can lead to contract termination.",
+              "lastUpdated": "2025",
+              "score": 0.27,
+              "hybridScore": 0.61
+            },
+            {
+              "id": "ihg-supplier-code-2025-chunk-1",
+              "sourceDocumentId": "ihg-supplier-code-2025",
+              "title": "IHG Supplier Code of Conduct",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+              "docType": "supplier-code",
+              "section": "Supplier expectations, labour practices and remediation",
+              "version": "2025",
+              "excerpt": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm.",
+              "lastUpdated": "2025",
+              "score": 0.25,
+              "hybridScore": 0.59
             }
           ],
           "escalated": false,
+          "confidence": "high",
+          "assuranceLabel": "Strong policy support",
+          "escalationTriggers": [],
+          "latencyMs": 3,
+          "retrievalSummary": {
+            "candidatesConsidered": 18,
+            "queryTokens": [
+              "what",
+              "does",
+              "ihg",
+              "say",
+              "about",
+              "recruitment",
+              "fees",
+              "and",
+              "forced",
+              "labour"
+            ],
+            "matchCount": 3,
+            "topHybridScore": 0.765,
+            "topSemanticScore": 0.425
+          },
+          "confidenceDiagnostics": {
+            "summary": "Evidence coverage was weaker than the answer threshold.",
+            "reasons": [],
+            "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
+            "queryTokens": [
+              "what",
+              "does",
+              "ihg",
+              "say",
+              "about",
+              "recruitment",
+              "fees",
+              "and",
+              "forced",
+              "labour"
+            ],
+            "candidatesConsidered": 18,
+            "matchCount": 3,
+            "topHybridScore": 0.765,
+            "topSemanticScore": 0.425
+          },
+          "relatedPolicies": [
+            {
+              "id": "ihg-human-rights-policy-2023-chunk-2",
+              "title": "IHG Human Rights Policy",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/en-ihg-human-rights-policy-september-2019.pdf",
+              "section": "Global commitment and salient issues",
+              "version": "2023.12",
+              "docType": "human-rights",
+              "reason": "Related policy section"
+            },
+            {
+              "id": "ihg-human-rights-policy-2023-chunk-1",
+              "title": "IHG Human Rights Policy",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/en-ihg-human-rights-policy-september-2019.pdf",
+              "section": "Global commitment and salient issues",
+              "version": "2023.12",
+              "docType": "human-rights",
+              "reason": "Related supplier obligations and remediation guidance"
+            },
+            {
+              "id": "ihg-human-rights-policy-2023-chunk-3",
+              "title": "IHG Human Rights Policy",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/en-ihg-human-rights-policy-september-2019.pdf",
+              "section": "Global commitment and salient issues",
+              "version": "2023.12",
+              "docType": "human-rights",
+              "reason": "Related supplier obligations and remediation guidance"
+            }
+          ],
+          "ragTrace": {
+            "ingestion": {
+              "sourceDocuments": 6,
+              "chunksInIndex": 18,
+              "chunkingStrategy": "Sentence-aware chunking with ~36-word target blocks",
+              "filters": {
+                "brand": "Hospitality",
+                "region": "Global"
+              }
+            },
+            "retrieval": {
+              "normalizedQueryTokens": [
+                "what",
+                "does",
+                "ihg",
+                "say",
+                "about",
+                "recruitment",
+                "fees",
+                "and",
+                "forced",
+                "labour"
+              ],
+              "candidatesConsidered": 18,
+              "retrievedChunks": [
+                {
+                  "id": "ihg-supplier-code-2025-chunk-2",
+                  "sourceOrg": "IHG Hotels & Resorts",
+                  "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+                  "score": 0.425,
+                  "hybridScore": 0.765,
+                  "title": "IHG Supplier Code of Conduct",
+                  "section": "Supplier expectations, labour practices and remediation",
+                  "chunkIndex": 2,
+                  "titleOverlap": 1,
+                  "sectionOverlap": 2,
+                  "keywordOverlap": 3,
+                  "lexicalOverlap": 5,
+                  "excerpt": "The public supplier code prohibits forced labour, child labour and recruitment fees, requires respect for freedom of association, and expects compliance with local wage, overtime and non-discrimination requirements."
+                },
+                {
+                  "id": "ihg-supplier-code-2025-chunk-3",
+                  "sourceOrg": "IHG Hotels & Resorts",
+                  "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+                  "score": 0.27,
+                  "hybridScore": 0.61,
+                  "title": "IHG Supplier Code of Conduct",
+                  "section": "Supplier expectations, labour practices and remediation",
+                  "chunkIndex": 3,
+                  "titleOverlap": 1,
+                  "sectionOverlap": 2,
+                  "keywordOverlap": 3,
+                  "lexicalOverlap": 5,
+                  "excerpt": "IHG also says it may conduct unannounced assessments and on-site audits, and material breaches can lead to contract termination."
+                },
+                {
+                  "id": "ihg-supplier-code-2025-chunk-1",
+                  "sourceOrg": "IHG Hotels & Resorts",
+                  "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+                  "score": 0.25,
+                  "hybridScore": 0.59,
+                  "title": "IHG Supplier Code of Conduct",
+                  "section": "Supplier expectations, labour practices and remediation",
+                  "chunkIndex": 1,
+                  "titleOverlap": 1,
+                  "sectionOverlap": 2,
+                  "keywordOverlap": 3,
+                  "lexicalOverlap": 5,
+                  "excerpt": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm."
+                }
+              ]
+            },
+            "generation": {
+              "mode": "Grounded generation from retrieved chunks only",
+              "prompt": "System:\nAnswer only from the retrieved public hospitality policy chunks below.\nIf the retrieved evidence is weak, say so and escalate.\nDo not use outside knowledge or invent requirements.\n\nUser question:\nWhat does IHG say about recruitment fees and forced labour?\n\nRetrieved context:\n[Chunk 1]\nDocument: IHG Supplier Code of Conduct\nSection: Supplier expectations, labour practices and remediation\nVersion: 2025\nContent: The public supplier code prohibits forced labour, child labour and recruitment fees, requires respect for freedom of association, and expects compliance with local wage, overtime and non-discrimination requirements.\n\n[Chunk 2]\nDocument: IHG Supplier Code of Conduct\nSection: Supplier expectations, labour practices and remediation\nVersion: 2025\nContent: IHG also says it may conduct unannounced assessments and on-site audits, and material breaches can lead to contract termination.\n\n[Chunk 3]\nDocument: IHG Supplier Code of Conduct\nSection: Supplier expectations, labour practices and remediation\nVersion: 2025\nContent: IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm.",
+              "question": "What does IHG say about recruitment fees and forced labour?"
+            }
+          },
           "piiDetected": [],
-          "disclaimer": "This guidance is for reference only. For PIPs, construction decisions, or disputes, consult your IHG relationship manager."
-        }
-      ]
-    },
-    {
-      "id": "46373eca-7c5f-475a-b669-657fb0d404d2",
-      "title": "New compliance chat",
-      "createdAt": "2026-04-20T15:46:34.344Z",
-      "updatedAt": "2026-04-20T15:46:34.344Z",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "messages": []
-    },
-    {
-      "id": "488d7daa-c1a1-4898-a71c-0426eca85e61",
-      "title": "Does our lobby signage configuration meet Holida...",
-      "createdAt": "2026-04-20T15:41:21.072Z",
-      "updatedAt": "2026-04-20T15:41:21.083Z",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "messages": [
-        {
-          "id": "f298c709-73db-4d51-9522-6e9e664e3304",
-          "role": "user",
-          "content": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
-          "timestamp": "2026-04-20T15:41:21.083Z"
+          "disclaimer": "This workspace is grounded in public IHG and Hilton documents. Confirm against the latest official source before making brand, legal, HR, procurement, or property-specific decisions."
         },
         {
-          "id": "9bcd131c-8d2c-43bd-8a50-7ba7502733b9",
+          "id": "bb1443b5-2b96-41a2-b3a3-90ccff34e4af",
+          "role": "user",
+          "content": "what IHG support works",
+          "timestamp": "2026-04-30T20:55:21.841Z"
+        },
+        {
+          "id": "8ec9c4b4-ad98-4050-83d3-1541a1f5e384",
           "role": "assistant",
-          "content": "Lobby signage must follow the approved Holiday Inn Express arrival sequence, with the primary logo lockup, wayfinding hierarchy, and guest information signage placed according to the current prototype package.\n\nProperties may not substitute local sign designs or move required signs outside the approved sightline sequence without written approval.\n\nThe Holiday Inn Express lobby must support a clear arrival path, visible front desk, approved seating mix, and brand-consistent lighting and finishes.",
-          "timestamp": "2026-04-20T15:41:21.083Z",
+          "content": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm.\n\nThe report says Hilton Supply Management works with more than 3.5 thousand tier-one suppliers serving nearly 19 thousand properties, and that Hilton reports its sourcing and human-rights progress through annual disclosures and performance tables.\n\nIHG says the code applies to colleagues in corporate offices, reservation centres and owned, leased and managed hotels, and that its principles are relevant across the wider IHG system, including franchised hotels.",
+          "timestamp": "2026-04-30T20:55:21.841Z",
           "citations": [
             {
-              "id": "hiex-us-brand-3-1-signage-configuration-chunk-1",
-              "sourceDocumentId": "hiex-us-brand-3-1-signage-configuration",
-              "title": "Holiday Inn Express Brand Standards Manual",
-              "section": "Section 3.1 - Lobby Signage Configuration",
-              "version": "2026.03",
-              "excerpt": "Lobby signage must follow the approved Holiday Inn Express arrival sequence, with the primary logo lockup, wayfinding hierarchy, and guest information signage placed according to the current prototype package.",
-              "lastUpdated": "2026-03-01",
-              "score": 0.566
+              "id": "ihg-supplier-code-2025-chunk-1",
+              "sourceDocumentId": "ihg-supplier-code-2025",
+              "title": "IHG Supplier Code of Conduct",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+              "docType": "supplier-code",
+              "section": "Supplier expectations, labour practices and remediation",
+              "version": "2025",
+              "excerpt": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm.",
+              "lastUpdated": "2025",
+              "score": 0.154,
+              "hybridScore": 0.234
             },
             {
-              "id": "hiex-us-brand-3-1-signage-configuration-chunk-2",
-              "sourceDocumentId": "hiex-us-brand-3-1-signage-configuration",
-              "title": "Holiday Inn Express Brand Standards Manual",
-              "section": "Section 3.1 - Lobby Signage Configuration",
-              "version": "2026.03",
-              "excerpt": "Properties may not substitute local sign designs or move required signs outside the approved sightline sequence without written approval.",
-              "lastUpdated": "2026-03-01",
-              "score": 0.456
+              "id": "ihg-code-conduct-speaking-up-2026-chunk-3",
+              "sourceDocumentId": "ihg-code-conduct-speaking-up-2026",
+              "title": "IHG Code of Conduct",
+              "sourceOrg": "IHG Hotels & Resorts",
+              "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/investors/corporate-governance/code-of-conduct/ihg-coc-en-2026.pdf",
+              "docType": "code-of-conduct",
+              "section": "Speaking up and responsible decision-making",
+              "version": "2026",
+              "excerpt": "IHG says the code applies to colleagues in corporate offices, reservation centres and owned, leased and managed hotels, and that its principles are relevant across the wider IHG system, including franchised hotels.",
+              "lastUpdated": "2026",
+              "score": 0.085,
+              "hybridScore": 0.145
             },
             {
-              "id": "hiex-us-brand-2-2-lobby-experience-chunk-1",
-              "sourceDocumentId": "hiex-us-brand-2-2-lobby-experience",
-              "title": "Holiday Inn Express Brand Standards Manual",
-              "section": "Section 2.2 - Lobby Experience",
-              "version": "2026.03",
-              "excerpt": "The Holiday Inn Express lobby must support a clear arrival path, visible front desk, approved seating mix, and brand-consistent lighting and finishes.",
-              "lastUpdated": "2026-03-01",
-              "score": 0.333
+              "id": "hilton-travel-with-purpose-2024-chunk-2",
+              "sourceDocumentId": "hilton-travel-with-purpose-2024",
+              "title": "Hilton Travel with Purpose Report",
+              "sourceOrg": "Hilton",
+              "sourceUrl": "https://travelwithpurpose.hilton.com/wp-content/uploads/sites/4/2025/06/2024report.pdf",
+              "docType": "responsible-business-report",
+              "section": "Responsible business, sourcing visibility and portfolio reporting",
+              "version": "2024",
+              "excerpt": "The report says Hilton Supply Management works with more than 3.5 thousand tier-one suppliers serving nearly 19 thousand properties, and that Hilton reports its sourcing and human-rights progress through annual disclosures and performance tables.",
+              "lastUpdated": "2025-06",
+              "score": 0.111,
+              "hybridScore": 0.131
             }
           ],
           "escalated": false,
+          "confidence": "medium",
+          "assuranceLabel": "Use with operator review",
+          "escalationTriggers": [],
+          "latencyMs": 7,
+          "retrievalSummary": {
+            "candidatesConsidered": 11,
+            "queryTokens": [
+              "what",
+              "ihg",
+              "support",
+              "works"
+            ],
+            "matchCount": 3,
+            "topHybridScore": 0.234,
+            "topSemanticScore": 0.154
+          },
+          "confidenceDiagnostics": {
+            "summary": "Evidence coverage was weaker than the answer threshold.",
+            "reasons": [],
+            "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
+            "queryTokens": [
+              "what",
+              "ihg",
+              "support",
+              "works"
+            ],
+            "candidatesConsidered": 11,
+            "matchCount": 3,
+            "topHybridScore": 0.234,
+            "topSemanticScore": 0.154
+          },
+          "relatedPolicies": [],
+          "ragTrace": {
+            "ingestion": {
+              "sourceDocuments": 6,
+              "chunksInIndex": 18,
+              "chunkingStrategy": "Sentence-aware chunking with ~36-word target blocks",
+              "filters": {
+                "brand": "Hospitality",
+                "region": "Global"
+              }
+            },
+            "retrieval": {
+              "normalizedQueryTokens": [
+                "what",
+                "ihg",
+                "support",
+                "works"
+              ],
+              "candidatesConsidered": 11,
+              "retrievedChunks": [
+                {
+                  "id": "ihg-supplier-code-2025-chunk-1",
+                  "sourceOrg": "IHG Hotels & Resorts",
+                  "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+                  "score": 0.154,
+                  "hybridScore": 0.234,
+                  "title": "IHG Supplier Code of Conduct",
+                  "section": "Supplier expectations, labour practices and remediation",
+                  "chunkIndex": 1,
+                  "titleOverlap": 1,
+                  "sectionOverlap": 0,
+                  "keywordOverlap": 0,
+                  "lexicalOverlap": 2,
+                  "excerpt": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm."
+                },
+                {
+                  "id": "ihg-code-conduct-speaking-up-2026-chunk-3",
+                  "sourceOrg": "IHG Hotels & Resorts",
+                  "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/investors/corporate-governance/code-of-conduct/ihg-coc-en-2026.pdf",
+                  "score": 0.085,
+                  "hybridScore": 0.145,
+                  "title": "IHG Code of Conduct",
+                  "section": "Speaking up and responsible decision-making",
+                  "chunkIndex": 3,
+                  "titleOverlap": 1,
+                  "sectionOverlap": 0,
+                  "keywordOverlap": 0,
+                  "lexicalOverlap": 1,
+                  "excerpt": "IHG says the code applies to colleagues in corporate offices, reservation centres and owned, leased and managed hotels, and that its principles are relevant across the wider IHG system, including franchised hotels."
+                },
+                {
+                  "id": "hilton-travel-with-purpose-2024-chunk-2",
+                  "sourceOrg": "Hilton",
+                  "sourceUrl": "https://travelwithpurpose.hilton.com/wp-content/uploads/sites/4/2025/06/2024report.pdf",
+                  "score": 0.111,
+                  "hybridScore": 0.131,
+                  "title": "Hilton Travel with Purpose Report",
+                  "section": "Responsible business, sourcing visibility and portfolio reporting",
+                  "chunkIndex": 2,
+                  "titleOverlap": 0,
+                  "sectionOverlap": 0,
+                  "keywordOverlap": 0,
+                  "lexicalOverlap": 1,
+                  "excerpt": "The report says Hilton Supply Management works with more than 3.5 thousand tier-one suppliers serving nearly 19 thousand properties, and that Hilton reports its sourcing and human-rights progress through annual disclosures and performance tables."
+                }
+              ]
+            },
+            "generation": {
+              "mode": "Grounded generation from retrieved chunks only",
+              "prompt": "System:\nAnswer only from the retrieved public hospitality policy chunks below.\nIf the retrieved evidence is weak, say so and escalate.\nDo not use outside knowledge or invent requirements.\n\nUser question:\nwhat IHG support works\n\nRetrieved context:\n[Chunk 1]\nDocument: IHG Supplier Code of Conduct\nSection: Supplier expectations, labour practices and remediation\nVersion: 2025\nContent: IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm.\n\n[Chunk 2]\nDocument: IHG Code of Conduct\nSection: Speaking up and responsible decision-making\nVersion: 2026\nContent: IHG says the code applies to colleagues in corporate offices, reservation centres and owned, leased and managed hotels, and that its principles are relevant across the wider IHG system, including franchised hotels.\n\n[Chunk 3]\nDocument: Hilton Travel with Purpose Report\nSection: Responsible business, sourcing visibility and portfolio reporting\nVersion: 2024\nContent: The report says Hilton Supply Management works with more than 3.5 thousand tier-one suppliers serving nearly 19 thousand properties, and that Hilton reports its sourcing and human-rights progress through annual disclosures and performance tables.",
+              "question": "what IHG support works"
+            }
+          },
           "piiDetected": [],
-          "disclaimer": "This guidance is for reference only. For PIPs, construction decisions, or disputes, consult your IHG relationship manager."
+          "disclaimer": "This workspace is grounded in public IHG and Hilton documents. Confirm against the latest official source before making brand, legal, HR, procurement, or property-specific decisions."
+        },
+        {
+          "id": "55842758-c933-4f13-a68c-1147ab65bfcf",
+          "role": "user",
+          "content": "how does daily schedule look like",
+          "timestamp": "2026-04-30T20:58:26.005Z"
+        },
+        {
+          "id": "253456a3-c5e0-4b82-9d87-381fb8f0e987",
+          "role": "assistant",
+          "content": "I could not retrieve a sufficiently relevant policy section from the current public hospitality policy corpus.\n\nPlease restate the question with the exact policy area, company, or source type.",
+          "timestamp": "2026-04-30T20:58:26.005Z",
+          "citations": [],
+          "escalated": true,
+          "confidence": "low",
+          "assuranceLabel": "Escalate for review",
+          "escalationTriggers": [],
+          "latencyMs": 4,
+          "retrievalSummary": {
+            "candidatesConsidered": 0,
+            "queryTokens": [
+              "how",
+              "does",
+              "daily",
+              "schedule",
+              "look",
+              "like"
+            ],
+            "matchCount": 0,
+            "topHybridScore": 0,
+            "topSemanticScore": 0
+          },
+          "confidenceDiagnostics": {
+            "summary": "No source section cleared the retrieval threshold for this question.",
+            "reasons": [
+              "No source section cleared the retrieval threshold for this question.",
+              "The strongest retrieved section scored below the low-confidence cutoff.",
+              "Very limited candidate coverage exists in the current indexed corpus."
+            ],
+            "recommendedAction": "Review whether this topic is under-covered and add or approve a source document for it.",
+            "queryTokens": [
+              "how",
+              "does",
+              "daily",
+              "schedule",
+              "look",
+              "like"
+            ],
+            "candidatesConsidered": 0,
+            "matchCount": 0,
+            "topHybridScore": 0,
+            "topSemanticScore": 0
+          },
+          "relatedPolicies": [],
+          "ragTrace": {
+            "ingestion": {
+              "sourceDocuments": 6,
+              "chunksInIndex": 18,
+              "chunkingStrategy": "Sentence-aware chunking with ~36-word target blocks",
+              "filters": {
+                "brand": "Hospitality",
+                "region": "Global"
+              }
+            },
+            "retrieval": {
+              "normalizedQueryTokens": [
+                "how",
+                "does",
+                "daily",
+                "schedule",
+                "look",
+                "like"
+              ],
+              "candidatesConsidered": 0,
+              "retrievedChunks": []
+            },
+            "generation": {
+              "mode": "Grounded generation from retrieved chunks only",
+              "prompt": "System:\nAnswer only from the retrieved public hospitality policy chunks below.\nIf the retrieved evidence is weak, say so and escalate.\nDo not use outside knowledge or invent requirements.\n\nUser question:\nhow does daily schedule look like\n\nRetrieved context:\n[No retrieved chunks]",
+              "question": "how does daily schedule look like"
+            }
+          },
+          "piiDetected": [],
+          "disclaimer": "This workspace is grounded in public IHG and Hilton documents. Confirm against the latest official source before making brand, legal, HR, procurement, or property-specific decisions."
         }
       ]
     }

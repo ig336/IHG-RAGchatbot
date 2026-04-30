@@ -1,112 +1,65 @@
 {
   "entries": [
     {
-      "timestamp": "2026-04-20T15:47:02.017Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
+      "timestamp": "2026-04-30T20:58:26.005Z",
+      "property": "Public source review",
+      "role": "Policy analyst",
+      "brand": "Hospitality",
+      "region": "Global",
+      "originalQuestionRedacted": "how does daily schedule look like",
       "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
+      "confidence": "low",
+      "escalated": true,
       "escalationTriggers": [],
       "topics": [
-        "Breakfast Bar"
+        "General"
       ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ],
-      "sessionId": "a9f37f00-2fa3-4240-8022-9342aef766ff"
+      "questionFingerprint": "how does daily schedule look like",
+      "citationIds": [],
+      "retrievalSummary": {
+        "candidatesConsidered": 0,
+        "queryTokens": [
+          "how",
+          "does",
+          "daily",
+          "schedule",
+          "look",
+          "like"
+        ],
+        "matchCount": 0,
+        "topHybridScore": 0,
+        "topSemanticScore": 0
+      },
+      "confidenceDiagnostics": {
+        "summary": "No source section cleared the retrieval threshold for this question.",
+        "reasons": [
+          "No source section cleared the retrieval threshold for this question.",
+          "The strongest retrieved section scored below the low-confidence cutoff.",
+          "Very limited candidate coverage exists in the current indexed corpus."
+        ],
+        "recommendedAction": "Review whether this topic is under-covered and add or approve a source document for it.",
+        "queryTokens": [
+          "how",
+          "does",
+          "daily",
+          "schedule",
+          "look",
+          "like"
+        ],
+        "candidatesConsidered": 0,
+        "matchCount": 0,
+        "topHybridScore": 0,
+        "topSemanticScore": 0
+      },
+      "sessionId": "64c044dc-355d-48a0-9062-05560b8fa703"
     },
     {
-      "timestamp": "2026-04-20T15:41:21.083Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Signage",
-        "Lobby"
-      ],
-      "citationIds": [
-        "hiex-us-brand-3-1-signage-configuration-chunk-1",
-        "hiex-us-brand-3-1-signage-configuration-chunk-2",
-        "hiex-us-brand-2-2-lobby-experience-chunk-1"
-      ],
-      "sessionId": "488d7daa-c1a1-4898-a71c-0426eca85e61"
-    },
-    {
-      "timestamp": "2026-04-20T15:23:52.918Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "what are fire standards",
-      "piiDetected": [],
-      "confidence": "medium",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Safety"
-      ],
-      "citationIds": [
-        "ihg-safety-2-4-fire-door-rating-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:23:33.472Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:20:14.947Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Signage",
-        "Lobby"
-      ],
-      "citationIds": [
-        "hiex-us-brand-3-1-signage-configuration-chunk-1",
-        "hiex-us-brand-3-1-signage-configuration-chunk-2",
-        "hiex-us-brand-2-2-lobby-experience-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:12:33.662Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "how commpliace works inholiday inn",
+      "timestamp": "2026-04-30T20:55:21.841Z",
+      "property": "Public source review",
+      "role": "Policy analyst",
+      "brand": "Hospitality",
+      "region": "Global",
+      "originalQuestionRedacted": "what IHG support works",
       "piiDetected": [],
       "confidence": "medium",
       "escalated": false,
@@ -114,246 +67,101 @@
       "topics": [
         "General"
       ],
+      "questionFingerprint": "what ihg support works",
       "citationIds": [
-        "hiex-us-brand-2-2-lobby-experience-chunk-1",
-        "hiex-us-brand-3-1-signage-configuration-chunk-1",
-        "hiex-us-brand-2-2-lobby-experience-chunk-2"
-      ]
+        "ihg-supplier-code-2025-chunk-1",
+        "ihg-code-conduct-speaking-up-2026-chunk-3",
+        "hilton-travel-with-purpose-2024-chunk-2"
+      ],
+      "retrievalSummary": {
+        "candidatesConsidered": 11,
+        "queryTokens": [
+          "what",
+          "ihg",
+          "support",
+          "works"
+        ],
+        "matchCount": 3,
+        "topHybridScore": 0.234,
+        "topSemanticScore": 0.154
+      },
+      "confidenceDiagnostics": {
+        "summary": "Evidence coverage was weaker than the answer threshold.",
+        "reasons": [],
+        "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
+        "queryTokens": [
+          "what",
+          "ihg",
+          "support",
+          "works"
+        ],
+        "candidatesConsidered": 11,
+        "matchCount": 3,
+        "topHybridScore": 0.234,
+        "topSemanticScore": 0.154
+      },
+      "sessionId": "64c044dc-355d-48a0-9062-05560b8fa703"
     },
     {
-      "timestamp": "2026-04-20T15:12:14.367Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What fire door rating is required for guest room corridor doors under IHG Brand Safety Standards?",
+      "timestamp": "2026-04-30T20:52:56.893Z",
+      "property": "Public source review",
+      "role": "Policy analyst",
+      "brand": "Hospitality",
+      "region": "Global",
+      "originalQuestionRedacted": "What does IHG say about recruitment fees and forced labour?",
       "piiDetected": [],
       "confidence": "high",
       "escalated": false,
       "escalationTriggers": [],
       "topics": [
-        "Safety"
+        "Human Rights"
       ],
+      "questionFingerprint": "what does ihg say about recruitment fees and forced labour",
       "citationIds": [
-        "ihg-safety-2-4-fire-door-rating-chunk-1",
-        "ihg-safety-2-4-fire-door-rating-chunk-2"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:11:55.252Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "does lobby meets signanture compliance",
-      "piiDetected": [],
-      "confidence": "medium",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Signage",
-        "Lobby"
+        "ihg-supplier-code-2025-chunk-2",
+        "ihg-supplier-code-2025-chunk-3",
+        "ihg-supplier-code-2025-chunk-1"
       ],
-      "citationIds": [
-        "hiex-us-brand-2-2-lobby-experience-chunk-1",
-        "hiex-us-brand-3-1-signage-configuration-chunk-1",
-        "hiex-us-brand-2-2-lobby-experience-chunk-2"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:11:31.228Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Signage",
-        "Lobby"
-      ],
-      "citationIds": [
-        "hiex-us-brand-3-1-signage-configuration-chunk-1",
-        "hiex-us-brand-3-1-signage-configuration-chunk-2",
-        "hiex-us-brand-2-2-lobby-experience-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:09:16.047Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:07:56.834Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T15:07:32.561Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T14:55:11.947Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What fire door rating is required for guest room corridor doors under IHG Brand Safety Standards?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Safety"
-      ],
-      "citationIds": [
-        "ihg-safety-2-4-fire-door-rating-chunk-1",
-        "ihg-safety-2-4-fire-door-rating-chunk-2"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T14:52:01.623Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "where is the breakfast bar",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T14:51:44.004Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "Does our lobby signage configuration meet Holiday Inn Express brand standards?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Signage",
-        "Lobby"
-      ],
-      "citationIds": [
-        "hiex-us-brand-3-1-signage-configuration-chunk-1",
-        "hiex-us-brand-3-1-signage-configuration-chunk-2",
-        "hiex-us-brand-2-2-lobby-experience-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T14:51:26.724Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T14:50:02.457Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1"
-      ]
-    },
-    {
-      "timestamp": "2026-04-20T14:48:40.761Z",
-      "property": "Holiday Inn Express Columbus North",
-      "role": "General Manager",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "originalQuestionRedacted": "What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Breakfast Bar"
-      ],
-      "citationIds": [
-        "hiex-us-brand-4-2-breakfast-bar-chunk-2",
-        "hiex-us-brand-4-2-breakfast-bar-chunk-1",
-        "hiex-us-brand-2-2-lobby-experience-chunk-2"
-      ]
+      "retrievalSummary": {
+        "candidatesConsidered": 18,
+        "queryTokens": [
+          "what",
+          "does",
+          "ihg",
+          "say",
+          "about",
+          "recruitment",
+          "fees",
+          "and",
+          "forced",
+          "labour"
+        ],
+        "matchCount": 3,
+        "topHybridScore": 0.765,
+        "topSemanticScore": 0.425
+      },
+      "confidenceDiagnostics": {
+        "summary": "Evidence coverage was weaker than the answer threshold.",
+        "reasons": [],
+        "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
+        "queryTokens": [
+          "what",
+          "does",
+          "ihg",
+          "say",
+          "about",
+          "recruitment",
+          "fees",
+          "and",
+          "forced",
+          "labour"
+        ],
+        "candidatesConsidered": 18,
+        "matchCount": 3,
+        "topHybridScore": 0.765,
+        "topSemanticScore": 0.425
+      },
+      "sessionId": "64c044dc-355d-48a0-9062-05560b8fa703"
     }
   ]
 }

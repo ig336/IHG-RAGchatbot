@@ -1,128 +1,130 @@
 {
   "documents": [
     {
-      "id": "hiex-us-brand-4-2-breakfast-bar",
-      "title": "Holiday Inn Express Brand Standards Manual",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "brand-standard",
-      "section": "Section 4.2 - Express Start Breakfast Bar",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
+      "id": "ihg-code-conduct-speaking-up-2026",
+      "title": "IHG Code of Conduct",
+      "sourceOrg": "IHG Hotels & Resorts",
+      "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/investors/corporate-governance/code-of-conduct/ihg-coc-en-2026.pdf",
+      "brand": "Hospitality",
+      "region": "Global",
+      "docType": "code-of-conduct",
+      "section": "Speaking up and responsible decision-making",
+      "version": "2026",
+      "lastUpdated": "2026",
       "keywords": [
-        "breakfast",
-        "express start",
-        "equipment",
-        "bar",
-        "bakery",
-        "beverage"
-      ],
-      "content": "Express Start Breakfast Bar locations must maintain branded counter presentation, hot and cold beverage equipment, bakery display fixtures, cereal dispensers, refrigerated dairy storage, and guest-facing signage that is visible from the queue. Operators should verify replacement equipment against the current procurement guide in Merlin before purchase."
-    },
-    {
-      "id": "hiex-us-brand-3-1-signage-configuration",
-      "title": "Holiday Inn Express Brand Standards Manual",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "brand-standard",
-      "section": "Section 3.1 - Lobby Signage Configuration",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
-      "keywords": [
-        "signage",
-        "lobby",
-        "logo",
-        "configuration",
-        "arrival"
-      ],
-      "content": "Lobby signage must follow the approved Holiday Inn Express arrival sequence, with the primary logo lockup, wayfinding hierarchy, and guest information signage placed according to the current prototype package. Properties may not substitute local sign designs or move required signs outside the approved sightline sequence without written approval."
-    },
-    {
-      "id": "ihg-safety-2-4-fire-door-rating",
-      "title": "IHG Brand Safety Standards",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "safety-standard",
-      "section": "Section 2.4 - Guest Room Corridor Doors",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
-      "keywords": [
-        "fire",
-        "door",
-        "rating",
-        "corridor",
+        "ethics",
+        "speaking up",
+        "reporting concerns",
         "safety",
-        "inspection"
+        "human rights",
+        "information security"
       ],
-      "content": "Guest room corridor doors must meet the current fire-rating requirement defined in the IHG Brand Safety Standards and must be installed, labeled, and maintained in accordance with the approved life-safety specification for the jurisdiction. Any replacement, field modification, or hardware change should be reviewed with the applicable life-safety and construction contacts before work begins."
+      "content": "IHG's public Code of Conduct says colleagues should use the code to make the right decisions, act with honesty and integrity, and raise concerns when something appears inconsistent with policy or law. The code covers reporting concerns, safety and security, human rights, conflicts of interest, bribery, information security, data handling and protecting company assets. IHG says the code applies to colleagues in corporate offices, reservation centres and owned, leased and managed hotels, and that its principles are relevant across the wider IHG system, including franchised hotels."
     },
     {
-      "id": "hiex-us-brand-2-2-lobby-experience",
-      "title": "Holiday Inn Express Brand Standards Manual",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "brand-standard",
-      "section": "Section 2.2 - Lobby Experience",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
+      "id": "ihg-human-rights-policy-2023",
+      "title": "IHG Human Rights Policy",
+      "sourceOrg": "IHG Hotels & Resorts",
+      "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/en-ihg-human-rights-policy-september-2019.pdf",
+      "brand": "Hospitality",
+      "region": "Global",
+      "docType": "human-rights",
+      "section": "Global commitment and salient issues",
+      "version": "2023.12",
+      "lastUpdated": "2023-12-21",
       "keywords": [
-        "lobby",
-        "front desk",
-        "arrival",
-        "seating"
+        "human rights",
+        "forced labour",
+        "child labour",
+        "guest welfare",
+        "trafficking",
+        "franchisees"
       ],
-      "content": "The Holiday Inn Express lobby must support a clear arrival path, visible front desk, approved seating mix, and brand-consistent lighting and finishes. Properties should use the current prototype package for any layout, finish, or fixture change that affects the guest arrival experience."
+      "content": "IHG says its human-rights commitment applies globally across corporate offices, reservation centres and managed hotels, and it expects owners, franchisees and suppliers to prevent, mitigate and address adverse human-rights impacts. Publicly identified priority issues include guest welfare, freedom of association, discrimination and harassment, wages and working hours, health and safety, forced labour and child labour, trafficking and sexual exploitation, and environmental and community impacts. IHG also states that franchised hotels are required to develop and implement a human-rights policy, and that suppliers are expected to follow the standards in the Supplier Code of Conduct."
     },
     {
-      "id": "ihg-governance-1-1-escalation",
-      "title": "IHG Compliance Governance Playbook",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "governance",
-      "section": "Section 1.1 - Escalation Triggers",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
+      "id": "ihg-supplier-code-2025",
+      "title": "IHG Supplier Code of Conduct",
+      "sourceOrg": "IHG Hotels & Resorts",
+      "sourceUrl": "https://www.ihgplc.com/~/media/Files/I/Ihg-Plc/responsible-business/policy-documents/english/ihg-supplier-code-of-conduct-policy-2025-english.pdf",
+      "brand": "Hospitality",
+      "region": "Global",
+      "docType": "supplier-code",
+      "section": "Supplier expectations, labour practices and remediation",
+      "version": "2025",
+      "lastUpdated": "2025",
       "keywords": [
-        "pip",
-        "dispute",
-        "construction",
-        "escalation"
+        "suppliers",
+        "audits",
+        "remediation",
+        "recruitment fees",
+        "labour practices",
+        "compliance"
       ],
-      "content": "Questions involving Property Improvement Plans, construction approvals, disputed interpretations, franchise termination risk, or jurisdiction-specific code decisions must be escalated to IHG field support. These topics require human review even when a related policy section is available."
+      "content": "IHG expects suppliers to comply with laws, identify and address human-rights risks, and provide or support remediation if their activities have caused or contributed to harm. The public supplier code prohibits forced labour, child labour and recruitment fees, requires respect for freedom of association, and expects compliance with local wage, overtime and non-discrimination requirements. IHG also says it may conduct unannounced assessments and on-site audits, and material breaches can lead to contract termination."
     },
     {
-      "id": "ihg-tech-1-3-merlin-sso",
-      "title": "IHG Merlin Integration Notes",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "integration",
-      "section": "Section 1.3 - Merlin Embedded Access",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
+      "id": "hilton-human-rights-principles-2021",
+      "title": "Hilton Human Rights Principles",
+      "sourceOrg": "Hilton",
+      "sourceUrl": "https://cr.hilton.com/wp-content/uploads/2021/04/Hilton-Human-Rights-Principles.pdf",
+      "brand": "Hospitality",
+      "region": "Global",
+      "docType": "human-rights",
+      "section": "Property obligations, hotline and core principles",
+      "version": "2021.04",
+      "lastUpdated": "2021-04",
       "keywords": [
-        "merlin",
-        "sso",
-        "embedded",
-        "login"
-      ],
-      "content": "The assistant should be embedded within Merlin behind existing franchisee authentication so users do not create a second login. User identity, property context, and role should be passed from Merlin into the assistant session to reduce manual entry and improve auditability."
-    },
-    {
-      "id": "ihg-privacy-2-1-chat-logs",
-      "title": "IHG AI Privacy Controls",
-      "brand": "Holiday Inn Express",
-      "region": "US",
-      "docType": "privacy",
-      "section": "Section 2.1 - Chat Log Data Handling",
-      "version": "2026.03",
-      "lastUpdated": "2026-03-01",
-      "keywords": [
+        "human rights",
+        "hotline",
+        "trafficking",
+        "safe environment",
         "privacy",
-        "pii",
-        "logs",
-        "redaction"
+        "franchise"
       ],
-      "content": "Chat logs should avoid storing unnecessary guest or employee personal data. Email addresses, phone numbers, payment card data, and government identifiers should be redacted before storage. Retention windows and access controls must be defined by IHG governance owners."
+      "content": "Hilton's public human-rights principles say its corporate offices, owned, leased and managed hotels, owners of managed and franchised properties, companies that manage franchised properties, and suppliers are required to abide by the principles in the document. Hilton highlights ethical standards, a healthy and safe environment, anti-harassment and non-discrimination, respect for privacy, fair wages and working hours, freedom of association and expression, and a prohibition on trafficking and exploitation. Hilton also says concerns can be reported through its hotline and that the principles should be read alongside the Code of Conduct and Responsible Sourcing Policy."
+    },
+    {
+      "id": "hilton-responsible-sourcing-2017",
+      "title": "Hilton Responsible Sourcing Policy",
+      "sourceOrg": "Hilton",
+      "sourceUrl": "https://cr.hilton.com/wp-content/uploads/2019/05/Hilton-Responsible-Sourcing-Policy.pdf",
+      "brand": "Hospitality",
+      "region": "Global",
+      "docType": "responsible-sourcing",
+      "section": "Supplier standards, reporting and trafficking prevention",
+      "version": "2017.03",
+      "lastUpdated": "2017-03",
+      "keywords": [
+        "responsible sourcing",
+        "suppliers",
+        "hotline",
+        "anti-bribery",
+        "human trafficking",
+        "environment"
+      ],
+      "content": "Hilton's public responsible sourcing policy expects suppliers to maintain legal compliance, fair dealing, anti-bribery controls, confidentiality protections and respect for human rights. The policy says suppliers and team members should report concerns through Hilton Supply Management contacts or the Hilton Hotline, and it prohibits forced labour, child labour, physical abuse and the use of Hilton properties, products or services to support trafficking or exploitation. Hilton also expects attention to worker safety, environmental performance, waste reduction and sustainable forestry practices."
+    },
+    {
+      "id": "hilton-travel-with-purpose-2024",
+      "title": "Hilton Travel with Purpose Report",
+      "sourceOrg": "Hilton",
+      "sourceUrl": "https://travelwithpurpose.hilton.com/wp-content/uploads/sites/4/2025/06/2024report.pdf",
+      "brand": "Hospitality",
+      "region": "Global",
+      "docType": "responsible-business-report",
+      "section": "Responsible business, sourcing visibility and portfolio reporting",
+      "version": "2024",
+      "lastUpdated": "2025-06",
+      "keywords": [
+        "travel with purpose",
+        "reporting",
+        "responsible business",
+        "supply chain",
+        "portfolio",
+        "insights"
+      ],
+      "content": "Hilton's 2024 Travel with Purpose reporting describes responsible business as a portfolio-wide program spanning human rights, responsible sourcing, community impact and environmental performance. The report says Hilton Supply Management works with more than 3.5 thousand tier-one suppliers serving nearly 19 thousand properties, and that Hilton reports its sourcing and human-rights progress through annual disclosures and performance tables. That public reporting structure is useful for identifying patterns, emerging issues and sourcing needs across a large hospitality network."
     }
   ]
 }

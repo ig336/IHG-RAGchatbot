@@ -3,25 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IHG Policy Compliance Assistant</title>
+    <title>Hospitality Policy Workspace</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main class="app-frame">
       <aside class="sidebar">
         <div class="sidebar-brand">
-          <div class="brand-kicker">IHG Hotels & Resorts</div>
-          <div class="brand-title">Policy Compliance Assistant</div>
-          <div class="brand-subtitle">Merlin-ready internal copilot</div>
+          <div class="brand-mark">IHG</div>
+          <div class="brand-kicker">Public source retrieval</div>
+          <div class="brand-title">Policy Retrieval</div>
+          <div class="brand-subtitle">Official public documents from IHG and Hilton.</div>
         </div>
 
         <button id="newChatButton" class="primary-sidebar-btn">+ New Chat</button>
 
         <div class="sidebar-section">
           <div class="sidebar-label">Workspace</div>
-          <button class="nav-btn active" data-tab="chat">Chat</button>
-          <button class="nav-btn" data-tab="governance">Governance Board</button>
-          <button class="nav-btn" data-tab="corpus">Corpus Admin</button>
+          <button class="nav-btn active" data-tab="chat">Ask</button>
+          <button class="nav-btn" data-tab="governance">Insights</button>
+          <button class="nav-btn" data-tab="corpus">Sources</button>
         </div>
 
         <div class="sidebar-section grow">
@@ -30,39 +31,75 @@
         </div>
 
         <div class="sidebar-footer">
-          <div class="footer-chip">Holiday Inn Express</div>
-          <div class="footer-chip muted">US pilot</div>
+          <div class="footer-chip">IHG</div>
+          <div class="footer-chip muted">Hilton</div>
         </div>
       </aside>
 
       <section class="workspace">
         <header class="workspace-header">
-          <div>
-            <div class="workspace-kicker">Cornell Tech BigCo Studio  |  Team 19  |  March 2026</div>
-            <h1 id="workspaceTitle">New compliance chat</h1>
+          <div class="workspace-heading">
+            <div class="workspace-kicker">Public-source retrieval</div>
+            <h1 id="workspaceTitle">Hospitality Policy Workspace</h1>
+            <p class="workspace-summary">
+              Search official hospitality governance, sourcing, and human-rights documents.
+            </p>
           </div>
-          <div class="status-group">
-            <span id="healthChip" class="status-chip">Checking runtime</span>
-            <span class="status-chip subdued">Grounded RAG mode</span>
-            <span class="status-chip subdued">Citations required</span>
+          <div class="workspace-aside">
+            <div class="status-group">
+              <span id="healthChip" class="status-chip">Checking runtime</span>
+              <span class="status-chip subdued">Grounded retrieval</span>
+            </div>
+            <div class="header-signal-grid">
+              <div class="header-signal">
+                <div class="header-signal-label">Workspace</div>
+                <div id="headerProperty" class="header-signal-value">Public source review</div>
+              </div>
+              <div class="header-signal">
+                <div class="header-signal-label">Corpus</div>
+                <div id="headerScope" class="header-signal-value">IHG + Hilton  |  Global</div>
+              </div>
+              <div class="header-signal">
+                <div class="header-signal-label">Mode</div>
+                <div id="headerRole" class="header-signal-value">Policy analyst</div>
+              </div>
+            </div>
           </div>
         </header>
 
         <section class="tab-panel active" data-panel="chat">
           <div class="chat-layout">
             <div class="chat-column">
+              <section class="chat-intro">
+                <div>
+                  <div class="chat-intro-label">Ask a question</div>
+                  <h2>Grounded answers from public hospitality sources.</h2>
+                </div>
+                <p class="chat-intro-note">
+                  Official public documents only. Low-coverage answers are flagged instead of guessed.
+                </p>
+                <div class="brief-grid">
+                  <article class="brief-card">
+                    <div class="brief-label">Workspace</div>
+                    <div id="briefContext" class="brief-value">Public source review  |  Policy analyst</div>
+                    <p class="brief-copy">Active review context.</p>
+                  </article>
+                  <article class="brief-card">
+                    <div class="brief-label">Response</div>
+                    <div id="briefAssurance" class="brief-value">Awaiting retrieval</div>
+                    <p id="briefAssuranceCopy" class="brief-copy">Evidence strength appears here.</p>
+                  </article>
+                </div>
+              </section>
+
               <div class="prompt-strip" id="promptStrip">
-                <button class="prompt-card" data-question="What equipment is required for the Express Start Breakfast Bar at Holiday Inn Express?">
-                  <span class="prompt-title">Breakfast Bar equipment</span>
-                  <span class="prompt-copy">Check Express Start requirements</span>
+                <button class="prompt-card" data-question="What does IHG say about recruitment fees and forced labour?">
+                  <span class="prompt-title">IHG labour standards</span>
+                  <span class="prompt-copy">Recruitment fees and forced labour</span>
                 </button>
-                <button class="prompt-card" data-question="Does our lobby signage configuration meet Holiday Inn Express brand standards?">
-                  <span class="prompt-title">Lobby signage</span>
-                  <span class="prompt-copy">Validate arrival sequence guidance</span>
-                </button>
-                <button class="prompt-card" data-question="What fire door rating is required for guest room corridor doors under IHG Brand Safety Standards?">
-                  <span class="prompt-title">Fire door requirement</span>
-                  <span class="prompt-copy">Review safety-standard language</span>
+                <button class="prompt-card" data-question="How should suppliers report concerns under Hilton's Responsible Sourcing Policy?">
+                  <span class="prompt-title">Hilton supplier reporting</span>
+                  <span class="prompt-copy">Reporting channels and escalation</span>
                 </button>
               </div>
 
@@ -72,36 +109,39 @@
                 <textarea
                   id="questionInput"
                   rows="4"
-                  placeholder="Ask a compliance question grounded in Holiday Inn Express US policy documents..."
+                  placeholder="Ask a policy question..."
                 ></textarea>
                 <div class="composer-footer">
-                  <div class="composer-note">Avoid guest personal data. Sensitive strings are redacted before storage.</div>
+                  <div class="composer-note">Sensitive data is redacted before logging.</div>
                   <button type="submit" id="sendButton">Send</button>
                 </div>
               </form>
             </div>
 
             <aside class="inspector">
-              <div class="inspector-card">
-                <div class="inspector-label">Active Context</div>
-                <div id="contextSummary" class="inspector-copy">Holiday Inn Express  |  US  |  General Manager</div>
-              </div>
-
-              <div class="inspector-card">
-                <div class="inspector-label">Last Answer Sources</div>
-                <div id="inspectorCitations" class="inspector-stack">
-                  <div class="empty-state">Send a question to inspect the cited policy sections.</div>
+              <div class="inspector-card signal-card">
+                <div class="inspector-label">Answer status</div>
+                <div id="assuranceLevel" class="assurance-title">Awaiting question</div>
+                <p id="assuranceCopy" class="assurance-copy">
+                  Submit a question to review evidence strength and escalation status.
+                </p>
+                <div id="assurancePills" class="signal-pills">
+                  <span class="meta-pill neutral">No response yet</span>
                 </div>
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Guardrails</div>
-                <ul class="guardrail-list">
-                  <li>Only answers from retrieved IHG policy content</li>
-                  <li>Escalates PIP, construction, and dispute workflows</li>
-                  <li>Redacts PII before logging</li>
-                  <li>Returns source-cited policy evidence</li>
-                </ul>
+                <div class="inspector-label">Sources</div>
+                <div id="inspectorCitations" class="inspector-stack">
+                  <div class="empty-state">Cited source sections appear here.</div>
+                </div>
+              </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Related policies</div>
+                <div id="relatedPoliciesList" class="inspector-stack">
+                  <div class="empty-state">Adjacent or cross-company sources appear when relevant.</div>
+                </div>
               </div>
             </aside>
           </div>
@@ -110,33 +150,43 @@
         <section class="tab-panel" data-panel="governance">
           <div class="panel-header">
             <div>
-              <h2>Governance Board</h2>
-              <p>Operational visibility for confidence, escalations, privacy flags, session activity, and corpus freshness.</p>
+              <h2>Insights</h2>
+              <p>Usage, repeat searches, and source freshness.</p>
             </div>
-            <button id="resetLogsButton" class="secondary-btn">Reset Demo Logs</button>
+            <button id="resetLogsButton" class="secondary-btn">Reset Logs</button>
           </div>
 
           <section id="metricsGrid" class="metrics-grid"></section>
 
           <section class="board-grid">
             <article class="board-card">
-              <div class="board-title">Top Query Topics</div>
+              <div class="board-title">Top topics</div>
               <div id="topicsList" class="topic-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Operational Notes</div>
-              <ul class="board-list">
-                <li>Session history is persisted in the local MVP backend.</li>
-                <li>Low-confidence answers escalate instead of guessing.</li>
-                <li>PII flags are logged after redaction, not in raw form.</li>
-                <li>Corpus freshness is tied to source document ingestion.</li>
-              </ul>
+              <div class="board-title">Repeat high-confidence searches</div>
+              <div id="repeatSearchList" class="log-list"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Coverage signals</div>
+              <div id="coverageSignalsList" class="log-list"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Version governance</div>
+              <div id="versioningList" class="log-list"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Low-confidence review</div>
+              <div id="lowConfidenceReviewList" class="log-list"></div>
             </article>
           </section>
 
           <article class="board-card log-card">
-            <div class="board-title">Recent Query Log</div>
+            <div class="board-title">Recent queries</div>
             <div id="recentLogs" class="log-list"></div>
           </article>
         </section>
@@ -144,27 +194,28 @@
         <section class="tab-panel" data-panel="corpus">
           <div class="panel-header">
             <div>
-              <h2>Corpus Admin</h2>
-              <p>Add source documents, review the active corpus, and keep the retrieval layer current.</p>
+              <h2>Source Register</h2>
+              <p>Official public sources and active indexed versions.</p>
             </div>
           </div>
 
           <section class="corpus-grid">
             <article class="board-card">
-              <div class="board-title">Ingest Source Document</div>
+              <div class="board-title">Register source</div>
+              <div class="status-message">A newer version replaces the older indexed version for the same title and section.</div>
               <form id="documentForm" class="document-form">
-                <input name="title" placeholder="Document title" value="Holiday Inn Express Brand Standards Manual" />
+                <input name="title" placeholder="Document title" />
                 <input name="section" placeholder="Section" />
-                <input name="version" placeholder="Version" value="2026.03" />
-                <input name="docType" placeholder="Document type" value="brand-standard" />
-                <textarea name="content" rows="7" placeholder="Paste a policy section. The ingestion layer will split it into retrievable chunks."></textarea>
-                <button type="submit">Ingest Source Document</button>
+                <input name="version" placeholder="Version" />
+                <input name="docType" placeholder="Document type" />
+                <textarea name="content" rows="7" placeholder="Paste a public source section summary for retrieval."></textarea>
+                <button type="submit">Add source</button>
               </form>
               <div id="documentStatus" class="status-message"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Active Source Documents</div>
+              <div class="board-title">Active sources</div>
               <div id="documentsList" class="documents-list"></div>
             </article>
           </section>

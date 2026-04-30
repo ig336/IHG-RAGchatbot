@@ -21,8 +21,15 @@ const MIME_TYPES = {
   ".svg": "image/svg+xml"
 };
 
+const WORKSPACE_DEFAULTS = {
+  brand: "Hospitality",
+  region: "Global",
+  property: "Public source review",
+  role: "Policy analyst"
+};
+
 const disclaimer =
-  "This guidance is for reference only. For PIPs, construction decisions, or disputes, consult your IHG relationship manager.";
+  "This workspace is grounded in public IHG and Hilton documents. Confirm against the latest official source before making brand, legal, HR, procurement, or property-specific decisions.";
 
 function readJson(filePath, fallback) {
   try {
@@ -39,14 +46,20 @@ function writeJson(filePath, payload) {
 function sendJson(response, statusCode, payload) {
   response.writeHead(statusCode, {
     "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "no-store"
+    "Cache-Control": "no-store",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type"
   });
   response.end(JSON.stringify(payload));
 }
 
 function sendText(response, statusCode, text) {
   response.writeHead(statusCode, {
-    "Content-Type": "text/plain; charset=utf-8"
+    "Content-Type": "text/plain; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type"
   });
   response.end(text);
 }
@@ -101,6 +114,11 @@ function tokenize(value) {
     .filter((token) => token.length > 2);
 }
 
+function uniqueOverlapCount(leftTokens, rightContent) {
+  const rightTokens = new Set(tokenize(rightContent));
+  return new Set(leftTokens.filter((token) => rightTokens.has(token))).size;
+}
+
 function countTerms(tokens) {
   return tokens.reduce((accumulator, token) => {
     accumulator[token] = (accumulator[token] || 0) + 1;
@@ -142,6 +160,8 @@ function chunkDocument(document) {
     id: `${document.id}-chunk-${index + 1}`,
     sourceDocumentId: document.id,
     title: document.title,
+    sourceOrg: document.sourceOrg,
+    sourceUrl: document.sourceUrl,
     brand: document.brand,
     region: document.region,
     docType: document.docType,
@@ -154,8 +174,86 @@ function chunkDocument(document) {
   }));
 }
 
+function documentIdentityKey(document) {
+  return [
+    String(document.brand || "").toLowerCase(),
+    String(document.region || "").toLowerCase(),
+    String(document.docType || "").toLowerCase(),
+    String(document.title || "").toLowerCase(),
+    String(document.section || "").toLowerCase()
+  ].join("::");
+}
+
+function parseVersionParts(version) {
+  return String(version || "")
+    .split(/[^0-9a-z]+/i)
+    .filter(Boolean)
+    .map((part) => (/^\d+$/.test(part) ? Number(part) : part.toLowerCase()));
+}
+
+function compareVersions(left, right) {
+  const leftParts = parseVersionParts(left);
+  const rightParts = parseVersionParts(right);
+  const length = Math.max(leftParts.length, rightParts.length);
+
+  for (let index = 0; index < length; index += 1) {
+    const leftPart = leftParts[index];
+    const rightPart = rightParts[index];
+
+    if (leftPart === undefined) {
+      return -1;
+    }
+    if (rightPart === undefined) {
+      return 1;
+    }
+
+    if (typeof leftPart === "number" && typeof rightPart === "number") {
+      if (leftPart !== rightPart) {
+        return leftPart > rightPart ? 1 : -1;
+      }
+      continue;
+    }
+
+    const comparison = String(leftPart).localeCompare(String(rightPart));
+    if (comparison !== 0) {
+      return comparison > 0 ? 1 : -1;
+    }
+  }
+
+  return 0;
+}
+
+function comparePolicyFreshness(left, right) {
+  const versionComparison = compareVersions(left.version, right.version);
+  if (versionComparison !== 0) {
+    return versionComparison;
+  }
+
+  const leftUpdated = new Date(left.lastUpdated || 0).getTime();
+  const rightUpdated = new Date(right.lastUpdated || 0).getTime();
+  if (leftUpdated !== rightUpdated) {
+    return leftUpdated > rightUpdated ? 1 : -1;
+  }
+
+  return String(left.id || "").localeCompare(String(right.id || ""));
+}
+
+function latestDocumentsOnly(documents) {
+  const latestByKey = new Map();
+
+  documents.forEach((document) => {
+    const key = documentIdentityKey(document);
+    const existing = latestByKey.get(key);
+    if (!existing || comparePolicyFreshness(document, existing) > 0) {
+      latestByKey.set(key, document);
+    }
+  });
+
+  return Array.from(latestByKey.values());
+}
+
 function buildRagIndex(documents) {
-  const chunks = documents.flatMap(chunkDocument);
+  const chunks = latestDocumentsOnly(documents).flatMap(chunkDocument);
   const documentFrequency = {};
 
   chunks.forEach((chunk) => {
@@ -252,28 +350,40 @@ function extractSignals(question) {
   const lower = question.toLowerCase();
   const escalationTriggers = [];
 
-  if (/\bpip\b|property improvement plan/.test(lower)) {
-    escalationTriggers.push("PIP");
+  if (/legal|lawyer|lawsuit|litigation|regulator|regulatory|investigation/.test(lower)) {
+    escalationTriggers.push("legal");
   }
-  if (/construction|renovation|contractor|permit|drawings/.test(lower)) {
-    escalationTriggers.push("construction");
+  if (/contract approval|termination|dismissal|disciplinary|employment claim/.test(lower)) {
+    escalationTriggers.push("employment");
   }
-  if (/dispute|appeal|legal|lawyer|termination/.test(lower)) {
-    escalationTriggers.push("dispute");
+  if (/property-specific|hotel-specific|owner approval|contract clause/.test(lower)) {
+    escalationTriggers.push("local review");
   }
 
   const topics = [];
-  if (/breakfast|food|beverage|f&b/.test(lower)) {
-    topics.push("Breakfast Bar");
+  if (/human rights|forced labor|forced labour|child labor|child labour|recruitment fee|recruitment fees/.test(lower)) {
+    topics.push("Human Rights");
   }
-  if (/signage|sign|logo|wayfinding/.test(lower)) {
-    topics.push("Signage");
+  if (/supplier|sourcing|procurement|vendor|audit|remediation/.test(lower)) {
+    topics.push("Sourcing");
   }
-  if (/fire|door|corridor|safety|inspection/.test(lower)) {
+  if (/code of conduct|ethic|bribery|corruption|conflict of interest|speak up|hotline/.test(lower)) {
+    topics.push("Ethics");
+  }
+  if (/trafficking|exploitation|abuse|harassment|discrimination/.test(lower)) {
+    topics.push("Protection");
+  }
+  if (/privacy|data|information security|confidential/.test(lower)) {
+    topics.push("Privacy");
+  }
+  if (/safety|health|security/.test(lower)) {
     topics.push("Safety");
   }
-  if (/lobby|arrival|front desk/.test(lower)) {
-    topics.push("Lobby");
+  if (/environment|waste|water|carbon|forestry|sustainab/.test(lower)) {
+    topics.push("Environment");
+  }
+  if (/trend|pattern|regional|insight|awareness|repeat search|repeated question/.test(lower)) {
+    topics.push("Insights");
   }
   if (!topics.length) {
     topics.push("General");
@@ -325,50 +435,127 @@ function detectAndRedactPII(text) {
 
 function retrieveChunks(question, brand, region, limit = 3) {
   const query = vectorizeQuery(question, ragIndex.idf);
+  const queryTokens = query.tokens;
   const candidates = ragIndex.chunks
-    .filter((chunk) => chunk.brand === brand && chunk.region === region)
-    .map((chunk) => ({
-      ...chunk,
-      score: cosineSimilarity(query, chunk),
-      lexicalOverlap: tokenize(question).filter((token) =>
-        tokenize(`${chunk.section} ${chunk.content} ${chunk.keywords.join(" ")}`).includes(token)
-      ).length
-    }))
-    .filter((chunk) => chunk.score > 0 || chunk.lexicalOverlap > 0)
+    .filter((chunk) => (!brand || chunk.brand === brand) && (!region || chunk.region === region))
+    .map((chunk) => {
+      const semanticScore = cosineSimilarity(query, chunk);
+      const titleOverlap = uniqueOverlapCount(queryTokens, chunk.title);
+      const sectionOverlap = uniqueOverlapCount(queryTokens, chunk.section);
+      const keywordOverlap = uniqueOverlapCount(queryTokens, chunk.keywords.join(" "));
+      const lexicalOverlap = uniqueOverlapCount(queryTokens, `${chunk.section} ${chunk.content} ${chunk.keywords.join(" ")}`);
+      const hybridScore =
+        semanticScore +
+        Math.min(0.12, titleOverlap * 0.04) +
+        Math.min(0.14, sectionOverlap * 0.05) +
+        Math.min(0.1, keywordOverlap * 0.04) +
+        Math.min(0.14, lexicalOverlap * 0.02);
+
+      return {
+        ...chunk,
+        score: semanticScore,
+        titleOverlap,
+        sectionOverlap,
+        keywordOverlap,
+        lexicalOverlap,
+        hybridScore
+      };
+    })
+    .filter((chunk) => chunk.hybridScore > 0 || chunk.lexicalOverlap > 0)
     .sort((left, right) => {
-      if (right.score === left.score) {
+      if (right.hybridScore === left.hybridScore) {
         return right.lexicalOverlap - left.lexicalOverlap;
       }
-      return right.score - left.score;
+      return right.hybridScore - left.hybridScore;
     });
 
-  const topScore = candidates[0]?.score || 0;
-  const scoreFloor = topScore >= 0.25 ? Math.max(0.22, topScore * 0.55) : 0;
+  const topScore = candidates[0]?.hybridScore || 0;
+  const scoreFloor = topScore >= 0.3 ? Math.max(0.22, topScore * 0.58) : 0;
   const matches = candidates
     .filter((chunk) => {
-      if (topScore >= 0.25) {
-        return chunk.score >= scoreFloor;
+      if (topScore >= 0.3) {
+        return chunk.hybridScore >= scoreFloor;
       }
-      return chunk.score > 0 || chunk.lexicalOverlap >= 2;
+      return chunk.hybridScore > 0 || chunk.lexicalOverlap >= 2;
     })
     .slice(0, limit);
 
   return {
-    queryTokens: query.tokens,
+    queryTokens,
     candidatesConsidered: candidates.length,
+    candidates,
     matches
   };
 }
 
 function confidenceFromMatches(matches) {
-  const topScore = matches[0]?.score || 0;
-  if (topScore >= 0.35) {
+  const topScore = matches[0]?.hybridScore || matches[0]?.score || 0;
+  if (topScore >= 0.4) {
     return "high";
   }
-  if (topScore >= 0.18) {
+  if (topScore >= 0.22) {
     return "medium";
   }
   return "low";
+}
+
+function assuranceLabelFromConfidence(confidence, escalated) {
+  if (escalated) {
+    return "Escalate for review";
+  }
+  if (confidence === "high") {
+    return "Strong policy support";
+  }
+  if (confidence === "medium") {
+    return "Use with operator review";
+  }
+  return "Evidence too weak";
+}
+
+function buildConfidenceDiagnostics(question, retrieval, matches, signals, confidence) {
+  const topMatch = matches[0] || null;
+  const topHybridScore = Number((topMatch?.hybridScore || 0).toFixed(3));
+  const topSemanticScore = Number((topMatch?.score || 0).toFixed(3));
+  const reasons = [];
+
+  if (!matches.length) {
+    reasons.push("No source section cleared the retrieval threshold for this question.");
+  }
+  if (confidence === "low" && topHybridScore < 0.22) {
+    reasons.push("The strongest retrieved section scored below the low-confidence cutoff.");
+  }
+  if (matches.length === 1) {
+    reasons.push("Only one supporting section was retrieved.");
+  }
+  if (retrieval.candidatesConsidered <= 2) {
+    reasons.push("Very limited candidate coverage exists in the current indexed corpus.");
+  }
+  if (topMatch && topMatch.lexicalOverlap <= 1 && retrieval.queryTokens.length >= 4) {
+    reasons.push("The question wording had weak term overlap with indexed section language.");
+  }
+  if (signals.escalationTriggers.length) {
+    reasons.push(`This question also triggered escalation guidance for ${signals.escalationTriggers.join(", ")}.`);
+  }
+
+  let recommendedAction = "Ask a narrower question with the exact policy area, company, or source name.";
+  if (!matches.length || retrieval.candidatesConsidered <= 2) {
+    recommendedAction = "Review whether this topic is under-covered and add or approve a source document for it.";
+  } else if (signals.escalationTriggers.length) {
+    recommendedAction = "Route this question to the responsible legal, HR, procurement, or brand owner for review.";
+  } else if (matches.length === 1) {
+    recommendedAction = "Validate against the cited source directly or refine the question to retrieve more supporting sections.";
+  }
+
+  return {
+    summary: reasons[0] || "Evidence coverage was weaker than the answer threshold.",
+    reasons,
+    recommendedAction,
+    queryTokens: retrieval.queryTokens,
+    candidatesConsidered: retrieval.candidatesConsidered,
+    matchCount: matches.length,
+    topHybridScore,
+    topSemanticScore
+  };
 }
 
 function buildGroundingPrompt(question, matches) {
@@ -386,7 +573,7 @@ function buildGroundingPrompt(question, matches) {
 
   return [
     "System:",
-    "Answer only from the retrieved IHG policy chunks below.",
+    "Answer only from the retrieved public hospitality policy chunks below.",
     "If the retrieved evidence is weak, say so and escalate.",
     "Do not use outside knowledge or invent requirements.",
     "",
@@ -421,22 +608,22 @@ function uniqueEvidenceLines(matches) {
 function generateGroundedAnswer(question, matches, confidence, escalationTriggers) {
   if (!matches.length) {
     return [
-      "I could not retrieve a sufficiently relevant policy chunk for that question from the current Holiday Inn Express US corpus.",
-      "Please restate the question with the exact policy area, or escalate to IHG field support."
+      "I could not retrieve a sufficiently relevant policy section from the current public hospitality policy corpus.",
+      "Please restate the question with the exact policy area, company, or source type."
     ].join("\n\n");
   }
 
   if (escalationTriggers.length) {
     return [
-      `This query should be escalated to IHG field support because it involves ${escalationTriggers.join(", ")} decisions.`,
-      "I am returning the closest retrieved policy chunk below so the team can prepare for that escalation, but this should not be treated as final approval."
+      `This query should be reviewed by the appropriate legal, HR, procurement, or brand owner because it involves ${escalationTriggers.join(", ")} decisions.`,
+      "I am returning the closest retrieved policy support below so the team can review the relevant public guidance, but it should not be treated as final approval."
     ].join("\n\n");
   }
 
   if (confidence === "low") {
     return [
-      "I retrieved partial policy context, but confidence is too low to provide a reliable compliance answer.",
-      "Please ask a narrower question or escalate to IHG field support."
+      "I retrieved partial policy context, but confidence is too low to provide a reliable answer.",
+      "Please ask a narrower question or identify the exact company and policy area you want to review."
     ].join("\n\n");
   }
 
@@ -448,12 +635,68 @@ function summarizeCitations(matches) {
     id: match.id,
     sourceDocumentId: match.sourceDocumentId,
     title: match.title,
+    sourceOrg: match.sourceOrg,
+    sourceUrl: match.sourceUrl,
+    docType: match.docType,
     section: match.section,
     version: match.version,
     excerpt: match.content,
     lastUpdated: match.lastUpdated,
-    score: Number(match.score.toFixed(3))
+    score: Number(match.score.toFixed(3)),
+    hybridScore: Number(match.hybridScore.toFixed(3))
   }));
+}
+
+function normalizeQuestionFingerprint(question) {
+  return tokenize(question).join(" ");
+}
+
+function summarizeRelatedPolicies(candidates, matches, topics) {
+  const matchedSections = new Set(matches.map((match) => `${match.sourceDocumentId}::${match.section}`));
+  const topicSet = new Set(topics || []);
+  const primarySourceOrg = matches[0]?.sourceOrg || null;
+  const related = [];
+
+  candidates.forEach((candidate) => {
+    const candidateKey = `${candidate.sourceDocumentId}::${candidate.section}`;
+    if (matchedSections.has(candidateKey)) {
+      return;
+    }
+    if (related.length >= 3) {
+      return;
+    }
+    if (candidate.hybridScore < 0.18 && candidate.lexicalOverlap < 2) {
+      return;
+    }
+
+    let reason = "Related policy section";
+    if (primarySourceOrg && candidate.sourceOrg && candidate.sourceOrg !== primarySourceOrg) {
+      reason = `Comparable guidance from ${candidate.sourceOrg}`;
+    } else if (topicSet.has("Human Rights") && /supplier|sourcing|procurement/i.test(candidate.content)) {
+      reason = "Related supplier obligations and remediation guidance";
+    } else if (topicSet.has("Sourcing") && /human rights|trafficking|forced labour|forced labor/i.test(candidate.content)) {
+      reason = "Useful for connected labour and human-rights requirements";
+    } else if (topicSet.has("Ethics") && /hotline|report|speak up/i.test(candidate.content)) {
+      reason = "Related reporting and escalation guidance";
+    } else if (topicSet.has("Environment") && /report|portfolio|supplier|waste|water|carbon/i.test(candidate.content)) {
+      reason = "Useful adjacent sustainability or sourcing context";
+    } else if (candidate.docType === "responsible-business-report") {
+      reason = "Useful portfolio context for trend analysis";
+    }
+
+    related.push({
+      id: candidate.id,
+      title: candidate.title,
+      sourceOrg: candidate.sourceOrg,
+      sourceUrl: candidate.sourceUrl,
+      section: candidate.section,
+      version: candidate.version,
+      docType: candidate.docType,
+      reason
+    });
+  });
+
+  return related;
 }
 
 function appendLog(entry) {
@@ -472,14 +715,61 @@ function computeAnalytics() {
   const piiFlags = logs.entries.filter((entry) => entry.piiDetected.length > 0).length;
   const lowConfidence = logs.entries.filter((entry) => entry.confidence === "low").length;
   const byTopic = {};
+  const repeatedHighConfidenceTopics = {};
+  const repeatedQuestions = {};
+  const coverageSignals = {};
 
   logs.entries.forEach((entry) => {
     entry.topics.forEach((topic) => {
       byTopic[topic] = (byTopic[topic] || 0) + 1;
+
+      if (entry.confidence === "high") {
+        const topicBucket = repeatedHighConfidenceTopics[topic] || {
+          topic,
+          count: 0,
+          uniqueSessions: new Set(),
+          regions: new Set()
+        };
+        topicBucket.count += 1;
+        topicBucket.uniqueSessions.add(entry.sessionId || `${entry.region}-${entry.property}`);
+        topicBucket.regions.add(entry.region || "Unknown");
+        repeatedHighConfidenceTopics[topic] = topicBucket;
+      }
+
+      const coverageKey = topic;
+      const coverageBucket = coverageSignals[coverageKey] || {
+        topic,
+        count: 0,
+        escalations: 0,
+        lowConfidence: 0
+      };
+      coverageBucket.count += 1;
+      if (entry.escalated) {
+        coverageBucket.escalations += 1;
+      }
+      if (entry.confidence === "low") {
+        coverageBucket.lowConfidence += 1;
+      }
+      coverageSignals[coverageKey] = coverageBucket;
     });
+
+    const fingerprint = entry.questionFingerprint || normalizeQuestionFingerprint(entry.originalQuestionRedacted);
+    const questionBucket = repeatedQuestions[fingerprint] || {
+      question: entry.originalQuestionRedacted,
+      count: 0,
+      highConfidenceCount: 0,
+      topics: new Set()
+    };
+    questionBucket.count += 1;
+    if (entry.confidence === "high") {
+      questionBucket.highConfidenceCount += 1;
+    }
+    entry.topics.forEach((topic) => questionBucket.topics.add(topic));
+    repeatedQuestions[fingerprint] = questionBucket;
   });
 
-  const lastUpdated = corpus.documents
+  const latestDocuments = latestDocumentsOnly(corpus.documents);
+  const lastUpdated = latestDocuments
     .map((document) => new Date(document.lastUpdated).getTime())
     .sort((left, right) => right - left)[0];
 
@@ -489,21 +779,70 @@ function computeAnalytics() {
     escalationRate: totalQueries ? Math.round((escalated / totalQueries) * 100) : 0,
     piiFlagRate: totalQueries ? Math.round((piiFlags / totalQueries) * 100) : 0,
     lowConfidenceRate: totalQueries ? Math.round((lowConfidence / totalQueries) * 100) : 0,
-    corpusDocuments: corpus.documents.length,
+    corpusDocuments: latestDocuments.length,
     ragChunks: ragIndex.chunks.length,
     corpusLastUpdated: lastUpdated ? new Date(lastUpdated).toISOString().slice(0, 10) : "n/a",
     topTopics: Object.entries(byTopic)
       .sort((left, right) => right[1] - left[1])
       .slice(0, 5)
       .map(([topic, count]) => ({ topic, count })),
-    recentLogs: logs.entries.slice(0, 10)
+    repeatHighConfidenceTopics: Object.values(repeatedHighConfidenceTopics)
+      .filter((topic) => topic.count > 1)
+      .sort((left, right) => right.count - left.count)
+      .slice(0, 5)
+      .map((topic) => ({
+        topic: topic.topic,
+        count: topic.count,
+        uniqueSessions: topic.uniqueSessions.size,
+        regions: Array.from(topic.regions)
+      })),
+    repeatedQuestions: Object.values(repeatedQuestions)
+      .filter((item) => item.highConfidenceCount > 1)
+      .sort((left, right) => right.highConfidenceCount - left.highConfidenceCount)
+      .slice(0, 5)
+      .map((item) => ({
+        question: item.question,
+        count: item.count,
+        highConfidenceCount: item.highConfidenceCount,
+        topics: Array.from(item.topics)
+      })),
+    coverageSignals: Object.values(coverageSignals)
+      .sort((left, right) => {
+        const leftScore = left.count + left.escalations + left.lowConfidence;
+        const rightScore = right.count + right.escalations + right.lowConfidence;
+        return rightScore - leftScore;
+      })
+      .slice(0, 5),
+    lowConfidenceDiagnostics: logs.entries
+      .filter((entry) => entry.confidence === "low")
+      .slice(0, 5)
+      .map((entry) => ({
+        timestamp: entry.timestamp,
+        question: entry.originalQuestionRedacted,
+        property: entry.property,
+        role: entry.role,
+        topics: entry.topics,
+        escalationTriggers: entry.escalationTriggers,
+        summary: entry.confidenceDiagnostics?.summary || "Evidence coverage was below the answer threshold.",
+        reasons: entry.confidenceDiagnostics?.reasons || [],
+        recommendedAction:
+          entry.confidenceDiagnostics?.recommendedAction || "Review the source set or refine the question.",
+        retrievalSummary: entry.retrievalSummary || null
+      })),
+    recentLogs: logs.entries.slice(0, 10),
+    policyVersioning: {
+      indexedPolicySet: "Latest version only",
+      typicalReviewCadence: "Review cadence varies by publisher",
+      activeDocuments: latestDocuments.length
+    }
   };
 }
 
 function buildRagTrace(question, brand, region, retrieval, matches, prompt) {
+  const latestDocuments = latestDocumentsOnly(loadPolicies().documents);
   return {
     ingestion: {
-      sourceDocuments: loadPolicies().documents.length,
+      sourceDocuments: latestDocuments.length,
       chunksInIndex: ragIndex.chunks.length,
       chunkingStrategy: "Sentence-aware chunking with ~36-word target blocks",
       filters: { brand, region }
@@ -513,10 +852,17 @@ function buildRagTrace(question, brand, region, retrieval, matches, prompt) {
       candidatesConsidered: retrieval.candidatesConsidered,
       retrievedChunks: matches.map((match) => ({
         id: match.id,
+        sourceOrg: match.sourceOrg,
+        sourceUrl: match.sourceUrl,
         score: Number(match.score.toFixed(3)),
+        hybridScore: Number(match.hybridScore.toFixed(3)),
         title: match.title,
         section: match.section,
         chunkIndex: match.chunkIndex,
+        titleOverlap: match.titleOverlap,
+        sectionOverlap: match.sectionOverlap,
+        keywordOverlap: match.keywordOverlap,
+        lexicalOverlap: match.lexicalOverlap,
         excerpt: match.content
       }))
     },
@@ -545,7 +891,7 @@ function summarizeSession(session) {
 function buildSessionTitle(question) {
   const normalized = String(question || "").replace(/\s+/g, " ").trim();
   if (!normalized) {
-    return "New compliance chat";
+    return "New policy chat";
   }
   return normalized.length > 48 ? `${normalized.slice(0, 48)}...` : normalized;
 }
@@ -558,13 +904,13 @@ function ensureSession(payload) {
     const now = new Date().toISOString();
     session = {
       id: crypto.randomUUID(),
-      title: payload.title || "New compliance chat",
+      title: payload.title || "New policy chat",
       createdAt: now,
       updatedAt: now,
-      brand: payload.brand || "Holiday Inn Express",
-      region: payload.region || "US",
-      property: payload.property || "Holiday Inn Express Columbus North",
-      role: payload.role || "General Manager",
+      brand: payload.brand || WORKSPACE_DEFAULTS.brand,
+      region: payload.region || WORKSPACE_DEFAULTS.region,
+      property: payload.property || WORKSPACE_DEFAULTS.property,
+      role: payload.role || WORKSPACE_DEFAULTS.role,
       messages: []
     };
     sessionsPayload.sessions.unshift(session);
@@ -594,13 +940,13 @@ function createSessionRecord(body) {
   const now = new Date().toISOString();
   const session = {
     id: crypto.randomUUID(),
-    title: body.title || "New compliance chat",
+    title: body.title || "New policy chat",
     createdAt: now,
     updatedAt: now,
-    brand: body.brand || "Holiday Inn Express",
-    region: body.region || "US",
-    property: body.property || "Holiday Inn Express Columbus North",
-    role: body.role || "General Manager",
+    brand: body.brand || WORKSPACE_DEFAULTS.brand,
+    region: body.region || WORKSPACE_DEFAULTS.region,
+    property: body.property || WORKSPACE_DEFAULTS.property,
+    role: body.role || WORKSPACE_DEFAULTS.role,
     messages: []
   };
 
@@ -616,10 +962,10 @@ function getSessionById(sessionId) {
 async function handleChat(request, response) {
   const startedAt = Date.now();
   const body = await parseBody(request);
-  const brand = body.brand || "Holiday Inn Express";
-  const region = body.region || "US";
-  const property = String(body.property || "Holiday Inn Express Columbus North");
-  const role = String(body.role || "General Manager");
+  const brand = body.brand || WORKSPACE_DEFAULTS.brand;
+  const region = body.region || WORKSPACE_DEFAULTS.region;
+  const property = String(body.property || WORKSPACE_DEFAULTS.property);
+  const role = String(body.role || WORKSPACE_DEFAULTS.role);
   const question = String(body.question || "").trim();
 
   if (!question) {
@@ -645,7 +991,17 @@ async function handleChat(request, response) {
   const prompt = buildGroundingPrompt(pii.redacted, matches);
   const answer = generateGroundedAnswer(pii.redacted, matches, confidence, signals.escalationTriggers);
   const citations = summarizeCitations(matches);
+  const relatedPolicies = summarizeRelatedPolicies(retrieval.candidates, matches, signals.topics);
   const ragTrace = buildRagTrace(pii.redacted, brand, region, retrieval, matches, prompt);
+  const assuranceLabel = assuranceLabelFromConfidence(confidence, escalated);
+  const confidenceDiagnostics = buildConfidenceDiagnostics(pii.redacted, retrieval, matches, signals, confidence);
+  const retrievalSummary = {
+    candidatesConsidered: retrieval.candidatesConsidered,
+    queryTokens: retrieval.queryTokens,
+    matchCount: matches.length,
+    topHybridScore: Number((matches[0]?.hybridScore || 0).toFixed(3)),
+    topSemanticScore: Number((matches[0]?.score || 0).toFixed(3))
+  };
   const now = new Date().toISOString();
 
   const userMessage = {
@@ -662,6 +1018,14 @@ async function handleChat(request, response) {
     timestamp: now,
     citations,
     escalated,
+    confidence,
+    assuranceLabel,
+    escalationTriggers: signals.escalationTriggers,
+    latencyMs: Date.now() - startedAt,
+    retrievalSummary,
+    confidenceDiagnostics,
+    relatedPolicies,
+    ragTrace,
     piiDetected: pii.detected,
     disclaimer
   };
@@ -689,7 +1053,10 @@ async function handleChat(request, response) {
     escalated,
     escalationTriggers: signals.escalationTriggers,
     topics: signals.topics,
+    questionFingerprint: normalizeQuestionFingerprint(pii.redacted),
     citationIds: citations.map((citation) => citation.id),
+    retrievalSummary,
+    confidenceDiagnostics,
     sessionId: seedSession.id
   });
 
@@ -698,12 +1065,16 @@ async function handleChat(request, response) {
     answer,
     confidence,
     escalated,
+    assuranceLabel,
     escalationTriggers: signals.escalationTriggers,
     citations,
+    relatedPolicies,
     piiRedacted: pii.changed,
     piiDetected: pii.detected,
     disclaimer,
-    latencyMs: Date.now() - startedAt,
+    latencyMs: assistantMessage.latencyMs,
+    retrievalSummary,
+    confidenceDiagnostics,
     ragTrace,
     assistantMessage
   });
@@ -720,14 +1091,12 @@ async function handleCreateDocument(request, response) {
   }
 
   const corpus = loadPolicies();
-  const id = crypto
-    .createHash("sha1")
-    .update(`${body.brand}-${body.section}-${Date.now()}`)
-    .digest("hex")
-    .slice(0, 12);
-
-  corpus.documents.unshift({
-    id,
+  const nextDocument = {
+    id: crypto
+      .createHash("sha1")
+      .update(`${body.brand}-${body.section}-${Date.now()}`)
+      .digest("hex")
+      .slice(0, 12),
     title: String(body.title),
     brand: String(body.brand),
     region: String(body.region),
@@ -737,15 +1106,30 @@ async function handleCreateDocument(request, response) {
     lastUpdated: new Date().toISOString().slice(0, 10),
     keywords: tokenize(`${body.title} ${body.section} ${body.docType}`).slice(0, 10),
     content: String(body.content).trim()
-  });
+  };
+  const documentKey = documentIdentityKey(nextDocument);
+  const existing = corpus.documents.find((document) => documentIdentityKey(document) === documentKey);
+
+  if (existing && compareVersions(nextDocument.version, existing.version) < 0) {
+    sendJson(response, 409, {
+      error: `An equal or newer version already exists for this policy section (${existing.version}).`
+    });
+    return;
+  }
+
+  const filteredDocuments = corpus.documents.filter((document) => documentIdentityKey(document) !== documentKey);
+  corpus.documents = [nextDocument, ...filteredDocuments];
 
   writeJson(POLICIES_PATH, corpus);
   rebuildRagIndex();
 
   sendJson(response, 201, {
     ok: true,
-    documentId: id,
-    chunksCreated: chunkDocument(corpus.documents[0]).length
+    documentId: nextDocument.id,
+    chunksCreated: chunkDocument(nextDocument).length,
+    action: existing ? "replaced" : "created",
+    replacedVersion: existing?.version || null,
+    activeVersion: nextDocument.version
   });
 }
 
@@ -781,10 +1165,20 @@ const server = http.createServer(async (request, response) => {
   const requestUrl = new URL(request.url, `http://${request.headers.host}`);
   const sessionMatch = requestUrl.pathname.match(/^\/api\/sessions\/([a-zA-Z0-9-]+)$/);
 
+  if (request.method === "OPTIONS" && requestUrl.pathname.startsWith("/api/")) {
+    response.writeHead(204, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    });
+    response.end();
+    return;
+  }
+
   if (request.method === "GET" && requestUrl.pathname === "/api/health") {
     sendJson(response, 200, {
       ok: true,
-      service: "IHG Policy Compliance Assistant",
+      service: "Hospitality Policy Retrieval Workspace",
       ragEnabled: true,
       sessionStore: "local-json",
       modelMode: "grounded-rag-mvp"
@@ -794,11 +1188,11 @@ const server = http.createServer(async (request, response) => {
 
   if (request.method === "GET" && requestUrl.pathname === "/api/config") {
     sendJson(response, 200, {
-      title: "IHG Policy Compliance Assistant",
-      subtitle: "A RAG-Powered Brand Standards Advisor for IHG Franchisee Hotels",
-      footer: "IHG Policy Compliance Assistant  |  Cornell Tech BigCo Studio  |  Team 19",
-      brands: ["Holiday Inn Express"],
-      roles: ["General Manager", "Operations Manager", "Front Office Manager", "New Staff"],
+      title: "Hospitality Policy Workspace",
+      subtitle: "Public-source policy retrieval for hospitality teams",
+      footer: "Public hospitality policy workspace",
+      brands: ["Hospitality"],
+      roles: ["Policy analyst", "Procurement", "Operations", "Responsible business"],
       disclaimer
     });
     return;
@@ -824,7 +1218,14 @@ const server = http.createServer(async (request, response) => {
   }
 
   if (request.method === "GET" && requestUrl.pathname === "/api/documents") {
-    sendJson(response, 200, loadPolicies());
+    const corpus = loadPolicies();
+    sendJson(response, 200, {
+      documents: latestDocumentsOnly(corpus.documents),
+      versioning: {
+        indexedPolicySet: "Latest version only",
+        typicalReviewCadence: "Review cadence varies by publisher"
+      }
+    });
     return;
   }
 
@@ -883,5 +1284,5 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`IHG Policy Compliance Assistant running on http://${HOST}:${PORT}`);
+  console.log(`Hospitality Policy Workspace running on http://${HOST}:${PORT}`);
 });
