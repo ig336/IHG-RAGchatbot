@@ -5,7 +5,8 @@ const state = {
   activeSession: null,
   analytics: null,
   documents: null,
-  health: null
+  health: null,
+  policySignalsOpen: false
 };
 
 const dom = {
@@ -24,6 +25,10 @@ const dom = {
   inspectorCitations: document.getElementById("inspectorCitations"),
   metricsGrid: document.getElementById("metricsGrid"),
   topicsList: document.getElementById("topicsList"),
+  policySignalsToggle: document.getElementById("policySignalsToggle"),
+  policySignalsCount: document.getElementById("policySignalsCount"),
+  policySignalsBody: document.getElementById("policySignalsBody"),
+  policySignalsList: document.getElementById("policySignalsList"),
   recentLogs: document.getElementById("recentLogs"),
   resetLogsButton: document.getElementById("resetLogsButton"),
   documentForm: document.getElementById("documentForm"),
@@ -189,6 +194,63 @@ function renderHealth(health) {
   dom.healthChip.classList.toggle("healthy", Boolean(health.ok));
 }
 
+function renderPolicyFrictionSignals(signals) {
+  const signalCount = signals.length;
+  dom.policySignalsCount.textContent = `${signalCount} ${signalCount === 1 ? "cluster" : "clusters"}`;
+  dom.policySignalsToggle.setAttribute("aria-expanded", String(state.policySignalsOpen));
+  dom.policySignalsBody.hidden = !state.policySignalsOpen;
+  dom.policySignalsList.innerHTML = "";
+
+  if (!signalCount) {
+    dom.policySignalsList.innerHTML =
+      '<div class="empty-state">No repeated question patterns yet. Ask a few related policy questions to surface friction signals.</div>';
+    return;
+  }
+
+  signals.forEach((signal) => {
+    const item = document.createElement("article");
+    item.className = "signal-item";
+
+    const topProperties = signal.propertyBreakdown
+      .slice(0, 2)
+      .map((entry) => `${entry.name} (${entry.count})`)
+      .join("  |  ");
+    const topRoles = signal.roleBreakdown
+      .slice(0, 2)
+      .map((entry) => `${entry.name} (${entry.count})`)
+      .join("  |  ");
+
+    item.innerHTML = `
+      <div class="signal-header">
+        <div class="signal-question">${signal.representativeQuestion}</div>
+        <span class="signal-pill ${signal.insightLabel.toLowerCase().replace(/[^a-z0-9]+/g, "-")}">${signal.insightLabel}</span>
+      </div>
+      <div class="signal-summary">${signal.insightSummary}</div>
+      <div class="signal-meta-grid">
+        <div class="signal-meta-card">
+          <div class="signal-meta-label">Repeat Count</div>
+          <div class="signal-meta-value">${signal.repeatCount}</div>
+        </div>
+        <div class="signal-meta-card">
+          <div class="signal-meta-label">Confidence Mix</div>
+          <div class="signal-meta-copy">H ${signal.confidenceMix.high}  |  M ${signal.confidenceMix.medium}  |  L ${signal.confidenceMix.low}</div>
+        </div>
+        <div class="signal-meta-card">
+          <div class="signal-meta-label">Top Properties</div>
+          <div class="signal-meta-copy">${topProperties || "No property data"}</div>
+        </div>
+        <div class="signal-meta-card">
+          <div class="signal-meta-label">Top Roles</div>
+          <div class="signal-meta-copy">${topRoles || "No role data"}</div>
+        </div>
+      </div>
+      <div class="signal-footer">Last seen ${signal.lastSeen.slice(0, 10)}</div>
+    `;
+
+    dom.policySignalsList.appendChild(item);
+  });
+}
+
 function renderAnalytics(payload) {
   state.analytics = payload;
   dom.metricsGrid.innerHTML = "";
@@ -226,6 +288,8 @@ function renderAnalytics(payload) {
     });
   }
 
+  renderPolicyFrictionSignals(payload.policyFrictionSignals || []);
+
   dom.recentLogs.innerHTML = "";
   if (!payload.recentLogs.length) {
     dom.recentLogs.innerHTML = '<div class="empty-state">No query logs yet.</div>';
@@ -260,13 +324,13 @@ function renderDocuments(payload) {
     return;
   }
 
-  payload.documents.forEach((document) => {
+  payload.documents.forEach((doc) => {
     const card = document.createElement("article");
     card.className = "document-card";
     card.innerHTML = `
-      <div class="document-title">${document.title}</div>
-      <div class="document-meta">${document.section}  |  ${document.docType}  |  Version ${document.version}  |  Updated ${document.lastUpdated}</div>
-      <div class="document-excerpt">${document.content}</div>
+      <div class="document-title">${doc.title}</div>
+      <div class="document-meta">${doc.section}  |  ${doc.docType}  |  Version ${doc.version}  |  Updated ${doc.lastUpdated}</div>
+      <div class="document-excerpt">${doc.content}</div>
     `;
     dom.documentsList.appendChild(card);
   });
@@ -398,6 +462,11 @@ dom.navButtons.forEach((button) => {
   button.addEventListener("click", () => {
     setActiveTab(button.dataset.tab);
   });
+});
+
+dom.policySignalsToggle.addEventListener("click", () => {
+  state.policySignalsOpen = !state.policySignalsOpen;
+  renderPolicyFrictionSignals(state.analytics?.policyFrictionSignals || []);
 });
 
 document.querySelectorAll(".prompt-card").forEach((button) => {
