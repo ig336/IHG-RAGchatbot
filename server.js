@@ -463,6 +463,218 @@ function appendLog(entry) {
   writeJson(LOGS_PATH, logs);
 }
 
+function normalizeQuestionForGrouping(question) {
+  return String(question || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function uniqueValues(values) {
+  return Array.from(new Set(values.filter(Boolean)));
+}
+
+function overlapCount(left, right) {
+  const rightSet = new Set(right);
+  return left.filter((value) => rightSet.has(value)).length;
+}
+
+function tokenizeForGrouping(question) {
+  return uniqueValues(tokenize(normalizeQuestionForGrouping(question)));
+}
+
+function tokenOverlapRatio(leftTokens, rightTokens) {
+  const left = uniqueValues(leftTokens);
+  const right = uniqueValues(rightTokens);
+  const denominator = Math.max(left.length, right.length, 1);
+  return overlapCount(left, right) / denominator;
+}
+
+function createLogSignature(entry) {
+  const normalizedQuestion = normalizeQuestionForGrouping(entry.originalQuestionRedacted);
+  return {
+    normalizedQuestion,
+    tokens: tokenizeForGrouping(entry.originalQuestionRedacted),
+    topics: uniqueValues(entry.topics || []),
+    citationIds: uniqueValues(entry.citationIds || [])
+  };
+}
+
+function createSignalCluster(entry) {
+  const signature = createLogSignature(entry);
+  return {
+    signature,
+    entries: [entry]
+  };
+}
+
+function shouldMergeEntryIntoCluster(cluster, entry) {
+  const entrySignature = createLogSignature(entry);
+
+  if (cluster.signature.normalizedQuestion === entrySignature.normalizedQuestion) {
+    return true;
+  }
+
+  const topicOverlap = overlapCount(cluster.signature.topics, entrySignature.topics);
+  const citationOverlap = overlapCount(cluster.signature.citationIds, entrySignature.citationIds);
+  const tokenOverlap = tokenOverlapRatio(cluster.signature.tokens, entrySignature.tokens);
+
+  return (
+    (citationOverlap > 0 && (topicOverlap > 0 || tokenOverlap >= 0.45)) ||
+    (topicOverlap > 0 && tokenOverlap >= 0.6) ||
+    tokenOverlap >= 0.75
+  );
+}
+
+function mergeClusterSignature(cluster, entry) {
+  const entrySignature = createLogSignature(entry);
+  cluster.signature = {
+    normalizedQuestion: cluster.signature.normalizedQuestion,
+    tokens: uniqueValues([...cluster.signature.tokens, ...entrySignature.tokens]),
+    topics: uniqueValues([...cluster.signature.topics, ...entrySignature.topics]),
+    citationIds: uniqueValues([...cluster.signature.citationIds, ...entrySignature.citationIds])
+  };
+}
+
+function sortBreakdown(breakdown) {
+  return Object.entries(breakdown)
+    .sort((left, right) => {
+      if (right[1] === left[1]) {
+        return left[0].localeCompare(right[0]);
+      }
+      return right[1] - left[1];
+    })
+    .map(([name, count]) => ({ name, count }));
+}
+
+function summarizeConfidenceMix(entries) {
+  return entries.reduce(
+    (accumulator, entry) => {
+      accumulator[entry.confidence] = (accumulator[entry.confidence] || 0) + 1;
+      return accumulator;
+    },
+    { high: 0, medium: 0, low: 0 }
+  );
+}
+
+function selectRepresentativeQuestion(entries) {
+  const phrasingMap = new Map();
+
+  entries.forEach((entry) => {
+    const question = entry.originalQuestionRedacted;
+    const existing = phrasingMap.get(question) || {
+      question,
+      count: 0,
+      latestTimestamp: ""
+    };
+    existing.count += 1;
+    if (!existing.latestTimestamp || existing.latestTimestamp < entry.timestamp) {
+      existing.latestTimestamp = entry.timestamp;
+    }
+    phrasingMap.set(question, existing);
+  });
+
+  return Array.from(phrasingMap.values()).sort((left, right) => {
+    if (right.count === left.count) {
+      return right.latestTimestamp.localeCompare(left.latestTimestamp);
+    }
+    return right.count - left.count;
+  })[0]?.question;
+}
+
+function buildSignalSummary(label, repeatCount, topProperty, topRole) {
+  if (label === "Escalation Pattern") {
+    return `Repeated escalated questions point to a workflow that still needs field support clarity${topProperty ? ` at ${topProperty}` : ""}.`;
+  }
+  if (label === "Low-Confidence Gap") {
+    return `Teams${topRole ? ` in ${topRole} roles` : ""} are revisiting this area without consistently strong retrieval support, suggesting a knowledge gap.`;
+  }
+  return `Teams${topProperty ? ` at ${topProperty}` : ""} keep asking a question the system already answers confidently, suggesting a training opportunity.`;
+}
+
+function deriveInsightLabel(entries, confidenceMix, escalatedCount) {
+  if (escalatedCount > 0) {
+    return "Escalation Pattern";
+  }
+
+  const uncertainCount = confidenceMix.medium + confidenceMix.low;
+  if (uncertainCount >= Math.ceil(entries.length / 2)) {
+    return "Low-Confidence Gap";
+  }
+
+  return "High-Confidence Repeat";
+}
+
+function slugify(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function computePolicyFrictionSignals(entries) {
+  const clusters = [];
+
+  entries.forEach((entry) => {
+    const cluster = clusters.find((candidate) => shouldMergeEntryIntoCluster(candidate, entry));
+    if (cluster) {
+      cluster.entries.push(entry);
+      mergeClusterSignature(cluster, entry);
+      return;
+    }
+
+    clusters.push(createSignalCluster(entry));
+  });
+
+  return clusters
+    .filter((cluster) => cluster.entries.length > 1)
+    .map((cluster) => {
+      const orderedEntries = [...cluster.entries].sort((left, right) => left.timestamp.localeCompare(right.timestamp));
+      const representativeQuestion = selectRepresentativeQuestion(orderedEntries);
+      const confidenceMix = summarizeConfidenceMix(orderedEntries);
+      const escalatedCount = orderedEntries.filter((entry) => entry.escalated).length;
+      const propertyBreakdown = {};
+      const roleBreakdown = {};
+
+      orderedEntries.forEach((entry) => {
+        propertyBreakdown[entry.property] = (propertyBreakdown[entry.property] || 0) + 1;
+        roleBreakdown[entry.role] = (roleBreakdown[entry.role] || 0) + 1;
+      });
+
+      const sortedProperties = sortBreakdown(propertyBreakdown);
+      const sortedRoles = sortBreakdown(roleBreakdown);
+      const insightLabel = deriveInsightLabel(orderedEntries, confidenceMix, escalatedCount);
+
+      return {
+        clusterId: slugify(representativeQuestion),
+        representativeQuestion,
+        repeatCount: orderedEntries.length,
+        firstSeen: orderedEntries[0].timestamp,
+        lastSeen: orderedEntries[orderedEntries.length - 1].timestamp,
+        topics: uniqueValues(orderedEntries.flatMap((entry) => entry.topics || [])),
+        confidenceMix,
+        escalatedCount,
+        propertyBreakdown: sortedProperties,
+        roleBreakdown: sortedRoles,
+        insightLabel,
+        insightSummary: buildSignalSummary(
+          insightLabel,
+          orderedEntries.length,
+          sortedProperties[0]?.name,
+          sortedRoles[0]?.name
+        )
+      };
+    })
+    .sort((left, right) => {
+      if (right.repeatCount === left.repeatCount) {
+        return right.lastSeen.localeCompare(left.lastSeen);
+      }
+      return right.repeatCount - left.repeatCount;
+    })
+    .slice(0, 5);
+}
+
 function computeAnalytics() {
   const logs = readJson(LOGS_PATH, { entries: [] });
   const corpus = loadPolicies();
@@ -496,7 +708,8 @@ function computeAnalytics() {
       .sort((left, right) => right[1] - left[1])
       .slice(0, 5)
       .map(([topic, count]) => ({ topic, count })),
-    recentLogs: logs.entries.slice(0, 10)
+    recentLogs: logs.entries.slice(0, 10),
+    policyFrictionSignals: computePolicyFrictionSignals(logs.entries)
   };
 }
 

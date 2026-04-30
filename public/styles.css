@@ -18,6 +18,8 @@
 
 body {
   margin: 0;
+  height: 100vh;
+  overflow: hidden;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   background: #e9eef4;
   color: var(--navy);
@@ -30,9 +32,10 @@ textarea {
 }
 
 .app-frame {
-  min-height: 100vh;
+  height: 100vh;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
+  overflow: hidden;
 }
 
 .sidebar {
@@ -42,6 +45,8 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .sidebar-brand {
@@ -182,9 +187,11 @@ button[type="submit"],
 
 .workspace {
   min-width: 0;
+  height: 100vh;
   padding: 22px 24px;
   display: grid;
   gap: 18px;
+  overflow-y: auto;
 }
 
 .workspace-header {
@@ -369,6 +376,7 @@ button[type="submit"],
 .composer-note,
 .status-message,
 .panel-header p,
+.board-copy,
 .document-meta,
 .log-meta,
 .citation-meta,
@@ -562,6 +570,137 @@ button:disabled {
   margin-top: 16px;
 }
 
+.board-copy {
+  margin: 8px 0 0;
+}
+
+.accordion-toggle {
+  width: 100%;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--navy);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  font-weight: 700;
+  text-align: left;
+}
+
+.accordion-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.accordion-chevron {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.accordion-toggle[aria-expanded="true"] .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+.accordion-body {
+  margin-top: 12px;
+}
+
+.signal-list {
+  display: grid;
+  gap: 10px;
+}
+
+.signal-item {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 14px;
+}
+
+.signal-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.signal-question {
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.signal-pill {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.signal-pill.high-confidence-repeat {
+  background: rgba(26, 188, 156, 0.14);
+  color: #0e7b67;
+}
+
+.signal-pill.low-confidence-gap {
+  background: rgba(41, 128, 185, 0.14);
+  color: #21587d;
+}
+
+.signal-pill.escalation-pattern {
+  background: rgba(192, 57, 43, 0.12);
+  color: #8d2a20;
+}
+
+.signal-summary,
+.signal-meta-copy,
+.signal-footer {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.signal-summary {
+  margin-top: 10px;
+}
+
+.signal-meta-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.signal-meta-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 12px;
+}
+
+.signal-meta-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.signal-meta-value {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.signal-footer {
+  margin-top: 12px;
+}
+
 .log-list,
 .documents-list {
   display: grid;
@@ -580,22 +719,34 @@ button:disabled {
 }
 
 @media (max-width: 1180px) {
+  body {
+    height: auto;
+    overflow: auto;
+  }
+
   .app-frame {
+    height: auto;
     grid-template-columns: 1fr;
+    overflow: visible;
   }
 
   .sidebar {
+    height: auto;
     padding-bottom: 12px;
+    overflow: visible;
   }
 
   .workspace {
+    height: auto;
     padding-top: 0;
+    overflow: visible;
   }
 
   .chat-layout,
   .board-grid,
   .corpus-grid,
-  .metrics-grid {
+  .metrics-grid,
+  .signal-meta-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -614,5 +765,11 @@ button:disabled {
 
   .workspace-header h1 {
     font-size: 28px;
+  }
+
+  .signal-header,
+  .accordion-toggle {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

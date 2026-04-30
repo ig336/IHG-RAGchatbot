@@ -136,6 +136,27 @@
           </section>
 
           <article class="board-card log-card">
+            <div class="board-title">Policy Friction Signals</div>
+            <p class="board-copy">Repeated policy questions derived from recent activity to highlight awareness gaps and escalation patterns.</p>
+            <button
+              id="policySignalsToggle"
+              class="accordion-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="policySignalsBody"
+            >
+              <span>View Repeated Question Clusters</span>
+              <span class="accordion-meta">
+                <span id="policySignalsCount">0 clusters</span>
+                <span class="accordion-chevron" aria-hidden="true">▾</span>
+              </span>
+            </button>
+            <div id="policySignalsBody" class="accordion-body" hidden>
+              <div id="policySignalsList" class="signal-list"></div>
+            </div>
+          </article>
+
+          <article class="board-card log-card">
             <div class="board-title">Recent Query Log</div>
             <div id="recentLogs" class="log-list"></div>
           </article>
