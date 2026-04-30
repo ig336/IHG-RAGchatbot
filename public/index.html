@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hospitality Policy Workspace</title>
+    <title>IHG Merlin Policy Assistant</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -11,12 +11,12 @@
       <aside class="sidebar">
         <div class="sidebar-brand">
           <div class="brand-mark">IHG</div>
-          <div class="brand-kicker">Public source retrieval</div>
-          <div class="brand-title">Policy Retrieval</div>
-          <div class="brand-subtitle">Official public documents from IHG and Hilton.</div>
+          <div class="brand-kicker">Merlin-style workflow</div>
+          <div class="brand-title">Policy Assistant</div>
+          <div class="brand-subtitle">Faster owner and operator decisions with governed retrieval.</div>
         </div>
 
-        <button id="newChatButton" class="primary-sidebar-btn">+ New Chat</button>
+        <button id="newChatButton" class="primary-sidebar-btn">+ New Policy Question</button>
 
         <div class="sidebar-section">
           <div class="sidebar-label">Workspace</div>
@@ -31,37 +31,37 @@
         </div>
 
         <div class="sidebar-footer">
-          <div class="footer-chip">IHG</div>
-          <div class="footer-chip muted">Hilton</div>
+          <div class="footer-chip">Owner workflow</div>
+          <div class="footer-chip muted">Merlin-ready</div>
         </div>
       </aside>
 
       <section class="workspace">
         <header class="workspace-header">
           <div class="workspace-heading">
-            <div class="workspace-kicker">Public-source retrieval</div>
-            <h1 id="workspaceTitle">Hospitality Policy Workspace</h1>
+            <div class="workspace-kicker">IHG Merlin decision support</div>
+            <h1 id="workspaceTitle">Policy Assistant</h1>
             <p class="workspace-summary">
-              Search official hospitality governance, sourcing, and human-rights documents.
+              Ask policy questions, review cited guidance, and route unclear issues into a controlled workflow.
             </p>
           </div>
           <div class="workspace-aside">
             <div class="status-group">
               <span id="healthChip" class="status-chip">Checking runtime</span>
-              <span class="status-chip subdued">Grounded retrieval</span>
+              <span class="status-chip subdued">Merlin-ready flow</span>
             </div>
             <div class="header-signal-grid">
               <div class="header-signal">
-                <div class="header-signal-label">Workspace</div>
-                <div id="headerProperty" class="header-signal-value">Public source review</div>
+                <div class="header-signal-label">Property</div>
+                <div id="headerProperty" class="header-signal-value">Owner workspace</div>
               </div>
               <div class="header-signal">
-                <div class="header-signal-label">Corpus</div>
-                <div id="headerScope" class="header-signal-value">IHG + Hilton  |  Global</div>
+                <div class="header-signal-label">Source set</div>
+                <div id="headerScope" class="header-signal-value">IHG Approved Sources</div>
               </div>
               <div class="header-signal">
                 <div class="header-signal-label">Mode</div>
-                <div id="headerRole" class="header-signal-value">Policy analyst</div>
+                <div id="headerRole" class="header-signal-value">Owner</div>
               </div>
             </div>
           </div>
@@ -72,35 +72,71 @@
             <div class="chat-column">
               <section class="chat-intro">
                 <div>
-                  <div class="chat-intro-label">Ask a question</div>
-                  <h2>Grounded answers from public hospitality sources.</h2>
+                  <div class="chat-intro-label">Ask a policy question</div>
+                  <h2>Decision support built for owners and operators.</h2>
                 </div>
                 <p class="chat-intro-note">
-                  Official public documents only. Low-coverage answers are flagged instead of guessed.
+                  Use Merlin-style context, retrieve cited guidance, and escalate unclear answers before acting.
                 </p>
+                <form id="contextForm" class="context-toolbar">
+                  <label class="context-field">
+                    <span class="context-field-label">Property</span>
+                    <input id="contextPropertyInput" name="property" value="Owner workspace" />
+                  </label>
+                  <label class="context-field">
+                    <span class="context-field-label">Role</span>
+                    <select id="contextRoleSelect" name="role">
+                      <option>Owner</option>
+                      <option>General Manager</option>
+                      <option>Operations</option>
+                      <option>Procurement</option>
+                      <option>HR Partner</option>
+                    </select>
+                  </label>
+                  <label class="context-field">
+                    <span class="context-field-label">Source set</span>
+                    <select id="contextSourceSetSelect" name="sourceSet">
+                      <option>IHG Approved Sources</option>
+                      <option>All Approved Sources</option>
+                      <option>Hilton Reference Set</option>
+                    </select>
+                  </label>
+                  <label class="context-field">
+                    <span class="context-field-label">Language</span>
+                    <select id="contextLanguageSelect" name="language">
+                      <option>English</option>
+                      <option>Spanish</option>
+                      <option>French</option>
+                    </select>
+                  </label>
+                  <label class="context-field context-toggle">
+                    <span class="context-field-label">Benchmarking</span>
+                    <span class="toggle-row">
+                      <input id="benchmarkModeToggle" name="benchmarkMode" type="checkbox" />
+                      <span id="benchmarkToggleLabel">Compare against Hilton reference</span>
+                    </span>
+                  </label>
+                </form>
                 <div class="brief-grid">
                   <article class="brief-card">
-                    <div class="brief-label">Workspace</div>
-                    <div id="briefContext" class="brief-value">Public source review  |  Policy analyst</div>
-                    <p class="brief-copy">Active review context.</p>
+                    <div class="brief-label">Current context</div>
+                    <div id="briefContext" class="brief-value">Owner workspace  |  Owner</div>
+                    <p class="brief-copy">This context is applied to the next question.</p>
                   </article>
                   <article class="brief-card">
-                    <div class="brief-label">Response</div>
+                    <div class="brief-label">Decision status</div>
                     <div id="briefAssurance" class="brief-value">Awaiting retrieval</div>
-                    <p id="briefAssuranceCopy" class="brief-copy">Evidence strength appears here.</p>
+                    <p id="briefAssuranceCopy" class="brief-copy">Confidence and next-step posture appear here.</p>
                   </article>
                 </div>
               </section>
 
+              <div class="workflow-strip">
+                <div class="workflow-strip-label">Workflow</div>
+                <div id="workflowFilters" class="workflow-filter-row"></div>
+              </div>
+
               <div class="prompt-strip" id="promptStrip">
-                <button class="prompt-card" data-question="What does IHG say about recruitment fees and forced labour?">
-                  <span class="prompt-title">IHG labour standards</span>
-                  <span class="prompt-copy">Recruitment fees and forced labour</span>
-                </button>
-                <button class="prompt-card" data-question="How should suppliers report concerns under Hilton's Responsible Sourcing Policy?">
-                  <span class="prompt-title">Hilton supplier reporting</span>
-                  <span class="prompt-copy">Reporting channels and escalation</span>
-                </button>
               </div>
 
               <section id="chatStream" class="chat-stream"></section>
@@ -112,7 +148,10 @@
                   placeholder="Ask a policy question..."
                 ></textarea>
                 <div class="composer-footer">
-                  <div class="composer-note">Sensitive data is redacted before logging.</div>
+                  <div class="composer-tools">
+                    <button type="button" id="voiceInputButton" class="secondary-btn">Voice input</button>
+                    <div id="composerNote" class="composer-note">Sensitive data is redacted before logging.</div>
+                  </div>
                   <button type="submit" id="sendButton">Send</button>
                 </div>
               </form>
@@ -123,10 +162,22 @@
                 <div class="inspector-label">Answer status</div>
                 <div id="assuranceLevel" class="assurance-title">Awaiting question</div>
                 <p id="assuranceCopy" class="assurance-copy">
-                  Submit a question to review evidence strength and escalation status.
+                  Submit a question to review confidence, escalation status, and next action.
                 </p>
                 <div id="assurancePills" class="signal-pills">
                   <span class="meta-pill neutral">No response yet</span>
+                </div>
+              </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Merlin route</div>
+                <div id="nextActionPanel" class="inspector-copy">Ask a question to see whether the answer is ready to use, needs validation, or should be escalated.</div>
+              </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Notifications</div>
+                <div id="notificationsPanel" class="inspector-stack">
+                  <div class="empty-state">Proactive notifications will appear here.</div>
                 </div>
               </div>
 
@@ -143,6 +194,20 @@
                   <div class="empty-state">Adjacent or cross-company sources appear when relevant.</div>
                 </div>
               </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Policy comparison</div>
+                <div id="comparisonPanel" class="comparison-panel">
+                  <div class="empty-state">Compare cited sources side by side or enable benchmarking for IHG vs. Hilton reference guidance.</div>
+                </div>
+              </div>
+
+              <div class="inspector-card">
+                <div class="inspector-label">Training pack</div>
+                <div id="trainingPackPanel" class="inspector-stack">
+                  <div class="empty-state">Training-ready output appears after an answer is generated.</div>
+                </div>
+              </div>
             </aside>
           </div>
         </section>
@@ -151,7 +216,7 @@
           <div class="panel-header">
             <div>
               <h2>Insights</h2>
-              <p>Usage, repeat searches, and source freshness.</p>
+              <p>Adoption, training signals, escalation demand, and source health.</p>
             </div>
             <button id="resetLogsButton" class="secondary-btn">Reset Logs</button>
           </div>
@@ -160,23 +225,33 @@
 
           <section class="board-grid">
             <article class="board-card">
-              <div class="board-title">Top topics</div>
+              <div class="board-title">Top policy topics</div>
               <div id="topicsList" class="topic-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Repeat high-confidence searches</div>
+              <div class="board-title">Training opportunities</div>
               <div id="repeatSearchList" class="log-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Coverage signals</div>
+              <div class="board-title">Potential policy gaps</div>
               <div id="coverageSignalsList" class="log-list"></div>
             </article>
 
             <article class="board-card">
               <div class="board-title">Version governance</div>
               <div id="versioningList" class="log-list"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Escalations needing review</div>
+              <div id="escalationsList" class="log-list"></div>
+            </article>
+
+            <article class="board-card">
+              <div class="board-title">Field feedback</div>
+              <div id="feedbackSummaryList" class="log-list"></div>
             </article>
 
             <article class="board-card">
@@ -194,15 +269,15 @@
         <section class="tab-panel" data-panel="corpus">
           <div class="panel-header">
             <div>
-              <h2>Source Register</h2>
-              <p>Official public sources and active indexed versions.</p>
+              <h2>Admin Source Register</h2>
+              <p>Approved source metadata and active indexed versions.</p>
             </div>
           </div>
 
           <section class="corpus-grid">
             <article class="board-card">
               <div class="board-title">Register source</div>
-              <div class="status-message">A newer version replaces the older indexed version for the same title and section.</div>
+              <div class="status-message">Admin-only pattern: a newer version replaces the older indexed version for the same title and section.</div>
               <form id="documentForm" class="document-form">
                 <input name="title" placeholder="Document title" />
                 <input name="section" placeholder="Section" />

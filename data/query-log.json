@@ -1,12 +1,67 @@
 {
   "entries": [
     {
-      "timestamp": "2026-04-30T20:58:26.005Z",
+      "timestamp": "2026-04-30T21:28:41.148Z",
       "property": "Public source review",
       "role": "Policy analyst",
       "brand": "Hospitality",
       "region": "Global",
-      "originalQuestionRedacted": "how does daily schedule look like",
+      "sourceSet": "IHG Approved Sources",
+      "originalQuestionRedacted": "write a python code to add 2 +3",
+      "piiDetected": [],
+      "confidence": "medium",
+      "escalated": false,
+      "escalationTriggers": [],
+      "topics": [
+        "General"
+      ],
+      "questionFingerprint": "write python code add",
+      "citationIds": [
+        "ihg-code-conduct-speaking-up-2026-chunk-1",
+        "ihg-code-conduct-speaking-up-2026-chunk-3",
+        "ihg-code-conduct-speaking-up-2026-chunk-2"
+      ],
+      "retrievalSummary": {
+        "candidatesConsidered": 7,
+        "queryTokens": [
+          "write",
+          "python",
+          "code",
+          "add"
+        ],
+        "matchCount": 3,
+        "topHybridScore": 0.327,
+        "topSemanticScore": 0.267
+      },
+      "confidenceDiagnostics": {
+        "summary": "Relevant sections were found, but the evidence was not strong enough for a fully trusted answer.",
+        "reasons": [
+          "Relevant sections were found, but the evidence was not strong enough for a fully trusted answer.",
+          "The question wording had weak term overlap with indexed section language.",
+          "The top-ranked section only weakly matched the wording of the question."
+        ],
+        "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
+        "queryTokens": [
+          "write",
+          "python",
+          "code",
+          "add"
+        ],
+        "candidatesConsidered": 7,
+        "matchCount": 3,
+        "topHybridScore": 0.327,
+        "topSemanticScore": 0.267
+      },
+      "sessionId": "6a2c015e-2190-4bed-b988-9ed02c7ce5cf"
+    },
+    {
+      "timestamp": "2026-04-30T21:28:10.079Z",
+      "property": "Public source review",
+      "role": "Policy analyst",
+      "brand": "Hospitality",
+      "region": "Global",
+      "sourceSet": "IHG Approved Sources",
+      "originalQuestionRedacted": "kya aap ache ho",
       "piiDetected": [],
       "confidence": "low",
       "escalated": true,
@@ -14,17 +69,14 @@
       "topics": [
         "General"
       ],
-      "questionFingerprint": "how does daily schedule look like",
+      "questionFingerprint": "kya aap ache",
       "citationIds": [],
       "retrievalSummary": {
         "candidatesConsidered": 0,
         "queryTokens": [
-          "how",
-          "does",
-          "daily",
-          "schedule",
-          "look",
-          "like"
+          "kya",
+          "aap",
+          "ache"
         ],
         "matchCount": 0,
         "topHybridScore": 0,
@@ -39,129 +91,80 @@
         ],
         "recommendedAction": "Review whether this topic is under-covered and add or approve a source document for it.",
         "queryTokens": [
-          "how",
-          "does",
-          "daily",
-          "schedule",
-          "look",
-          "like"
+          "kya",
+          "aap",
+          "ache"
         ],
         "candidatesConsidered": 0,
         "matchCount": 0,
         "topHybridScore": 0,
         "topSemanticScore": 0
       },
-      "sessionId": "64c044dc-355d-48a0-9062-05560b8fa703"
+      "sessionId": "6a2c015e-2190-4bed-b988-9ed02c7ce5cf"
     },
     {
-      "timestamp": "2026-04-30T20:55:21.841Z",
+      "timestamp": "2026-04-30T21:23:00.063Z",
       "property": "Public source review",
       "role": "Policy analyst",
       "brand": "Hospitality",
       "region": "Global",
-      "originalQuestionRedacted": "what IHG support works",
+      "sourceSet": "IHG Approved Sources",
+      "originalQuestionRedacted": "How should suppliers report concerns under Hilton's Responsible Sourcing Policy?",
       "piiDetected": [],
       "confidence": "medium",
       "escalated": false,
       "escalationTriggers": [],
       "topics": [
-        "General"
+        "Sourcing"
       ],
-      "questionFingerprint": "what ihg support works",
+      "questionFingerprint": "how should suppliers report concerns under hilton responsible sourcing policy",
       "citationIds": [
-        "ihg-supplier-code-2025-chunk-1",
-        "ihg-code-conduct-speaking-up-2026-chunk-3",
-        "hilton-travel-with-purpose-2024-chunk-2"
+        "ihg-code-conduct-speaking-up-2026-chunk-1",
+        "ihg-code-conduct-speaking-up-2026-chunk-2"
       ],
       "retrievalSummary": {
-        "candidatesConsidered": 11,
+        "candidatesConsidered": 9,
         "queryTokens": [
-          "what",
-          "ihg",
-          "support",
-          "works"
+          "how",
+          "should",
+          "suppliers",
+          "report",
+          "concerns",
+          "under",
+          "hilton",
+          "responsible",
+          "sourcing",
+          "policy"
         ],
-        "matchCount": 3,
-        "topHybridScore": 0.234,
-        "topSemanticScore": 0.154
+        "matchCount": 2,
+        "topHybridScore": 0.372,
+        "topSemanticScore": 0.202
       },
       "confidenceDiagnostics": {
-        "summary": "Evidence coverage was weaker than the answer threshold.",
-        "reasons": [],
+        "summary": "Relevant sections were found, but the evidence was not strong enough for a fully trusted answer.",
+        "reasons": [
+          "Relevant sections were found, but the evidence was not strong enough for a fully trusted answer.",
+          "The answer is supported by a narrow evidence set."
+        ],
         "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
         "queryTokens": [
-          "what",
-          "ihg",
-          "support",
-          "works"
+          "how",
+          "should",
+          "suppliers",
+          "report",
+          "concerns",
+          "under",
+          "hilton",
+          "responsible",
+          "sourcing",
+          "policy"
         ],
-        "candidatesConsidered": 11,
-        "matchCount": 3,
-        "topHybridScore": 0.234,
-        "topSemanticScore": 0.154
+        "candidatesConsidered": 9,
+        "matchCount": 2,
+        "topHybridScore": 0.372,
+        "topSemanticScore": 0.202
       },
-      "sessionId": "64c044dc-355d-48a0-9062-05560b8fa703"
-    },
-    {
-      "timestamp": "2026-04-30T20:52:56.893Z",
-      "property": "Public source review",
-      "role": "Policy analyst",
-      "brand": "Hospitality",
-      "region": "Global",
-      "originalQuestionRedacted": "What does IHG say about recruitment fees and forced labour?",
-      "piiDetected": [],
-      "confidence": "high",
-      "escalated": false,
-      "escalationTriggers": [],
-      "topics": [
-        "Human Rights"
-      ],
-      "questionFingerprint": "what does ihg say about recruitment fees and forced labour",
-      "citationIds": [
-        "ihg-supplier-code-2025-chunk-2",
-        "ihg-supplier-code-2025-chunk-3",
-        "ihg-supplier-code-2025-chunk-1"
-      ],
-      "retrievalSummary": {
-        "candidatesConsidered": 18,
-        "queryTokens": [
-          "what",
-          "does",
-          "ihg",
-          "say",
-          "about",
-          "recruitment",
-          "fees",
-          "and",
-          "forced",
-          "labour"
-        ],
-        "matchCount": 3,
-        "topHybridScore": 0.765,
-        "topSemanticScore": 0.425
-      },
-      "confidenceDiagnostics": {
-        "summary": "Evidence coverage was weaker than the answer threshold.",
-        "reasons": [],
-        "recommendedAction": "Ask a narrower question with the exact policy area, company, or source name.",
-        "queryTokens": [
-          "what",
-          "does",
-          "ihg",
-          "say",
-          "about",
-          "recruitment",
-          "fees",
-          "and",
-          "forced",
-          "labour"
-        ],
-        "candidatesConsidered": 18,
-        "matchCount": 3,
-        "topHybridScore": 0.765,
-        "topSemanticScore": 0.425
-      },
-      "sessionId": "64c044dc-355d-48a0-9062-05560b8fa703"
+      "sessionId": "6a2c015e-2190-4bed-b988-9ed02c7ce5cf"
     }
   ]
 }

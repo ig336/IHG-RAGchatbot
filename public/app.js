@@ -5,15 +5,117 @@ const state = {
   activeSession: null,
   analytics: null,
   documents: null,
-  health: null
+  health: null,
+  config: null,
+  activeWorkflow: "owner",
+  isListening: false
 };
 
 const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:3000" : "";
 const WORKSPACE_CONTEXT = {
-  brand: "Hospitality",
+  brand: "IHG",
   region: "Global",
-  property: "Public source review",
-  role: "Policy analyst"
+  property: "Owner workspace",
+  role: "Owner",
+  sourceSet: "IHG Approved Sources",
+  language: "English",
+  benchmarkMode: false
+};
+
+const LANGUAGE_META = {
+  English: "en",
+  Spanish: "es",
+  French: "fr"
+};
+
+const UI_COPY = {
+  en: {
+    newQuestion: "+ New Policy Question",
+    questionPlaceholder: "Ask a policy question...",
+    composerNote: "Sensitive data is redacted before logging.",
+    voice: "Voice input",
+    listening: "Listening...",
+    benchmark: "Compare against Hilton reference",
+    routeDefault: "Ask a question to see whether the answer is ready to use, needs validation, or should be escalated.",
+    noNotifications: "Proactive notifications will appear here.",
+    noComparison: "Compare cited sources side by side or enable benchmarking for IHG vs. Hilton reference guidance.",
+    noTraining: "Training-ready output appears after an answer is generated."
+  },
+  es: {
+    newQuestion: "+ Nueva pregunta de politica",
+    questionPlaceholder: "Haz una pregunta de politica...",
+    composerNote: "Los datos sensibles se ocultan antes del registro.",
+    voice: "Entrada por voz",
+    listening: "Escuchando...",
+    benchmark: "Comparar con referencia de Hilton",
+    routeDefault: "Haz una pregunta para ver si la respuesta puede usarse, necesita validacion o debe escalarse.",
+    noNotifications: "Las notificaciones proactivas apareceran aqui.",
+    noComparison: "Compara fuentes citadas lado a lado o activa benchmarking para IHG vs. Hilton.",
+    noTraining: "El contenido de capacitacion aparecera despues de generar una respuesta."
+  },
+  fr: {
+    newQuestion: "+ Nouvelle question de politique",
+    questionPlaceholder: "Posez une question de politique...",
+    composerNote: "Les donnees sensibles sont masquees avant journalisation.",
+    voice: "Saisie vocale",
+    listening: "Ecoute...",
+    benchmark: "Comparer avec la reference Hilton",
+    routeDefault: "Posez une question pour voir si la reponse peut etre utilisee, doit etre validee ou doit etre escaladee.",
+    noNotifications: "Les notifications proactives apparaitront ici.",
+    noComparison: "Comparez les sources citees cote a cote ou activez le benchmarking IHG vs Hilton.",
+    noTraining: "Le contenu de formation apparaitra apres generation d'une reponse."
+  }
+};
+
+const WORKFLOW_TEMPLATES = {
+  owner: [
+    {
+      title: "Brand compliance",
+      copy: "Does this require owner-level escalation or local action?",
+      question: "What does IHG policy suggest when a property-level question may require owner review?"
+    },
+    {
+      title: "Policy change impact",
+      copy: "What should an owner team review after a policy update?",
+      question: "How should owner teams respond when an approved policy version changes?"
+    }
+  ],
+  operations: [
+    {
+      title: "Operating guidance",
+      copy: "Use cited policy language to brief the property team.",
+      question: "What is the approved process when operations teams need current policy guidance before acting?"
+    },
+    {
+      title: "Escalation path",
+      copy: "When should a property team escalate instead of proceeding?",
+      question: "When should an operations team escalate a question instead of relying on local interpretation?"
+    }
+  ],
+  procurement: [
+    {
+      title: "Supplier obligations",
+      copy: "Review sourcing, supplier, and remediation standards.",
+      question: "What does IHG say about supplier obligations, recruitment fees, and remediation responsibilities?"
+    },
+    {
+      title: "Reporting concerns",
+      copy: "Clarify reporting and audit expectations.",
+      question: "How should suppliers or procurement teams report concerns under approved hospitality sourcing policies?"
+    }
+  ],
+  hr: [
+    {
+      title: "Human rights",
+      copy: "Review labour, trafficking, and workplace protections.",
+      question: "What do approved hospitality policies say about forced labour, child labour, and employee protections?"
+    },
+    {
+      title: "Sensitive action check",
+      copy: "Know when HR leadership should review first.",
+      question: "When should an HR-sensitive policy question be escalated instead of answered locally?"
+    }
+  ]
 };
 
 const dom = {
@@ -23,21 +125,36 @@ const dom = {
   sessionsList: document.getElementById("sessionsList"),
   workspaceTitle: document.getElementById("workspaceTitle"),
   healthChip: document.getElementById("healthChip"),
+  contextForm: document.getElementById("contextForm"),
+  contextPropertyInput: document.getElementById("contextPropertyInput"),
+  contextRoleSelect: document.getElementById("contextRoleSelect"),
+  contextSourceSetSelect: document.getElementById("contextSourceSetSelect"),
+  contextLanguageSelect: document.getElementById("contextLanguageSelect"),
+  benchmarkModeToggle: document.getElementById("benchmarkModeToggle"),
+  benchmarkToggleLabel: document.getElementById("benchmarkToggleLabel"),
+  workflowFilters: document.getElementById("workflowFilters"),
   promptStrip: document.getElementById("promptStrip"),
   chatForm: document.getElementById("chatForm"),
   questionInput: document.getElementById("questionInput"),
   chatStream: document.getElementById("chatStream"),
   sendButton: document.getElementById("sendButton"),
+  voiceInputButton: document.getElementById("voiceInputButton"),
+  composerNote: document.getElementById("composerNote"),
   contextSummary: document.getElementById("contextSummary"),
   contextChips: document.getElementById("contextChips"),
   inspectorCitations: document.getElementById("inspectorCitations"),
   relatedPoliciesList: document.getElementById("relatedPoliciesList"),
+  notificationsPanel: document.getElementById("notificationsPanel"),
+  comparisonPanel: document.getElementById("comparisonPanel"),
+  trainingPackPanel: document.getElementById("trainingPackPanel"),
   metricsGrid: document.getElementById("metricsGrid"),
   topicsList: document.getElementById("topicsList"),
   recentLogs: document.getElementById("recentLogs"),
   repeatSearchList: document.getElementById("repeatSearchList"),
   coverageSignalsList: document.getElementById("coverageSignalsList"),
   versioningList: document.getElementById("versioningList"),
+  escalationsList: document.getElementById("escalationsList"),
+  feedbackSummaryList: document.getElementById("feedbackSummaryList"),
   lowConfidenceReviewList: document.getElementById("lowConfidenceReviewList"),
   resetLogsButton: document.getElementById("resetLogsButton"),
   documentForm: document.getElementById("documentForm"),
@@ -52,7 +169,8 @@ const dom = {
   assuranceLevel: document.getElementById("assuranceLevel"),
   assuranceCopy: document.getElementById("assuranceCopy"),
   assurancePills: document.getElementById("assurancePills"),
-  retrievalBrief: document.getElementById("retrievalBrief")
+  retrievalBrief: document.getElementById("retrievalBrief"),
+  nextActionPanel: document.getElementById("nextActionPanel")
 };
 
 async function fetchJson(url, options) {
@@ -88,8 +206,11 @@ function createElement(tag, className, text) {
 function createMessageCard(kind, title, body) {
   const card = createElement("article", `message ${kind}`);
   const cardTitle = createElement("div", "message-title", title);
-  const paragraph = createElement("p", "", body);
-  card.append(cardTitle, paragraph);
+  card.append(cardTitle);
+  if (body) {
+    const paragraph = createElement("p", "", body);
+    card.append(paragraph);
+  }
   return card;
 }
 
@@ -113,6 +234,102 @@ function truncateText(value, maxLength = 220) {
 
 function formatDiagnosticMetric(label, value) {
   return `${label}: ${value}`;
+}
+
+function workflowFromRole(role) {
+  const normalized = String(role || "").toLowerCase();
+  if (normalized.includes("procurement")) {
+    return "procurement";
+  }
+  if (normalized.includes("hr")) {
+    return "hr";
+  }
+  if (normalized.includes("general manager") || normalized.includes("operations")) {
+    return "operations";
+  }
+  return "owner";
+}
+
+function currentLocale() {
+  return LANGUAGE_META[WORKSPACE_CONTEXT.language] || "en";
+}
+
+function uiCopy(key) {
+  return UI_COPY[currentLocale()][key] || UI_COPY.en[key] || key;
+}
+
+function updateWorkspaceContext(nextContext = {}) {
+  Object.assign(WORKSPACE_CONTEXT, nextContext);
+  state.activeWorkflow = workflowFromRole(WORKSPACE_CONTEXT.role);
+  renderPromptTemplates();
+  applyUICopy();
+}
+
+function applyUICopy() {
+  document.documentElement.lang = currentLocale();
+  if (dom.newChatButton) {
+    dom.newChatButton.textContent = uiCopy("newQuestion");
+  }
+  if (dom.questionInput) {
+    dom.questionInput.placeholder = uiCopy("questionPlaceholder");
+  }
+  if (dom.composerNote) {
+    dom.composerNote.textContent = uiCopy("composerNote");
+  }
+  if (dom.voiceInputButton) {
+    dom.voiceInputButton.textContent = state.isListening ? uiCopy("listening") : uiCopy("voice");
+  }
+  if (dom.benchmarkToggleLabel) {
+    dom.benchmarkToggleLabel.textContent = uiCopy("benchmark");
+  }
+  if (dom.nextActionPanel && !state.activeSession?.messages?.length) {
+    dom.nextActionPanel.textContent = uiCopy("routeDefault");
+  }
+  if (dom.notificationsPanel && !state.analytics?.notifications?.length) {
+    dom.notificationsPanel.innerHTML = `<div class="empty-state">${uiCopy("noNotifications")}</div>`;
+  }
+  if (dom.comparisonPanel && !getLastAssistantMessage(state.activeSession || { messages: [] })) {
+    dom.comparisonPanel.innerHTML = `<div class="empty-state">${uiCopy("noComparison")}</div>`;
+  }
+  if (dom.trainingPackPanel && !getLastAssistantMessage(state.activeSession || { messages: [] })) {
+    dom.trainingPackPanel.innerHTML = `<div class="empty-state">${uiCopy("noTraining")}</div>`;
+  }
+}
+
+function renderPromptTemplates() {
+  if (!dom.promptStrip || !dom.workflowFilters) {
+    return;
+  }
+
+  dom.workflowFilters.innerHTML = "";
+  Object.keys(WORKFLOW_TEMPLATES).forEach((key) => {
+    const button = createElement("button", "workflow-filter");
+    if (state.activeWorkflow === key) {
+      button.classList.add("active");
+    }
+    button.type = "button";
+    button.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+    button.addEventListener("click", () => {
+      state.activeWorkflow = key;
+      renderPromptTemplates();
+    });
+    dom.workflowFilters.appendChild(button);
+  });
+
+  dom.promptStrip.innerHTML = "";
+  const templates = WORKFLOW_TEMPLATES[state.activeWorkflow] || [];
+  templates.forEach((template) => {
+    const button = createElement("button", "prompt-card");
+    button.type = "button";
+    button.dataset.question = template.question;
+    button.append(createElement("span", "prompt-title", template.title));
+    button.append(createElement("span", "prompt-copy", template.copy));
+    button.addEventListener("click", async () => {
+      dom.questionInput.value = template.question;
+      await submitQuestion(template.question);
+    });
+    dom.promptStrip.appendChild(button);
+  });
 }
 
 function getLastAssistantMessage(session) {
@@ -201,15 +418,37 @@ function renderSessionList() {
 }
 
 function renderContext(session) {
-  const scopeLabel =
-    session.brand === WORKSPACE_CONTEXT.brand && session.region === WORKSPACE_CONTEXT.region
-      ? "IHG + Hilton  |  Global corpus"
-      : `${session.brand}  |  ${session.region} corpus`;
+  Object.assign(WORKSPACE_CONTEXT, {
+    brand: session.brand || WORKSPACE_CONTEXT.brand,
+    region: session.region || WORKSPACE_CONTEXT.region,
+    property: session.property || WORKSPACE_CONTEXT.property,
+    role: session.role || WORKSPACE_CONTEXT.role,
+    sourceSet: session.sourceSet || WORKSPACE_CONTEXT.sourceSet,
+    language: session.language || WORKSPACE_CONTEXT.language,
+    benchmarkMode: Boolean(session.benchmarkMode)
+  });
+  state.activeWorkflow = workflowFromRole(WORKSPACE_CONTEXT.role);
+  renderPromptTemplates();
 
   dom.headerProperty.textContent = session.property;
   dom.headerRole.textContent = session.role;
-  dom.headerScope.textContent = scopeLabel;
+  dom.headerScope.textContent = session.sourceSet || WORKSPACE_CONTEXT.sourceSet;
   dom.briefContext.textContent = `${session.property}  |  ${session.role}`;
+  if (dom.contextPropertyInput) {
+    dom.contextPropertyInput.value = session.property;
+  }
+  if (dom.contextRoleSelect) {
+    dom.contextRoleSelect.value = session.role;
+  }
+  if (dom.contextSourceSetSelect) {
+    dom.contextSourceSetSelect.value = session.sourceSet || WORKSPACE_CONTEXT.sourceSet;
+  }
+  if (dom.contextLanguageSelect) {
+    dom.contextLanguageSelect.value = session.language || WORKSPACE_CONTEXT.language;
+  }
+  if (dom.benchmarkModeToggle) {
+    dom.benchmarkModeToggle.checked = Boolean(session.benchmarkMode);
+  }
 
   if (dom.contextSummary) {
     dom.contextSummary.textContent = session.property;
@@ -366,6 +605,103 @@ function renderRelatedPolicies(message) {
   });
 }
 
+function renderNotifications() {
+  if (!dom.notificationsPanel) {
+    return;
+  }
+
+  dom.notificationsPanel.innerHTML = "";
+  const notifications = state.analytics?.notifications || [];
+  if (!notifications.length) {
+    dom.notificationsPanel.innerHTML = `<div class="empty-state">${uiCopy("noNotifications")}</div>`;
+    return;
+  }
+
+  notifications.forEach((notification) => {
+    const card = createElement("div", `mini-citation notification-card ${notification.tone || "neutral"}`);
+    card.append(createElement("div", "mini-citation-title", notification.title));
+    card.append(createElement("div", "retrieval-section-meta", notification.detail));
+    dom.notificationsPanel.appendChild(card);
+  });
+}
+
+function renderComparisonPanel(message) {
+  if (!dom.comparisonPanel) {
+    return;
+  }
+
+  dom.comparisonPanel.innerHTML = "";
+  if (!message) {
+    dom.comparisonPanel.innerHTML = `<div class="empty-state">${uiCopy("noComparison")}</div>`;
+    return;
+  }
+
+  const wrap = createElement("div", "comparison-grid");
+
+  if (message.benchmarkComparison) {
+    const primary = createElement("div", "comparison-card");
+    primary.append(createElement("div", "comparison-title", "IHG answer"));
+    primary.append(createElement("div", "comparison-meta", `${message.assuranceLabel || confidenceLabel(message.confidence)}  |  ${message.retrievalSummary?.matchCount || 0} cited sections`));
+    primary.append(createElement("div", "comparison-copy", truncateText(message.content, 280)));
+    wrap.appendChild(primary);
+
+    const benchmark = createElement("div", "comparison-card");
+    benchmark.append(createElement("div", "comparison-title", "Hilton reference"));
+    benchmark.append(createElement("div", "comparison-meta", `${message.benchmarkComparison.assuranceLabel || confidenceLabel(message.benchmarkComparison.confidence)}  |  ${message.benchmarkComparison.retrievalSummary?.matchCount || 0} cited sections`));
+    benchmark.append(createElement("div", "comparison-copy", truncateText(message.benchmarkComparison.answer, 280)));
+    wrap.appendChild(benchmark);
+
+    dom.comparisonPanel.appendChild(wrap);
+    return;
+  }
+
+  const citations = message.citations || [];
+  if (citations.length < 2) {
+    dom.comparisonPanel.innerHTML = `<div class="empty-state">${uiCopy("noComparison")}</div>`;
+    return;
+  }
+
+  citations.slice(0, 2).forEach((citation) => {
+    const card = createElement("div", "comparison-card");
+    card.append(createElement("div", "comparison-title", citation.section));
+    card.append(createElement("div", "comparison-meta", `${citation.sourceOrg || citation.title}  |  Version ${citation.version}`));
+    card.append(createElement("div", "comparison-copy", truncateText(citation.excerpt, 240)));
+    wrap.appendChild(card);
+  });
+  dom.comparisonPanel.appendChild(wrap);
+}
+
+function renderTrainingPack(message) {
+  if (!dom.trainingPackPanel) {
+    return;
+  }
+
+  dom.trainingPackPanel.innerHTML = "";
+  if (!message?.trainingPack) {
+    dom.trainingPackPanel.innerHTML = `<div class="empty-state">${uiCopy("noTraining")}</div>`;
+    return;
+  }
+
+  const card = createElement("div", "training-pack");
+  card.append(createElement("div", "mini-citation-title", message.trainingPack.title));
+  card.append(createElement("div", "retrieval-section-meta", `${message.trainingPack.labels.huddle}: ${message.trainingPack.huddleSummary}`));
+
+  const checklist = createElement("div", "training-list");
+  message.trainingPack.checklist.forEach((item) => {
+    checklist.appendChild(createElement("div", "diagnostic-reason", item));
+  });
+  card.appendChild(checklist);
+
+  const prompts = createElement("div", "training-list");
+  message.trainingPack.prompts.forEach((item) => {
+    prompts.appendChild(createElement("div", "diagnostic-reason", item));
+  });
+  card.appendChild(createElement("div", "retrieval-section-meta", message.trainingPack.labels.prompts));
+  card.appendChild(prompts);
+
+  dom.trainingPackPanel.appendChild(card);
+}
+
 function renderWorkspaceChrome(session) {
   const lastAssistant = getLastAssistantMessage(session);
   renderContext(session);
@@ -373,6 +709,10 @@ function renderWorkspaceChrome(session) {
   renderRetrievalBrief(lastAssistant);
   renderInspectorCitations(lastAssistant);
   renderRelatedPolicies(lastAssistant);
+  renderNotifications();
+  renderComparisonPanel(lastAssistant);
+  renderTrainingPack(lastAssistant);
+  dom.nextActionPanel.textContent = lastAssistant?.roleGuidance || uiCopy("routeDefault");
 }
 
 function appendAssistantResponseMeta(card, message) {
@@ -416,6 +756,7 @@ function appendAssistantCitations(card, message) {
         `${citation.sourceOrg || citation.title}  |  Version ${citation.version}  |  ${citationStrengthText(citation)}`
       )
     );
+    item.append(createElement("div", "freshness-badge", "Latest active source"));
     item.append(createElement("div", "citation-excerpt", citation.excerpt));
     if (citation.sourceUrl) {
       item.append(createExternalLink(citation.sourceUrl, "View source"));
@@ -432,9 +773,153 @@ function appendAssistantDisclaimer(card, message) {
   card.appendChild(createElement("p", "disclaimer", message.disclaimer));
 }
 
+function createDetailBlock(label, value, className = "message-detail") {
+  const block = createElement("div", className);
+  block.append(createElement("div", "message-detail-label", label));
+  block.append(createElement("div", "message-detail-value", value));
+  return block;
+}
+
+function buildOwnerSummaryText(message, session) {
+  return [
+    `Property: ${session.property}`,
+    `Role: ${session.role}`,
+    `Source set: ${session.sourceSet || WORKSPACE_CONTEXT.sourceSet}`,
+    `Confidence: ${message.assuranceLabel || confidenceLabel(message.confidence)}`,
+    "",
+    message.content,
+    "",
+    `Next step: ${message.confidenceDiagnostics?.recommendedAction || message.roleGuidance || "Review the cited source before acting."}`
+  ].join("\n");
+}
+
+async function submitFeedback(message, type) {
+  const latestQuestion =
+    [...(state.activeSession?.messages || [])].reverse().find((entry) => entry.role === "user")?.content || null;
+
+  await fetchJson("/api/feedback", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      sessionId: state.currentSessionId,
+      messageId: message.id,
+      question: latestQuestion,
+      type
+    })
+  });
+  await loadGovernance();
+}
+
+async function submitEscalation(message) {
+  const latestQuestion =
+    [...(state.activeSession?.messages || [])].reverse().find((entry) => entry.role === "user")?.content || "";
+
+  await fetchJson("/api/escalations", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      sessionId: state.currentSessionId,
+      messageId: message.id,
+      question: latestQuestion,
+      answer: message.content,
+      confidence: message.confidence,
+      reason: message.confidenceDiagnostics?.summary || message.roleGuidance || "Needs Merlin review",
+      property: state.activeSession?.property || WORKSPACE_CONTEXT.property,
+      role: state.activeSession?.role || WORKSPACE_CONTEXT.role,
+      sourceSet: state.activeSession?.sourceSet || WORKSPACE_CONTEXT.sourceSet
+    })
+  });
+  await loadGovernance();
+}
+
+function appendAssistantActions(card, message, session) {
+  const actions = createElement("div", "message-actions");
+
+  const copyButton = createElement("button", "message-action-btn", "Copy owner brief");
+  copyButton.type = "button";
+  copyButton.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(buildOwnerSummaryText(message, session));
+    copyButton.textContent = "Copied";
+    copyButton.disabled = true;
+  });
+  actions.appendChild(copyButton);
+
+  [
+    ["Helpful", "helpful"],
+    ["Needs detail", "needs-detail"],
+    ["Looks outdated", "looks-outdated"],
+    ["Wrong source", "wrong-source"]
+  ].forEach(([label, type]) => {
+    const button = createElement("button", "message-action-btn secondary", label);
+    button.type = "button";
+    button.addEventListener("click", async () => {
+      await submitFeedback(message, type);
+      button.textContent = "Saved";
+      button.disabled = true;
+    });
+    actions.appendChild(button);
+  });
+
+  const escalateButton = createElement("button", "message-action-btn danger", "Escalate in Merlin flow");
+  escalateButton.type = "button";
+  escalateButton.addEventListener("click", async () => {
+    await submitEscalation(message);
+    escalateButton.textContent = "Escalated";
+    escalateButton.disabled = true;
+  });
+  actions.appendChild(escalateButton);
+
+  card.appendChild(actions);
+}
+
+function appendAssistantDecisionSupport(card, message) {
+  const support = createElement("div", "message-support-grid");
+  support.append(createDetailBlock("Decision support", message.content));
+  support.append(
+    createDetailBlock(
+      "Recommended next step",
+      message.confidenceDiagnostics?.recommendedAction || message.roleGuidance || "Review the cited source before acting."
+    )
+  );
+  if (message.roleGuidance) {
+    support.append(createDetailBlock("Role guidance", message.roleGuidance));
+  }
+  card.appendChild(support);
+}
+
+function appendAssistantDiagnostics(card, message) {
+  if (message.confidence === "high" && !message.escalated) {
+    return;
+  }
+
+  const diag = createElement("div", "message-diagnostic");
+  diag.append(createElement("div", "message-detail-label", "Why confidence is limited"));
+  diag.append(
+    createElement(
+      "div",
+      "message-detail-value",
+      message.confidenceDiagnostics?.summary || "This answer needs additional review before action."
+    )
+  );
+
+  if (message.confidenceDiagnostics?.reasons?.length) {
+    const list = createElement("div", "diagnostic-reasons");
+    message.confidenceDiagnostics.reasons.forEach((reason) => {
+      list.appendChild(createElement("div", "diagnostic-reason", reason));
+    });
+    diag.appendChild(list);
+  }
+
+  card.appendChild(diag);
+}
+
 function renderChatSession(session) {
   state.activeSession = session;
-  state.currentSessionId = session.id;
+  state.currentSessionId = session.id || null;
   dom.workspaceTitle.textContent = session.title;
   dom.chatStream.innerHTML = "";
 
@@ -449,11 +934,14 @@ function renderChatSession(session) {
   session.messages.forEach((message) => {
     const roleClass = message.role === "assistant" ? "assistant" : "user";
     const title = message.role === "assistant" ? "Assistant" : "You";
-    const card = createMessageCard(roleClass, title, message.content);
+    const card = createMessageCard(roleClass, title, message.role === "assistant" ? "" : message.content);
 
     if (message.role === "assistant") {
+      appendAssistantDecisionSupport(card, message);
+      appendAssistantDiagnostics(card, message);
       appendAssistantResponseMeta(card, message);
       appendAssistantCitations(card, message);
+      appendAssistantActions(card, message, session);
       appendAssistantDisclaimer(card, message);
     }
 
@@ -475,13 +963,13 @@ function renderAnalytics(payload) {
   dom.metricsGrid.innerHTML = "";
 
   const metrics = [
-    { label: "Total queries", value: payload.totalQueries },
-    { label: "Active sessions", value: payload.totalSessions },
+    { label: "Policy questions", value: payload.totalQueries },
+    { label: "Active workstreams", value: payload.totalSessions },
     { label: "Escalation rate", value: `${payload.escalationRate}%` },
-    { label: "PII flag rate", value: `${payload.piiFlagRate}%` },
+    { label: "Open escalations", value: payload.openEscalations || 0 },
     { label: "Low-confidence rate", value: `${payload.lowConfidenceRate}%` },
-    { label: "Source documents", value: payload.corpusDocuments },
-    { label: "RAG chunks", value: payload.ragChunks },
+    { label: "Approved sources", value: payload.corpusDocuments },
+    { label: "Indexed sections", value: payload.ragChunks },
     { label: "Last source update", value: payload.corpusLastUpdated }
   ];
 
@@ -536,7 +1024,7 @@ function renderAnalytics(payload) {
         createElement(
           "div",
           "log-meta",
-          `${item.highConfidenceCount} high-confidence answers  |  ${item.topics.join(", ")}`
+          `${item.highConfidenceCount} repeated successful lookups  |  ${item.topics.join(", ")}`
         )
       );
       dom.repeatSearchList.appendChild(card);
@@ -544,12 +1032,12 @@ function renderAnalytics(payload) {
   } else if (payload.repeatHighConfidenceTopics?.length) {
     payload.repeatHighConfidenceTopics.forEach((item) => {
       const card = createElement("div", "log-item");
-      card.append(createElement("div", "log-question", `${item.topic}  |  ${item.count} searches`));
+      card.append(createElement("div", "log-question", `${item.topic}  |  ${item.count} repeat searches`));
       card.append(
         createElement(
           "div",
           "log-meta",
-          `${item.uniqueSessions} sessions  |  ${item.regions.join(", ")}`
+          `${item.uniqueSessions} workstreams  |  ${item.regions.join(", ")}`
         )
       );
       dom.repeatSearchList.appendChild(card);
@@ -569,7 +1057,7 @@ function renderAnalytics(payload) {
         createElement(
           "div",
           "log-meta",
-          `${item.count} searches  |  ${item.escalations} escalations  |  ${item.lowConfidence} low confidence`
+          `${item.count} searches  |  ${item.escalations} escalations  |  ${item.lowConfidence} low confidence signals`
         )
       );
       dom.coverageSignalsList.appendChild(card);
@@ -587,6 +1075,42 @@ function renderAnalytics(payload) {
     cadence.append(createElement("div", "log-question", payload.policyVersioning.typicalReviewCadence));
     cadence.append(createElement("div", "log-meta", "Newer uploads replace prior indexed versions for the same section."));
     dom.versioningList.appendChild(cadence);
+  }
+
+  dom.escalationsList.innerHTML = "";
+  if (!payload.recentEscalations?.length) {
+    dom.escalationsList.innerHTML = '<div class="empty-state">No open escalations.</div>';
+  } else {
+    payload.recentEscalations.forEach((item) => {
+      const card = createElement("div", "log-item");
+      card.append(createElement("div", "log-question", item.question));
+      card.append(
+        createElement(
+          "div",
+          "log-meta",
+          `${item.property}  |  ${item.role}  |  ${item.confidence} confidence`
+        )
+      );
+      card.append(createElement("div", "diagnostic-action", `Routing reason: ${item.reason}`));
+      dom.escalationsList.appendChild(card);
+    });
+  }
+
+  dom.feedbackSummaryList.innerHTML = "";
+  if (!payload.feedbackSummary) {
+    dom.feedbackSummaryList.innerHTML = '<div class="empty-state">No field feedback yet.</div>';
+  } else {
+    [
+      ["Helpful", payload.feedbackSummary.helpful],
+      ["Needs detail", payload.feedbackSummary.needsDetail],
+      ["Looks outdated", payload.feedbackSummary.looksOutdated],
+      ["Wrong source", payload.feedbackSummary.wrongSource]
+    ].forEach(([label, value]) => {
+      const card = createElement("div", "log-item");
+      card.append(createElement("div", "log-question", label));
+      card.append(createElement("div", "log-meta", `${value} response${value === 1 ? "" : "s"}`));
+      dom.feedbackSummaryList.appendChild(card);
+    });
   }
 
   dom.lowConfidenceReviewList.innerHTML = "";
@@ -652,6 +1176,7 @@ function renderDocuments(payload) {
         `${document.sourceOrg || document.brand}  |  ${document.section}  |  Version ${document.version}  |  Updated ${document.lastUpdated}`
       )
     );
+    card.append(createElement("div", "freshness-badge", "Active indexed version"));
     card.append(createElement("div", "document-excerpt", truncateText(document.content)));
     if (document.sourceUrl) {
       card.append(createExternalLink(document.sourceUrl, "Open official source"));
@@ -667,6 +1192,11 @@ function renderDocuments(payload) {
 async function loadHealth() {
   const payload = await fetchJson("/api/health");
   renderHealth(payload);
+}
+
+async function loadConfig() {
+  const payload = await fetchJson("/api/config");
+  state.config = payload;
 }
 
 async function loadSessions(selectLatest = false) {
@@ -685,7 +1215,7 @@ async function loadSession(sessionId) {
   renderSessionList();
 }
 
-async function createSession(title = "New policy chat") {
+async function createSession(title = "New policy question") {
   const payload = await fetchJson("/api/sessions", {
     method: "POST",
     headers: {
@@ -696,7 +1226,10 @@ async function createSession(title = "New policy chat") {
       brand: WORKSPACE_CONTEXT.brand,
       region: WORKSPACE_CONTEXT.region,
       property: WORKSPACE_CONTEXT.property,
-      role: WORKSPACE_CONTEXT.role
+      role: WORKSPACE_CONTEXT.role,
+      sourceSet: WORKSPACE_CONTEXT.sourceSet,
+      language: WORKSPACE_CONTEXT.language,
+      benchmarkMode: WORKSPACE_CONTEXT.benchmarkMode
     })
   });
 
@@ -751,6 +1284,9 @@ async function submitQuestion(question) {
         region: WORKSPACE_CONTEXT.region,
         property: WORKSPACE_CONTEXT.property,
         role: WORKSPACE_CONTEXT.role,
+        sourceSet: WORKSPACE_CONTEXT.sourceSet,
+        language: WORKSPACE_CONTEXT.language,
+        benchmarkMode: WORKSPACE_CONTEXT.benchmarkMode,
         question: trimmed
       })
     });
@@ -794,16 +1330,27 @@ dom.navButtons.forEach((button) => {
   });
 });
 
-document.querySelectorAll(".prompt-card").forEach((button) => {
-  button.addEventListener("click", async () => {
-    dom.questionInput.value = button.dataset.question;
-    await submitQuestion(button.dataset.question);
-  });
-});
-
 dom.chatForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   await submitQuestion(dom.questionInput.value);
+});
+
+dom.contextForm?.addEventListener("input", () => {
+  updateWorkspaceContext({
+    property: dom.contextPropertyInput.value.trim() || "Owner workspace",
+    role: dom.contextRoleSelect.value,
+    sourceSet: dom.contextSourceSetSelect.value
+  });
+
+  if (state.activeSession) {
+    const previewSession = {
+      ...state.activeSession,
+      property: WORKSPACE_CONTEXT.property,
+      role: WORKSPACE_CONTEXT.role,
+      sourceSet: WORKSPACE_CONTEXT.sourceSet
+    };
+    renderContext(previewSession);
+  }
 });
 
 dom.resetLogsButton.addEventListener("click", async () => {
@@ -830,11 +1377,20 @@ dom.documentForm.addEventListener("submit", async (event) => {
 });
 
 async function bootstrap() {
-  await Promise.all([loadHealth(), refreshAdminPanels(), loadSessions()]);
+  renderPromptTemplates();
+  await Promise.all([loadHealth(), loadConfig(), refreshAdminPanels(), loadSessions()]);
   if (state.sessions.length) {
     await loadSession(state.sessions[0].id);
   } else {
-    await createSession();
+    renderChatSession({
+      title: "Policy Assistant",
+      brand: WORKSPACE_CONTEXT.brand,
+      region: WORKSPACE_CONTEXT.region,
+      property: WORKSPACE_CONTEXT.property,
+      role: WORKSPACE_CONTEXT.role,
+      sourceSet: WORKSPACE_CONTEXT.sourceSet,
+      messages: []
+    });
   }
 }
 

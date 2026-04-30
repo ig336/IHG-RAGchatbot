@@ -1,0 +1,18 @@
+{
+  "entries": [
+    {
+      "id": "c259250e-d2a7-4573-9511-1df7e6213364",
+      "sessionId": "6a2c015e-2190-4bed-b988-9ed02c7ce5cf",
+      "messageId": "b2d2e6f9-7120-498b-b5d9-b990d149bbd2",
+      "question": "How should suppliers report concerns under Hilton's Responsible Sourcing Policy?",
+      "answer": "IHG's public Code of Conduct says colleagues should use the code to make the right decisions, act with honesty and integrity, and raise concerns when something appears inconsistent with policy or law.\n\nThe code covers reporting concerns, safety and security, human rights, conflicts of interest, bribery, information security, data handling and protecting company assets.",
+      "confidence": "medium",
+      "reason": "Relevant sections were found, but the evidence was not strong enough for a fully trusted answer.",
+      "property": "Public source review",
+      "role": "Policy analyst",
+      "sourceSet": "IHG Approved Sources",
+      "status": "open",
+      "createdAt": "2026-04-30T21:23:35.508Z"
+    }
+  ]
+}
