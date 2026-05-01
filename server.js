@@ -586,8 +586,23 @@ function buildRoleGuidance(role, confidence, escalated) {
     : "Team guidance: use the cited material as a starting point and validate locally when the issue is operationally sensitive.";
 }
 
+function buildBenchmarkQuestion(question, targetOrg) {
+  const target = String(targetOrg || "Hilton");
+  let normalized = String(question || "")
+    .replace(/\bIHG\b/gi, target)
+    .replace(/\bIHG Hotels? & Resorts\b/gi, target)
+    .trim();
+
+  if (!new RegExp(`\\b${target}\\b`, "i").test(normalized)) {
+    normalized = `${target} reference policy: ${normalized}`;
+  }
+
+  return normalized;
+}
+
 function buildBenchmarkComparison(question, region) {
-  const retrieval = retrieveChunks(question, "IHG", region, "Hilton Reference Set", 2);
+  const benchmarkQuestion = buildBenchmarkQuestion(question, "Hilton");
+  const retrieval = retrieveChunks(benchmarkQuestion, "Hospitality", region, "Hilton Reference Set", 2);
   const matches = retrieval.matches;
   const confidence = confidenceFromMatches(matches);
 
@@ -597,9 +612,10 @@ function buildBenchmarkComparison(question, region) {
 
   return {
     sourceSet: "Hilton Reference Set",
+    question: benchmarkQuestion,
     confidence,
     assuranceLabel: assuranceLabelFromConfidence(confidence, confidence === "low"),
-    answer: generateGroundedAnswer(question, matches, confidence, []),
+    answer: generateGroundedAnswer(benchmarkQuestion, matches, confidence, []),
     citations: summarizeCitations(matches),
     retrievalSummary: {
       candidatesConsidered: retrieval.candidatesConsidered,
@@ -620,48 +636,95 @@ function trainingLocale(language) {
   return "en";
 }
 
+function localizedRoleLabel(role, locale) {
+  const normalized = String(role || "").toLowerCase();
+  const roleMap = {
+    es: [
+      [/owner/, "propietarios"],
+      [/general manager|operations/, "operaciones"],
+      [/procurement/, "compras"],
+      [/hr/, "recursos humanos"]
+    ],
+    fr: [
+      [/owner/, "proprietaires"],
+      [/general manager|operations/, "operations"],
+      [/procurement/, "achats"],
+      [/hr/, "ressources humaines"]
+    ]
+  }[locale];
+
+  const match = roleMap?.find(([pattern]) => pattern.test(normalized));
+  return match ? match[1] : String(role || "team").toLowerCase();
+}
+
 function buildTrainingPack(question, matches, confidence, role, language) {
   const locale = trainingLocale(language);
-  const labels = {
+  const roleLabel = localizedRoleLabel(role, locale);
+  const copy = {
     en: {
       title: "Training Pack",
       huddle: "Team huddle summary",
       checklist: "Manager checklist",
-      prompts: "Training prompts"
+      prompts: "Training prompts",
+      noEvidence: "No strong policy evidence was retrieved. Use this question as a trigger for review rather than training.",
+      confirm: (roleName) => `Confirm the cited source matches the active operating context for the ${roleName.toLowerCase()} team.`,
+      highAction: "Brief the local team using the cited policy language.",
+      reviewAction: "Do not train from this answer alone. Validate or escalate before briefing the team.",
+      documentAction: "Document any local exceptions or follow-up required in Merlin.",
+      promptOne: "What action should our team take based on this guidance?",
+      promptTwo: "Which part of the cited source needs the closest review?",
+      promptThree: "When should this question be escalated instead of answered locally?"
     },
     es: {
       title: "Paquete de formacion",
       huddle: "Resumen para el equipo",
       checklist: "Lista del gerente",
-      prompts: "Preguntas de capacitacion"
+      prompts: "Preguntas de capacitacion",
+      noEvidence: "No se recupero evidencia de politica solida. Use esta pregunta como senal de revision antes de capacitar.",
+      confirm: (roleName) => `Confirme que la fuente citada coincide con el contexto operativo activo para el equipo de ${roleName.toLowerCase()}.`,
+      highAction: "Informe al equipo local usando el lenguaje de la politica citada.",
+      reviewAction: "No capacite con esta respuesta solamente. Valide o escale antes de informar al equipo.",
+      documentAction: "Documente cualquier excepcion local o seguimiento requerido en Merlin.",
+      promptOne: "Que accion debe tomar nuestro equipo con base en esta guia?",
+      promptTwo: "Que parte de la fuente citada necesita la revision mas cercana?",
+      promptThree: "Cuando debe escalarse esta pregunta en lugar de responderse localmente?"
     },
     fr: {
       title: "Pack de formation",
       huddle: "Resume pour l'equipe",
       checklist: "Liste du responsable",
-      prompts: "Questions de formation"
+      prompts: "Questions de formation",
+      noEvidence: "Aucune preuve de politique solide n'a ete recuperee. Utilisez cette question comme signal de revue avant formation.",
+      confirm: (roleName) => `Confirmez que la source citee correspond au contexte operationnel actif de l'equipe ${roleName.toLowerCase()}.`,
+      highAction: "Presentez l'equipe locale en utilisant le texte de la politique citee.",
+      reviewAction: "Ne formez pas l'equipe a partir de cette reponse seule. Validez ou escaladez avant de presenter l'information.",
+      documentAction: "Documentez toute exception locale ou tout suivi requis dans Merlin.",
+      promptOne: "Quelle action notre equipe doit-elle prendre sur la base de ces indications?",
+      promptTwo: "Quelle partie de la source citee doit etre examinee le plus attentivement?",
+      promptThree: "Quand cette question doit-elle etre escaladee plutot que traitee localement?"
     }
   }[locale];
 
   const evidence = uniqueEvidenceLines(matches).slice(0, 3);
   return {
-    title: labels.title,
-    huddleSummary:
-      evidence[0] ||
-      "No strong policy evidence was retrieved. Use this question as a trigger for review rather than training.",
+    title: copy.title,
+    huddleSummary: evidence[0] || copy.noEvidence,
     checklist: [
-      `Confirm the cited source matches the active operating context for the ${role.toLowerCase()} team.`,
-      confidence === "high"
-        ? "Brief the local team using the cited policy language."
-        : "Do not train from this answer alone. Validate or escalate before briefing the team.",
-      "Document any local exceptions or follow-up required in Merlin."
+      copy.confirm(roleLabel),
+      confidence === "high" ? copy.highAction : copy.reviewAction,
+      copy.documentAction
     ],
     prompts: [
-      `What action should our team take based on this guidance?`,
-      `Which part of the cited source needs the closest review?`,
-      `When should this question be escalated instead of answered locally?`
+      copy.promptOne,
+      copy.promptTwo,
+      copy.promptThree
     ],
-    labels
+    labels: {
+      title: copy.title,
+      huddle: copy.huddle,
+      checklist: copy.checklist,
+      prompts: copy.prompts
+    }
   };
 }
 
@@ -699,7 +762,12 @@ function buildConfidenceDiagnostics(question, retrieval, matches, signals, confi
     reasons.push(`This question also triggered escalation guidance for ${signals.escalationTriggers.join(", ")}.`);
   }
 
+  let summary = reasons[0] || "Evidence coverage was weaker than the answer threshold.";
   let recommendedAction = "Ask a narrower question with the exact policy area, company, or source name.";
+  if (confidence === "high" && reasons.length === 0) {
+    summary = "Retrieved evidence met the high-confidence threshold with multiple cited sections.";
+    recommendedAction = "Use the answer with cited-source review and keep the source link attached to the decision record.";
+  }
   if (!matches.length || retrieval.candidatesConsidered <= 2) {
     recommendedAction = "Review whether this topic is under-covered and add or approve a source document for it.";
   } else if (signals.escalationTriggers.length) {
@@ -709,7 +777,7 @@ function buildConfidenceDiagnostics(question, retrieval, matches, signals, confi
   }
 
   return {
-    summary: reasons[0] || "Evidence coverage was weaker than the answer threshold.",
+    summary,
     reasons,
     recommendedAction,
     queryTokens: retrieval.queryTokens,

@@ -11,56 +11,56 @@
       <aside class="sidebar">
         <div class="sidebar-brand">
           <div class="brand-mark">IHG</div>
-          <div class="brand-kicker">Merlin-style workflow</div>
-          <div class="brand-title">Policy Assistant</div>
-          <div class="brand-subtitle">Faster owner and operator decisions with governed retrieval.</div>
+          <div class="brand-kicker" data-i18n="brandKicker">Merlin-style workflow</div>
+          <div class="brand-title" data-i18n="brandTitle">Policy Assistant</div>
+          <div class="brand-subtitle" data-i18n="brandSubtitle">Faster owner and operator decisions with governed retrieval.</div>
         </div>
 
         <button id="newChatButton" class="primary-sidebar-btn">+ New Policy Question</button>
 
         <div class="sidebar-section">
-          <div class="sidebar-label">Workspace</div>
-          <button class="nav-btn active" data-tab="chat">Ask</button>
-          <button class="nav-btn" data-tab="governance">Insights</button>
-          <button class="nav-btn" data-tab="corpus">Sources</button>
+          <div class="sidebar-label" data-i18n="workspaceLabel">Workspace</div>
+          <button class="nav-btn active" data-tab="chat" data-i18n="navAsk">Ask</button>
+          <button class="nav-btn" data-tab="governance" data-i18n="navInsights">Insights</button>
+          <button class="nav-btn" data-tab="corpus" data-i18n="navSources">Sources</button>
         </div>
 
         <div class="sidebar-section grow">
-          <div class="sidebar-label">Recent Conversations</div>
+          <div class="sidebar-label" data-i18n="recentConversations">Recent Conversations</div>
           <div id="sessionsList" class="session-list"></div>
         </div>
 
         <div class="sidebar-footer">
-          <div class="footer-chip">Owner workflow</div>
-          <div class="footer-chip muted">Merlin-ready</div>
+          <div class="footer-chip" data-i18n="ownerWorkflow">Owner workflow</div>
+          <div class="footer-chip muted" data-i18n="merlinReady">Merlin-ready</div>
         </div>
       </aside>
 
       <section class="workspace">
         <header class="workspace-header">
           <div class="workspace-heading">
-            <div class="workspace-kicker">IHG Merlin decision support</div>
+            <div class="workspace-kicker" data-i18n="workspaceKicker">IHG Merlin decision support</div>
             <h1 id="workspaceTitle">Policy Assistant</h1>
             <p class="workspace-summary">
-              Ask policy questions, review cited guidance, and route unclear issues into a controlled workflow.
+              <span data-i18n="workspaceSummary">Ask policy questions, review cited guidance, and route unclear issues into a controlled workflow.</span>
             </p>
           </div>
           <div class="workspace-aside">
             <div class="status-group">
               <span id="healthChip" class="status-chip">Checking runtime</span>
-              <span class="status-chip subdued">Merlin-ready flow</span>
+              <span class="status-chip subdued" data-i18n="merlinReadyFlow">Merlin-ready flow</span>
             </div>
             <div class="header-signal-grid">
               <div class="header-signal">
-                <div class="header-signal-label">Property</div>
+                <div class="header-signal-label" data-i18n="property">Property</div>
                 <div id="headerProperty" class="header-signal-value">Owner workspace</div>
               </div>
               <div class="header-signal">
-                <div class="header-signal-label">Source set</div>
+                <div class="header-signal-label" data-i18n="sourceSet">Source set</div>
                 <div id="headerScope" class="header-signal-value">IHG Approved Sources</div>
               </div>
               <div class="header-signal">
-                <div class="header-signal-label">Mode</div>
+                <div class="header-signal-label" data-i18n="mode">Mode</div>
                 <div id="headerRole" class="header-signal-value">Owner</div>
               </div>
             </div>
@@ -72,45 +72,45 @@
             <div class="chat-column">
               <section class="chat-intro">
                 <div>
-                  <div class="chat-intro-label">Ask a policy question</div>
-                  <h2>Decision support built for owners and operators.</h2>
+                  <div class="chat-intro-label" data-i18n="askPolicyQuestion">Ask a policy question</div>
+                  <h2 data-i18n="chatHeading">Decision support built for owners and operators.</h2>
                 </div>
                 <p class="chat-intro-note">
-                  Use Merlin-style context, retrieve cited guidance, and escalate unclear answers before acting.
+                  <span data-i18n="chatIntro">Use Merlin-style context, retrieve cited guidance, and escalate unclear answers before acting.</span>
                 </p>
                 <form id="contextForm" class="context-toolbar">
                   <label class="context-field">
-                    <span class="context-field-label">Property</span>
+                    <span class="context-field-label" data-i18n="property">Property</span>
                     <input id="contextPropertyInput" name="property" value="Owner workspace" />
                   </label>
                   <label class="context-field">
-                    <span class="context-field-label">Role</span>
+                    <span class="context-field-label" data-i18n="role">Role</span>
                     <select id="contextRoleSelect" name="role">
-                      <option>Owner</option>
-                      <option>General Manager</option>
-                      <option>Operations</option>
-                      <option>Procurement</option>
-                      <option>HR Partner</option>
+                      <option value="Owner" data-i18n="roleOwner">Owner</option>
+                      <option value="General Manager" data-i18n="roleGeneralManager">General Manager</option>
+                      <option value="Operations" data-i18n="roleOperations">Operations</option>
+                      <option value="Procurement" data-i18n="roleProcurement">Procurement</option>
+                      <option value="HR Partner" data-i18n="roleHrPartner">HR Partner</option>
                     </select>
                   </label>
                   <label class="context-field">
-                    <span class="context-field-label">Source set</span>
+                    <span class="context-field-label" data-i18n="sourceSet">Source set</span>
                     <select id="contextSourceSetSelect" name="sourceSet">
-                      <option>IHG Approved Sources</option>
-                      <option>All Approved Sources</option>
-                      <option>Hilton Reference Set</option>
+                      <option value="IHG Approved Sources" data-i18n="sourceIhg">IHG Approved Sources</option>
+                      <option value="All Approved Sources" data-i18n="sourceAll">All Approved Sources</option>
+                      <option value="Hilton Reference Set" data-i18n="sourceHilton">Hilton Reference Set</option>
                     </select>
                   </label>
                   <label class="context-field">
-                    <span class="context-field-label">Language</span>
+                    <span class="context-field-label" data-i18n="language">Language</span>
                     <select id="contextLanguageSelect" name="language">
-                      <option>English</option>
-                      <option>Spanish</option>
-                      <option>French</option>
+                      <option value="English" data-i18n="languageEnglish">English</option>
+                      <option value="Spanish" data-i18n="languageSpanish">Spanish</option>
+                      <option value="French" data-i18n="languageFrench">French</option>
                     </select>
                   </label>
                   <label class="context-field context-toggle">
-                    <span class="context-field-label">Benchmarking</span>
+                    <span class="context-field-label" data-i18n="benchmarking">Benchmarking</span>
                     <span class="toggle-row">
                       <input id="benchmarkModeToggle" name="benchmarkMode" type="checkbox" />
                       <span id="benchmarkToggleLabel">Compare against Hilton reference</span>
@@ -119,12 +119,12 @@
                 </form>
                 <div class="brief-grid">
                   <article class="brief-card">
-                    <div class="brief-label">Current context</div>
+                    <div class="brief-label" data-i18n="currentContext">Current context</div>
                     <div id="briefContext" class="brief-value">Owner workspace  |  Owner</div>
-                    <p class="brief-copy">This context is applied to the next question.</p>
+                    <p class="brief-copy" data-i18n="contextApplied">This context is applied to the next question.</p>
                   </article>
                   <article class="brief-card">
-                    <div class="brief-label">Decision status</div>
+                    <div class="brief-label" data-i18n="decisionStatus">Decision status</div>
                     <div id="briefAssurance" class="brief-value">Awaiting retrieval</div>
                     <p id="briefAssuranceCopy" class="brief-copy">Confidence and next-step posture appear here.</p>
                   </article>
@@ -132,7 +132,7 @@
               </section>
 
               <div class="workflow-strip">
-                <div class="workflow-strip-label">Workflow</div>
+                <div class="workflow-strip-label" data-i18n="workflow">Workflow</div>
                 <div id="workflowFilters" class="workflow-filter-row"></div>
               </div>
 
@@ -152,14 +152,14 @@
                     <button type="button" id="voiceInputButton" class="secondary-btn">Voice input</button>
                     <div id="composerNote" class="composer-note">Sensitive data is redacted before logging.</div>
                   </div>
-                  <button type="submit" id="sendButton">Send</button>
+                  <button type="submit" id="sendButton" data-i18n="send">Send</button>
                 </div>
               </form>
             </div>
 
             <aside class="inspector">
               <div class="inspector-card signal-card">
-                <div class="inspector-label">Answer status</div>
+                <div class="inspector-label" data-i18n="answerStatus">Answer status</div>
                 <div id="assuranceLevel" class="assurance-title">Awaiting question</div>
                 <p id="assuranceCopy" class="assurance-copy">
                   Submit a question to review confidence, escalation status, and next action.
@@ -170,40 +170,40 @@
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Merlin route</div>
+                <div class="inspector-label" data-i18n="merlinRoute">Merlin route</div>
                 <div id="nextActionPanel" class="inspector-copy">Ask a question to see whether the answer is ready to use, needs validation, or should be escalated.</div>
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Notifications</div>
+                <div class="inspector-label" data-i18n="notifications">Notifications</div>
                 <div id="notificationsPanel" class="inspector-stack">
                   <div class="empty-state">Proactive notifications will appear here.</div>
                 </div>
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Sources</div>
+                <div class="inspector-label" data-i18n="sources">Sources</div>
                 <div id="inspectorCitations" class="inspector-stack">
                   <div class="empty-state">Cited source sections appear here.</div>
                 </div>
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Related policies</div>
+                <div class="inspector-label" data-i18n="relatedPolicies">Related policies</div>
                 <div id="relatedPoliciesList" class="inspector-stack">
                   <div class="empty-state">Adjacent or cross-company sources appear when relevant.</div>
                 </div>
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Policy comparison</div>
+                <div class="inspector-label" data-i18n="policyComparison">Policy comparison</div>
                 <div id="comparisonPanel" class="comparison-panel">
                   <div class="empty-state">Compare cited sources side by side or enable benchmarking for IHG vs. Hilton reference guidance.</div>
                 </div>
               </div>
 
               <div class="inspector-card">
-                <div class="inspector-label">Training pack</div>
+                <div class="inspector-label" data-i18n="trainingPack">Training pack</div>
                 <div id="trainingPackPanel" class="inspector-stack">
                   <div class="empty-state">Training-ready output appears after an answer is generated.</div>
                 </div>
@@ -215,53 +215,53 @@
         <section class="tab-panel" data-panel="governance">
           <div class="panel-header">
             <div>
-              <h2>Insights</h2>
-              <p>Adoption, training signals, escalation demand, and source health.</p>
+              <h2 data-i18n="insightsTitle">Insights</h2>
+              <p data-i18n="insightsSummary">Adoption, training signals, escalation demand, and source health.</p>
             </div>
-            <button id="resetLogsButton" class="secondary-btn">Reset Logs</button>
+            <button id="resetLogsButton" class="secondary-btn" data-i18n="resetLogs">Reset Logs</button>
           </div>
 
           <section id="metricsGrid" class="metrics-grid"></section>
 
           <section class="board-grid">
             <article class="board-card">
-              <div class="board-title">Top policy topics</div>
+              <div class="board-title" data-i18n="topPolicyTopics">Top policy topics</div>
               <div id="topicsList" class="topic-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Training opportunities</div>
+              <div class="board-title" data-i18n="trainingOpportunities">Training opportunities</div>
               <div id="repeatSearchList" class="log-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Potential policy gaps</div>
+              <div class="board-title" data-i18n="potentialPolicyGaps">Potential policy gaps</div>
               <div id="coverageSignalsList" class="log-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Version governance</div>
+              <div class="board-title" data-i18n="versionGovernance">Version governance</div>
               <div id="versioningList" class="log-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Escalations needing review</div>
+              <div class="board-title" data-i18n="escalationsReview">Escalations needing review</div>
               <div id="escalationsList" class="log-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Field feedback</div>
+              <div class="board-title" data-i18n="fieldFeedback">Field feedback</div>
               <div id="feedbackSummaryList" class="log-list"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Low-confidence review</div>
+              <div class="board-title" data-i18n="lowConfidenceReview">Low-confidence review</div>
               <div id="lowConfidenceReviewList" class="log-list"></div>
             </article>
           </section>
 
           <article class="board-card log-card">
-            <div class="board-title">Recent queries</div>
+            <div class="board-title" data-i18n="recentQueries">Recent queries</div>
             <div id="recentLogs" class="log-list"></div>
           </article>
         </section>
@@ -269,28 +269,28 @@
         <section class="tab-panel" data-panel="corpus">
           <div class="panel-header">
             <div>
-              <h2>Admin Source Register</h2>
-              <p>Approved source metadata and active indexed versions.</p>
+              <h2 data-i18n="sourceRegisterTitle">Admin Source Register</h2>
+              <p data-i18n="sourceRegisterSummary">Approved source metadata and active indexed versions.</p>
             </div>
           </div>
 
           <section class="corpus-grid">
             <article class="board-card">
-              <div class="board-title">Register source</div>
-              <div class="status-message">Admin-only pattern: a newer version replaces the older indexed version for the same title and section.</div>
+              <div class="board-title" data-i18n="registerSource">Register source</div>
+              <div class="status-message" data-i18n="registerSourceNote">Admin-only pattern: a newer version replaces the older indexed version for the same title and section.</div>
               <form id="documentForm" class="document-form">
-                <input name="title" placeholder="Document title" />
-                <input name="section" placeholder="Section" />
-                <input name="version" placeholder="Version" />
-                <input name="docType" placeholder="Document type" />
-                <textarea name="content" rows="7" placeholder="Paste a public source section summary for retrieval."></textarea>
-                <button type="submit">Add source</button>
+                <input name="title" placeholder="Document title" data-i18n-placeholder="documentTitle" />
+                <input name="section" placeholder="Section" data-i18n-placeholder="section" />
+                <input name="version" placeholder="Version" data-i18n-placeholder="version" />
+                <input name="docType" placeholder="Document type" data-i18n-placeholder="documentType" />
+                <textarea name="content" rows="7" placeholder="Paste a public source section summary for retrieval." data-i18n-placeholder="sourceSectionPlaceholder"></textarea>
+                <button type="submit" data-i18n="addSource">Add source</button>
               </form>
               <div id="documentStatus" class="status-message"></div>
             </article>
 
             <article class="board-card">
-              <div class="board-title">Active sources</div>
+              <div class="board-title" data-i18n="activeSources">Active sources</div>
               <div id="documentsList" class="documents-list"></div>
             </article>
           </section>

@@ -39,7 +39,103 @@ const UI_COPY = {
     routeDefault: "Ask a question to see whether the answer is ready to use, needs validation, or should be escalated.",
     noNotifications: "Proactive notifications will appear here.",
     noComparison: "Compare cited sources side by side or enable benchmarking for IHG vs. Hilton reference guidance.",
-    noTraining: "Training-ready output appears after an answer is generated."
+    noTraining: "Training-ready output appears after an answer is generated.",
+    brandKicker: "Merlin-style workflow",
+    brandTitle: "Policy Assistant",
+    brandSubtitle: "Faster owner and operator decisions with governed retrieval.",
+    workspaceLabel: "Workspace",
+    navAsk: "Ask",
+    navInsights: "Insights",
+    navSources: "Sources",
+    recentConversations: "Recent Conversations",
+    ownerWorkflow: "Owner workflow",
+    merlinReady: "Merlin-ready",
+    workspaceKicker: "IHG Merlin decision support",
+    workspaceSummary: "Ask policy questions, review cited guidance, and route unclear issues into a controlled workflow.",
+    merlinReadyFlow: "Merlin-ready flow",
+    property: "Property",
+    sourceSet: "Source set",
+    mode: "Mode",
+    askPolicyQuestion: "Ask a policy question",
+    chatHeading: "Decision support built for owners and operators.",
+    chatIntro: "Use Merlin-style context, retrieve cited guidance, and escalate unclear answers before acting.",
+    role: "Role",
+    language: "Language",
+    benchmarking: "Benchmarking",
+    currentContext: "Current context",
+    contextApplied: "This context is applied to the next question.",
+    decisionStatus: "Decision status",
+    workflow: "Workflow",
+    send: "Send",
+    answerStatus: "Answer status",
+    merlinRoute: "Merlin route",
+    notifications: "Notifications",
+    sources: "Sources",
+    relatedPolicies: "Related policies",
+    policyComparison: "Policy comparison",
+    trainingPack: "Training pack",
+    insightsTitle: "Insights",
+    insightsSummary: "Adoption, training signals, escalation demand, and source health.",
+    resetLogs: "Reset Logs",
+    topPolicyTopics: "Top policy topics",
+    trainingOpportunities: "Training opportunities",
+    potentialPolicyGaps: "Potential policy gaps",
+    versionGovernance: "Version governance",
+    escalationsReview: "Escalations needing review",
+    fieldFeedback: "Field feedback",
+    lowConfidenceReview: "Low-confidence review",
+    recentQueries: "Recent queries",
+    sourceRegisterTitle: "Admin Source Register",
+    sourceRegisterSummary: "Approved source metadata and active indexed versions.",
+    registerSource: "Register source",
+    registerSourceNote: "Admin-only pattern: a newer version replaces the older indexed version for the same title and section.",
+    activeSources: "Active sources",
+    addSource: "Add source",
+    documentTitle: "Document title",
+    section: "Section",
+    version: "Version",
+    documentType: "Document type",
+    sourceSectionPlaceholder: "Paste a public source section summary for retrieval.",
+    sourceIhg: "IHG Approved Sources",
+    sourceAll: "All Approved Sources",
+    sourceHilton: "Hilton Reference Set",
+    roleOwner: "Owner",
+    roleGeneralManager: "General Manager",
+    roleOperations: "Operations",
+    roleProcurement: "Procurement",
+    roleHrPartner: "HR Partner",
+    languageEnglish: "English",
+    languageSpanish: "Spanish",
+    languageFrench: "French",
+    ihgAnswer: "IHG answer",
+    hiltonReference: "Hilton reference",
+    citedSections: "cited sections",
+    runtimeHealthy: "Runtime healthy",
+    runtimeIssue: "Runtime issue",
+    metricPolicyQuestions: "Policy questions",
+    metricActiveWorkstreams: "Active workstreams",
+    metricEscalationRate: "Escalation rate",
+    metricOpenEscalations: "Open escalations",
+    metricLowConfidenceRate: "Low-confidence rate",
+    metricApprovedSources: "Approved sources",
+    metricIndexedSections: "Indexed sections",
+    metricLastSourceUpdate: "Last source update",
+    workflowLabels: {
+      owner: "Owner",
+      operations: "Operations",
+      procurement: "Procurement",
+      hr: "HR"
+    },
+    workflowTemplates: {
+      "Brand compliance": ["Brand compliance", "Does this require owner-level escalation or local action?"],
+      "Policy change impact": ["Policy change impact", "What should an owner team review after a policy update?"],
+      "Operating guidance": ["Operating guidance", "Use cited policy language to brief the property team."],
+      "Escalation path": ["Escalation path", "When should a property team escalate instead of proceeding?"],
+      "Supplier obligations": ["Supplier obligations", "Review sourcing, supplier, and remediation standards."],
+      "Reporting concerns": ["Reporting concerns", "Clarify reporting and audit expectations."],
+      "Human rights": ["Human rights", "Review labour, trafficking, and workplace protections."],
+      "Sensitive action check": ["Sensitive action check", "Know when HR leadership should review first."]
+    }
   },
   es: {
     newQuestion: "+ Nueva pregunta de politica",
@@ -51,7 +147,103 @@ const UI_COPY = {
     routeDefault: "Haz una pregunta para ver si la respuesta puede usarse, necesita validacion o debe escalarse.",
     noNotifications: "Las notificaciones proactivas apareceran aqui.",
     noComparison: "Compara fuentes citadas lado a lado o activa benchmarking para IHG vs. Hilton.",
-    noTraining: "El contenido de capacitacion aparecera despues de generar una respuesta."
+    noTraining: "El contenido de capacitacion aparecera despues de generar una respuesta.",
+    brandKicker: "Flujo estilo Merlin",
+    brandTitle: "Asistente de politicas",
+    brandSubtitle: "Decisiones mas rapidas para propietarios y operadores con recuperacion gobernada.",
+    workspaceLabel: "Espacio de trabajo",
+    navAsk: "Preguntar",
+    navInsights: "Analitica",
+    navSources: "Fuentes",
+    recentConversations: "Conversaciones recientes",
+    ownerWorkflow: "Flujo de propietarios",
+    merlinReady: "Listo para Merlin",
+    workspaceKicker: "Soporte de decision IHG Merlin",
+    workspaceSummary: "Haga preguntas de politica, revise guias citadas y escale temas poco claros en un flujo controlado.",
+    merlinReadyFlow: "Flujo listo para Merlin",
+    property: "Propiedad",
+    sourceSet: "Conjunto de fuentes",
+    mode: "Modo",
+    askPolicyQuestion: "Hacer una pregunta de politica",
+    chatHeading: "Soporte de decision para propietarios y operadores.",
+    chatIntro: "Use contexto estilo Merlin, recupere guias citadas y escale respuestas poco claras antes de actuar.",
+    role: "Rol",
+    language: "Idioma",
+    benchmarking: "Benchmarking",
+    currentContext: "Contexto actual",
+    contextApplied: "Este contexto se aplica a la siguiente pregunta.",
+    decisionStatus: "Estado de decision",
+    workflow: "Flujo",
+    send: "Enviar",
+    answerStatus: "Estado de respuesta",
+    merlinRoute: "Ruta Merlin",
+    notifications: "Notificaciones",
+    sources: "Fuentes",
+    relatedPolicies: "Politicas relacionadas",
+    policyComparison: "Comparacion de politicas",
+    trainingPack: "Paquete de capacitacion",
+    insightsTitle: "Analitica",
+    insightsSummary: "Adopcion, senales de capacitacion, demanda de escalaciones y salud de fuentes.",
+    resetLogs: "Restablecer registros",
+    topPolicyTopics: "Principales temas de politica",
+    trainingOpportunities: "Oportunidades de capacitacion",
+    potentialPolicyGaps: "Posibles brechas de politica",
+    versionGovernance: "Gobernanza de versiones",
+    escalationsReview: "Escalaciones por revisar",
+    fieldFeedback: "Comentarios de campo",
+    lowConfidenceReview: "Revision de baja confianza",
+    recentQueries: "Consultas recientes",
+    sourceRegisterTitle: "Registro administrativo de fuentes",
+    sourceRegisterSummary: "Metadatos de fuentes aprobadas y versiones activas indexadas.",
+    registerSource: "Registrar fuente",
+    registerSourceNote: "Patron solo administrativo: una version nueva reemplaza la version indexada anterior para el mismo titulo y seccion.",
+    activeSources: "Fuentes activas",
+    addSource: "Agregar fuente",
+    documentTitle: "Titulo del documento",
+    section: "Seccion",
+    version: "Version",
+    documentType: "Tipo de documento",
+    sourceSectionPlaceholder: "Pegue un resumen de seccion de fuente publica para recuperacion.",
+    sourceIhg: "Fuentes aprobadas de IHG",
+    sourceAll: "Todas las fuentes aprobadas",
+    sourceHilton: "Conjunto de referencia Hilton",
+    roleOwner: "Propietario",
+    roleGeneralManager: "Gerente general",
+    roleOperations: "Operaciones",
+    roleProcurement: "Compras",
+    roleHrPartner: "Socio de RR. HH.",
+    languageEnglish: "Ingles",
+    languageSpanish: "Espanol",
+    languageFrench: "Frances",
+    ihgAnswer: "Respuesta de IHG",
+    hiltonReference: "Referencia Hilton",
+    citedSections: "secciones citadas",
+    runtimeHealthy: "Sistema operativo",
+    runtimeIssue: "Problema del sistema",
+    metricPolicyQuestions: "Preguntas de politica",
+    metricActiveWorkstreams: "Flujos activos",
+    metricEscalationRate: "Tasa de escalacion",
+    metricOpenEscalations: "Escalaciones abiertas",
+    metricLowConfidenceRate: "Tasa de baja confianza",
+    metricApprovedSources: "Fuentes aprobadas",
+    metricIndexedSections: "Secciones indexadas",
+    metricLastSourceUpdate: "Ultima actualizacion",
+    workflowLabels: {
+      owner: "Propietario",
+      operations: "Operaciones",
+      procurement: "Compras",
+      hr: "RR. HH."
+    },
+    workflowTemplates: {
+      "Brand compliance": ["Cumplimiento de marca", "Requiere escalacion del propietario o accion local?"],
+      "Policy change impact": ["Impacto de cambio de politica", "Que debe revisar el equipo propietario despues de una actualizacion?"],
+      "Operating guidance": ["Guia operativa", "Use lenguaje de politica citado para informar al equipo de la propiedad."],
+      "Escalation path": ["Ruta de escalacion", "Cuando debe escalar el equipo en lugar de proceder?"],
+      "Supplier obligations": ["Obligaciones de proveedores", "Revise estandares de compras, proveedores y remediacion."],
+      "Reporting concerns": ["Reporte de inquietudes", "Aclare expectativas de reporte y auditoria."],
+      "Human rights": ["Derechos humanos", "Revise protecciones laborales, trata y lugar de trabajo."],
+      "Sensitive action check": ["Revision de accion sensible", "Sepa cuando RR. HH. debe revisar primero."]
+    }
   },
   fr: {
     newQuestion: "+ Nouvelle question de politique",
@@ -63,7 +255,103 @@ const UI_COPY = {
     routeDefault: "Posez une question pour voir si la reponse peut etre utilisee, doit etre validee ou doit etre escaladee.",
     noNotifications: "Les notifications proactives apparaitront ici.",
     noComparison: "Comparez les sources citees cote a cote ou activez le benchmarking IHG vs Hilton.",
-    noTraining: "Le contenu de formation apparaitra apres generation d'une reponse."
+    noTraining: "Le contenu de formation apparaitra apres generation d'une reponse.",
+    brandKicker: "Flux de travail type Merlin",
+    brandTitle: "Assistant de politiques",
+    brandSubtitle: "Des decisions plus rapides pour proprietaires et exploitants avec une recherche gouvernee.",
+    workspaceLabel: "Espace de travail",
+    navAsk: "Demander",
+    navInsights: "Analyses",
+    navSources: "Sources",
+    recentConversations: "Conversations recentes",
+    ownerWorkflow: "Flux proprietaire",
+    merlinReady: "Pret pour Merlin",
+    workspaceKicker: "Aide a la decision IHG Merlin",
+    workspaceSummary: "Posez des questions de politique, examinez les references citees et escaladez les points incertains dans un flux controle.",
+    merlinReadyFlow: "Flux pret pour Merlin",
+    property: "Etablissement",
+    sourceSet: "Jeu de sources",
+    mode: "Mode",
+    askPolicyQuestion: "Poser une question de politique",
+    chatHeading: "Aide a la decision pour proprietaires et exploitants.",
+    chatIntro: "Utilisez le contexte type Merlin, recuperez les references citees et escaladez les reponses incertaines avant d'agir.",
+    role: "Role",
+    language: "Langue",
+    benchmarking: "Benchmarking",
+    currentContext: "Contexte actuel",
+    contextApplied: "Ce contexte s'applique a la prochaine question.",
+    decisionStatus: "Statut de decision",
+    workflow: "Flux",
+    send: "Envoyer",
+    answerStatus: "Statut de reponse",
+    merlinRoute: "Route Merlin",
+    notifications: "Notifications",
+    sources: "Sources",
+    relatedPolicies: "Politiques associees",
+    policyComparison: "Comparaison de politiques",
+    trainingPack: "Pack de formation",
+    insightsTitle: "Analyses",
+    insightsSummary: "Adoption, signaux de formation, demandes d'escalade et sante des sources.",
+    resetLogs: "Reinitialiser les journaux",
+    topPolicyTopics: "Principaux sujets de politique",
+    trainingOpportunities: "Opportunites de formation",
+    potentialPolicyGaps: "Lacunes potentielles",
+    versionGovernance: "Gouvernance des versions",
+    escalationsReview: "Escalades a examiner",
+    fieldFeedback: "Retour terrain",
+    lowConfidenceReview: "Revue de faible confiance",
+    recentQueries: "Requetes recentes",
+    sourceRegisterTitle: "Registre admin des sources",
+    sourceRegisterSummary: "Metadonnees des sources approuvees et versions actives indexees.",
+    registerSource: "Enregistrer une source",
+    registerSourceNote: "Modele admin: une nouvelle version remplace l'ancienne version indexee pour le meme titre et la meme section.",
+    activeSources: "Sources actives",
+    addSource: "Ajouter une source",
+    documentTitle: "Titre du document",
+    section: "Section",
+    version: "Version",
+    documentType: "Type de document",
+    sourceSectionPlaceholder: "Collez un resume de section de source publique pour la recherche.",
+    sourceIhg: "Sources approuvees IHG",
+    sourceAll: "Toutes les sources approuvees",
+    sourceHilton: "Jeu de reference Hilton",
+    roleOwner: "Proprietaire",
+    roleGeneralManager: "Directeur general",
+    roleOperations: "Operations",
+    roleProcurement: "Achats",
+    roleHrPartner: "Partenaire RH",
+    languageEnglish: "Anglais",
+    languageSpanish: "Espagnol",
+    languageFrench: "Francais",
+    ihgAnswer: "Reponse IHG",
+    hiltonReference: "Reference Hilton",
+    citedSections: "sections citees",
+    runtimeHealthy: "Systeme operationnel",
+    runtimeIssue: "Probleme systeme",
+    metricPolicyQuestions: "Questions de politique",
+    metricActiveWorkstreams: "Flux actifs",
+    metricEscalationRate: "Taux d'escalade",
+    metricOpenEscalations: "Escalades ouvertes",
+    metricLowConfidenceRate: "Taux de faible confiance",
+    metricApprovedSources: "Sources approuvees",
+    metricIndexedSections: "Sections indexees",
+    metricLastSourceUpdate: "Derniere mise a jour",
+    workflowLabels: {
+      owner: "Proprietaire",
+      operations: "Operations",
+      procurement: "Achats",
+      hr: "RH"
+    },
+    workflowTemplates: {
+      "Brand compliance": ["Conformite marque", "Cela necessite-t-il une escalade proprietaire ou une action locale?"],
+      "Policy change impact": ["Impact du changement", "Que doit examiner l'equipe proprietaire apres une mise a jour?"],
+      "Operating guidance": ["Guide operationnel", "Utilisez le texte cite pour informer l'equipe de l'etablissement."],
+      "Escalation path": ["Chemin d'escalade", "Quand l'equipe doit-elle escalader plutot que continuer?"],
+      "Supplier obligations": ["Obligations fournisseurs", "Examinez les exigences d'achat, fournisseurs et remediation."],
+      "Reporting concerns": ["Signalement des inquietudes", "Clarifiez les attentes de signalement et d'audit."],
+      "Human rights": ["Droits humains", "Examinez les protections travail, traite et lieu de travail."],
+      "Sensitive action check": ["Controle d'action sensible", "Sachez quand les RH doivent examiner d'abord."]
+    }
   }
 };
 
@@ -258,15 +546,46 @@ function uiCopy(key) {
   return UI_COPY[currentLocale()][key] || UI_COPY.en[key] || key;
 }
 
+function workflowCopy(template) {
+  const translated = uiCopy("workflowTemplates")?.[template.title];
+  if (!translated) {
+    return template;
+  }
+  return {
+    ...template,
+    title: translated[0],
+    copy: translated[1]
+  };
+}
+
 function updateWorkspaceContext(nextContext = {}) {
   Object.assign(WORKSPACE_CONTEXT, nextContext);
   state.activeWorkflow = workflowFromRole(WORKSPACE_CONTEXT.role);
   renderPromptTemplates();
   applyUICopy();
+  if (state.analytics) {
+    renderAnalytics(state.analytics);
+  }
+  if (state.activeSession) {
+    renderWorkspaceChrome({
+      ...state.activeSession,
+      property: WORKSPACE_CONTEXT.property,
+      role: WORKSPACE_CONTEXT.role,
+      sourceSet: WORKSPACE_CONTEXT.sourceSet,
+      language: WORKSPACE_CONTEXT.language,
+      benchmarkMode: WORKSPACE_CONTEXT.benchmarkMode
+    });
+  }
 }
 
 function applyUICopy() {
   document.documentElement.lang = currentLocale();
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = uiCopy(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.placeholder = uiCopy(element.dataset.i18nPlaceholder);
+  });
   if (dom.newChatButton) {
     dom.newChatButton.textContent = uiCopy("newQuestion");
   }
@@ -279,8 +598,14 @@ function applyUICopy() {
   if (dom.voiceInputButton) {
     dom.voiceInputButton.textContent = state.isListening ? uiCopy("listening") : uiCopy("voice");
   }
+  if (dom.voiceInputButton?.dataset.unsupported === "true") {
+    dom.voiceInputButton.textContent = "Voice unavailable";
+  }
   if (dom.benchmarkToggleLabel) {
     dom.benchmarkToggleLabel.textContent = uiCopy("benchmark");
+  }
+  if (dom.healthChip && state.health) {
+    dom.healthChip.textContent = state.health.ok ? uiCopy("runtimeHealthy") : uiCopy("runtimeIssue");
   }
   if (dom.nextActionPanel && !state.activeSession?.messages?.length) {
     dom.nextActionPanel.textContent = uiCopy("routeDefault");
@@ -308,7 +633,7 @@ function renderPromptTemplates() {
       button.classList.add("active");
     }
     button.type = "button";
-    button.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+    button.textContent = uiCopy("workflowLabels")?.[key] || key.charAt(0).toUpperCase() + key.slice(1);
     button.addEventListener("click", () => {
       state.activeWorkflow = key;
       renderPromptTemplates();
@@ -317,7 +642,7 @@ function renderPromptTemplates() {
   });
 
   dom.promptStrip.innerHTML = "";
-  const templates = WORKFLOW_TEMPLATES[state.activeWorkflow] || [];
+  const templates = (WORKFLOW_TEMPLATES[state.activeWorkflow] || []).map(workflowCopy);
   templates.forEach((template) => {
     const button = createElement("button", "prompt-card");
     button.type = "button";
@@ -329,6 +654,69 @@ function renderPromptTemplates() {
       await submitQuestion(template.question);
     });
     dom.promptStrip.appendChild(button);
+  });
+}
+
+function speechRecognitionLanguage() {
+  const locale = currentLocale();
+  if (locale === "es") {
+    return "es-US";
+  }
+  if (locale === "fr") {
+    return "fr-FR";
+  }
+  return "en-US";
+}
+
+function setupVoiceInput() {
+  if (!dom.voiceInputButton) {
+    return;
+  }
+
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    dom.voiceInputButton.disabled = true;
+    dom.voiceInputButton.dataset.unsupported = "true";
+    applyUICopy();
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+  recognition.continuous = false;
+  recognition.interimResults = true;
+
+  recognition.addEventListener("start", () => {
+    state.isListening = true;
+    applyUICopy();
+  });
+
+  recognition.addEventListener("end", () => {
+    state.isListening = false;
+    applyUICopy();
+  });
+
+  recognition.addEventListener("error", () => {
+    state.isListening = false;
+    applyUICopy();
+  });
+
+  recognition.addEventListener("result", (event) => {
+    const transcript = Array.from(event.results)
+      .map((result) => result[0]?.transcript || "")
+      .join(" ")
+      .trim();
+    if (transcript) {
+      dom.questionInput.value = transcript;
+    }
+  });
+
+  dom.voiceInputButton.addEventListener("click", () => {
+    if (state.isListening) {
+      recognition.stop();
+      return;
+    }
+    recognition.lang = speechRecognitionLanguage();
+    recognition.start();
   });
 }
 
@@ -375,6 +763,20 @@ function createPill(text, tone = "neutral") {
 
 function createContextChip(text) {
   return createElement("span", "context-chip", text);
+}
+
+function displayContextValue(value) {
+  const maps = {
+    "IHG Approved Sources": "sourceIhg",
+    "All Approved Sources": "sourceAll",
+    "Hilton Reference Set": "sourceHilton",
+    Owner: "roleOwner",
+    "General Manager": "roleGeneralManager",
+    Operations: "roleOperations",
+    Procurement: "roleProcurement",
+    "HR Partner": "roleHrPartner"
+  };
+  return maps[value] ? uiCopy(maps[value]) : value;
 }
 
 function citationStrengthText(citation) {
@@ -431,9 +833,9 @@ function renderContext(session) {
   renderPromptTemplates();
 
   dom.headerProperty.textContent = session.property;
-  dom.headerRole.textContent = session.role;
-  dom.headerScope.textContent = session.sourceSet || WORKSPACE_CONTEXT.sourceSet;
-  dom.briefContext.textContent = `${session.property}  |  ${session.role}`;
+  dom.headerRole.textContent = displayContextValue(session.role);
+  dom.headerScope.textContent = displayContextValue(session.sourceSet || WORKSPACE_CONTEXT.sourceSet);
+  dom.briefContext.textContent = `${session.property}  |  ${displayContextValue(session.role)}`;
   if (dom.contextPropertyInput) {
     dom.contextPropertyInput.value = session.property;
   }
@@ -456,7 +858,7 @@ function renderContext(session) {
 
   if (dom.contextChips) {
     dom.contextChips.innerHTML = "";
-    [session.brand, session.region, session.role].forEach((value) => {
+    [session.brand, session.region, displayContextValue(session.role)].forEach((value) => {
       dom.contextChips.appendChild(createContextChip(value));
     });
   }
@@ -640,14 +1042,14 @@ function renderComparisonPanel(message) {
 
   if (message.benchmarkComparison) {
     const primary = createElement("div", "comparison-card");
-    primary.append(createElement("div", "comparison-title", "IHG answer"));
-    primary.append(createElement("div", "comparison-meta", `${message.assuranceLabel || confidenceLabel(message.confidence)}  |  ${message.retrievalSummary?.matchCount || 0} cited sections`));
+    primary.append(createElement("div", "comparison-title", uiCopy("ihgAnswer")));
+    primary.append(createElement("div", "comparison-meta", `${message.assuranceLabel || confidenceLabel(message.confidence)}  |  ${message.retrievalSummary?.matchCount || 0} ${uiCopy("citedSections")}`));
     primary.append(createElement("div", "comparison-copy", truncateText(message.content, 280)));
     wrap.appendChild(primary);
 
     const benchmark = createElement("div", "comparison-card");
-    benchmark.append(createElement("div", "comparison-title", "Hilton reference"));
-    benchmark.append(createElement("div", "comparison-meta", `${message.benchmarkComparison.assuranceLabel || confidenceLabel(message.benchmarkComparison.confidence)}  |  ${message.benchmarkComparison.retrievalSummary?.matchCount || 0} cited sections`));
+    benchmark.append(createElement("div", "comparison-title", uiCopy("hiltonReference")));
+    benchmark.append(createElement("div", "comparison-meta", `${message.benchmarkComparison.assuranceLabel || confidenceLabel(message.benchmarkComparison.confidence)}  |  ${message.benchmarkComparison.retrievalSummary?.matchCount || 0} ${uiCopy("citedSections")}`));
     benchmark.append(createElement("div", "comparison-copy", truncateText(message.benchmarkComparison.answer, 280)));
     wrap.appendChild(benchmark);
 
@@ -793,6 +1195,29 @@ function buildOwnerSummaryText(message, session) {
   ].join("\n");
 }
 
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (error) {
+      // Fall through to the selection-based copy path for restricted browser contexts.
+    }
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.top = "-1000px";
+  textarea.style.left = "-1000px";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const copied = document.execCommand("copy");
+  textarea.remove();
+  return copied;
+}
+
 async function submitFeedback(message, type) {
   const latestQuestion =
     [...(state.activeSession?.messages || [])].reverse().find((entry) => entry.role === "user")?.content || null;
@@ -842,9 +1267,26 @@ function appendAssistantActions(card, message, session) {
   const copyButton = createElement("button", "message-action-btn", "Copy owner brief");
   copyButton.type = "button";
   copyButton.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(buildOwnerSummaryText(message, session));
-    copyButton.textContent = "Copied";
-    copyButton.disabled = true;
+    const briefText = buildOwnerSummaryText(message, session);
+    const copied = await copyTextToClipboard(briefText);
+    if (copied) {
+      copyButton.textContent = "Copied";
+      copyButton.disabled = true;
+      return;
+    }
+
+    let fallback = actions.querySelector(".copy-fallback");
+    if (!fallback) {
+      fallback = document.createElement("textarea");
+      fallback.className = "copy-fallback";
+      fallback.setAttribute("readonly", "");
+      actions.appendChild(fallback);
+    }
+    fallback.value = briefText;
+    fallback.hidden = false;
+    fallback.focus();
+    fallback.select();
+    copyButton.textContent = "Brief selected";
   });
   actions.appendChild(copyButton);
 
@@ -954,7 +1396,7 @@ function renderChatSession(session) {
 
 function renderHealth(health) {
   state.health = health;
-  dom.healthChip.textContent = health.ok ? "Runtime healthy" : "Runtime issue";
+  dom.healthChip.textContent = health.ok ? uiCopy("runtimeHealthy") : uiCopy("runtimeIssue");
   dom.healthChip.classList.toggle("healthy", Boolean(health.ok));
 }
 
@@ -963,14 +1405,14 @@ function renderAnalytics(payload) {
   dom.metricsGrid.innerHTML = "";
 
   const metrics = [
-    { label: "Policy questions", value: payload.totalQueries },
-    { label: "Active workstreams", value: payload.totalSessions },
-    { label: "Escalation rate", value: `${payload.escalationRate}%` },
-    { label: "Open escalations", value: payload.openEscalations || 0 },
-    { label: "Low-confidence rate", value: `${payload.lowConfidenceRate}%` },
-    { label: "Approved sources", value: payload.corpusDocuments },
-    { label: "Indexed sections", value: payload.ragChunks },
-    { label: "Last source update", value: payload.corpusLastUpdated }
+    { label: uiCopy("metricPolicyQuestions"), value: payload.totalQueries },
+    { label: uiCopy("metricActiveWorkstreams"), value: payload.totalSessions },
+    { label: uiCopy("metricEscalationRate"), value: `${payload.escalationRate}%` },
+    { label: uiCopy("metricOpenEscalations"), value: payload.openEscalations || 0 },
+    { label: uiCopy("metricLowConfidenceRate"), value: `${payload.lowConfidenceRate}%` },
+    { label: uiCopy("metricApprovedSources"), value: payload.corpusDocuments },
+    { label: uiCopy("metricIndexedSections"), value: payload.ragChunks },
+    { label: uiCopy("metricLastSourceUpdate"), value: payload.corpusLastUpdated }
   ];
 
   metrics.forEach((metric) => {
@@ -1339,7 +1781,9 @@ dom.contextForm?.addEventListener("input", () => {
   updateWorkspaceContext({
     property: dom.contextPropertyInput.value.trim() || "Owner workspace",
     role: dom.contextRoleSelect.value,
-    sourceSet: dom.contextSourceSetSelect.value
+    sourceSet: dom.contextSourceSetSelect.value,
+    language: dom.contextLanguageSelect.value,
+    benchmarkMode: dom.benchmarkModeToggle.checked
   });
 
   if (state.activeSession) {
@@ -1347,7 +1791,9 @@ dom.contextForm?.addEventListener("input", () => {
       ...state.activeSession,
       property: WORKSPACE_CONTEXT.property,
       role: WORKSPACE_CONTEXT.role,
-      sourceSet: WORKSPACE_CONTEXT.sourceSet
+      sourceSet: WORKSPACE_CONTEXT.sourceSet,
+      language: WORKSPACE_CONTEXT.language,
+      benchmarkMode: WORKSPACE_CONTEXT.benchmarkMode
     };
     renderContext(previewSession);
   }
@@ -1377,6 +1823,8 @@ dom.documentForm.addEventListener("submit", async (event) => {
 });
 
 async function bootstrap() {
+  setupVoiceInput();
+  applyUICopy();
   renderPromptTemplates();
   await Promise.all([loadHealth(), loadConfig(), refreshAdminPanels(), loadSessions()]);
   if (state.sessions.length) {
@@ -1389,6 +1837,8 @@ async function bootstrap() {
       property: WORKSPACE_CONTEXT.property,
       role: WORKSPACE_CONTEXT.role,
       sourceSet: WORKSPACE_CONTEXT.sourceSet,
+      language: WORKSPACE_CONTEXT.language,
+      benchmarkMode: WORKSPACE_CONTEXT.benchmarkMode,
       messages: []
     });
   }
